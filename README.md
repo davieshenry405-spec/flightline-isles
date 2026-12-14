@@ -18,12 +18,13 @@ Select a plane with the arrows or open **All aircraft**. Pick a departure, light
 
 | Controls | Action |
 | --- | --- |
-| W / S | Increase or reduce throttle |
-| ↑ / ↓ | Pitch up or down |
-| A / D or ← / → | Bank left or right |
-| Q / E | Rudder or taxi steering |
+| ↑ / ↓ | Increase or reduce throttle |
+| W / S | Pitch up or down |
+| A / D | Bank left or right |
+| ← / → | Rudder or taxi steering |
 | G / F | Gear or cycle flaps |
 | Space | Brake or airbrake |
+| Hold B | Apply reverse thrust on the ground. Release for idle. |
 | Hold Shift | Fine pitch, bank and rudder adjustments |
 | L | Switch Beginner / Advanced |
 | T / Shift + T | Capture / clear Advanced pitch trim |
@@ -39,13 +40,13 @@ Select a plane with the arrows or open **All aircraft**. Pick a departure, light
 | V | Toggle sound |
 | P / Esc | Pause and release your seat |
 
-Hold **W** for full power. When **Rotate** appears, hold **↑** until the wheels lift off. Release the arrow, then tap **G** and press **F** twice to retract the gear and flaps. In Beginner mode, a gentle climb continues until roughly 1,200 feet above the field or 65 seconds after take-off, whichever comes first. Tap **↓** to level off sooner.
+Hold **↑** for full power. When **Rotate** appears, hold **W** until the wheels lift off. Release W, then tap **G** and press **F** twice to retract the gear and flaps. In Beginner mode, a gentle climb continues until roughly 1,200 feet above the field or 65 seconds after take-off, whichever comes first. Tap **S** to level off sooner.
 
 Use short taps to make small corrections. Open the pause menu for persistent low sensitivity or manual attitude control. Airliners and larger transports have a 67° bank limit, executive and light jets 85°, and other light aircraft 90°. The Rook ST, Skylark and Firefly R can roll all the way over and need manual wing levelling.
 
 The cockpit has an attitude indicator, airspeed and altitude tapes, a heading-up navigation display and engine instruments. Use **M** to select the destination for approach guidance. Check **Controls** in the hangar for approach speed tips specific to your aircraft.
 
-For a score, land on a marked runway and brake to a stop. Aircraft and decorative structures are non-solid. Flight controls use simplified dynamics, including optional automatic levelling and assisted yaw. Best scores stay in your browser.
+For a score, land on a marked runway and brake to a stop. Hold **B** for reverse thrust during rollout. You can combine it with **Space**. Releasing B returns the engines to idle. Aircraft and decorative structures are non-solid. Flight controls use simplified dynamics, including optional automatic levelling and assisted yaw. Best scores stay in your browser.
 
 ## Island hopping
 
@@ -55,7 +56,7 @@ Press **M** and choose one of nine airfields. The five new destinations are Brin
 
 **N** engages navigation, altitude control and automatic cruise power. It checks candidate paths and may climb or continue straight before turning. Set altitude hold first to request a particular cruise altitude. Change destination on the map to replan. The aircraft circles near the destination. Disconnect with N for a manual approach and landing.
 
-Steering or pitching takes over from navigation. W, S or the speed brake returns power control to the pilot. Monitor terrain and airspeed, especially after overriding power or altitude. Terrain clearance and reaching the destination are not guaranteed. This is a game with simplified flight dynamics.
+Steering or pitching takes over from navigation. The up arrow, down arrow or speed brake returns power control to the pilot. Monitor terrain and airspeed, especially after overriding power or altitude. Terrain clearance and reaching the destination are not guaranteed. This is a game with simplified flight dynamics.
 
 ## Build and host
 
