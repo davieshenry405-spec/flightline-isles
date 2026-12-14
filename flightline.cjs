@@ -5,7 +5,7 @@
 'use strict';
 const manifest={
   "name": "flightline-isles",
-  "version": "5.0.0",
+  "version": "5.0.1",
   "private": true,
   "scripts": {
     "start": "node flightline.cjs",
@@ -44,7 +44,7 @@ const http=createServer((req,res)=>{
  const path=req.url.split('?')[0];
  res.setHeader('X-Content-Type-Options','nosniff');
  res.setHeader('Referrer-Policy','no-referrer');
- if(path==='/download/Flightline-5.0.html'||path==='/download/Flightline-5.0.webp'||path==='/download/Flightline-4.1.html'||path==='/download/Flightline-4.1.webp'||path==='/download/Flightline-4.0.html'||path==='/download/Flightline-4.0.webp'||path==='/download/Flightline-3.2.html'||path==='/download/Flightline-3.2.webp'||path==='/download/Flightline-3.1.html'||path==='/download/Flightline-3.1.webp'){
+ if(path==='/download/Flightline-5.0.1.html'||path==='/download/Flightline-5.0.1.webp'||path==='/download/Flightline-5.0.html'||path==='/download/Flightline-5.0.webp'||path==='/download/Flightline-4.1.html'||path==='/download/Flightline-4.1.webp'||path==='/download/Flightline-4.0.html'||path==='/download/Flightline-4.0.webp'||path==='/download/Flightline-3.2.html'||path==='/download/Flightline-3.2.webp'||path==='/download/Flightline-3.1.html'||path==='/download/Flightline-3.1.webp'){
   const art=path.endsWith('.webp'),file=art?artwork:html;
   res.writeHead(200,{'Content-Type':art?'image/webp':'text/html; charset=utf-8','Content-Disposition':'attachment; filename="'+path.split('/').pop()+'"','Content-Length':file.length});
   res.end(req.method==='HEAD'?null:file);return
@@ -687,7 +687,7 @@ const artwork=Buffer.from([
 'atMIZ5JxRXhHX/VoFjWrpgyTrKb427ZDum8/FEEqWOMoenhTfaUeeCz9z/2F7MwKE3F11nX0z3yMT5BhnJ6inkxCL0NIz2FEpxcI8pd7Sa5FIaVtjV85GUTiNSOs6tsxZwwcqSf2cW0GDoa535x4GEUfS/5Siw3fKbX6EeuDDIJVIaq9n/6SI5P2ZrD/Lmag7w/HcZLgd7PJC/0BBD7iVR7J21/CB3EskCyQc04j7yRvijDj4u4eXYl0C8vsD5E0T2iJOeUUhlG1p9T/iLOajoztyNdWcJJnnN24jgMeyhBRpeHsRB+7GwpwO/3YDnOedtEEuyf+jiBISwAA'
 ].join(''),'base64');
 
-function page(){return String.raw`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>Flightline • Alder Isles • 5.0</title>
+function page(){return String.raw`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>Flightline • Alder Isles • 5.0.1</title>
 <style>
 @font-face{font-family:Barlow;src:url(data:font/woff2;base64,BARLOWFONT);font-weight:700}
 @font-face{font-family:Manrope;src:url(data:font/woff2;base64,MANROPEFONT);font-weight:200 800}
@@ -869,6 +869,10 @@ h1{font-size:clamp(41px,min(8.25vw,13vh),164px);letter-spacing:-.008em;line-heig
 }
 @media(max-width:390px){.brand{font-size:17px}.top .tool,.top .mode{font-size:9px;padding:0 5px}}
 
+#fly{white-space:nowrap;padding:0 9px;gap:clamp(6px,1.15vw,15px);font-size:clamp(18px,2.32vw,29px)}
+#fly svg{width:1.16em}
+@media(max-width:720px){#fly svg{display:none}}
+@media(min-width:721px) and (max-height:600px){.plan{grid-template-columns:1.12fr 1fr;gap:11px}#chart{width:min(100%,60vh)}.panel:has(#chart){padding:14px 21px}.panel .chartkey{font-size:10px}}
 </style></head>
 <body>
 <canvas id="view"></canvas><canvas id="hud" hidden></canvas>
@@ -1299,7 +1303,7 @@ function showcase(p){
    foil(s,[[0,1.692,8.613,13.824,.323],[3.584,1.792,9.66,13.708,.243],[6.997,1.96,10.731,13.604,.149],[8.012,2.01,11.112,13.513,.067]],skin,{motion:'elevator',edge:black,tip:red});
    line(lower,[s*.91,1.687,-12.265],[s*.234,.573,-13.276],.048);
    // Tail flash and wing inspection panels.
-   let u=s*.203;
+   let u=s*.239;
    b.quad(black,[u,5.537,10.001],[u,5.537,12.814],[u,5.283,12.231],[u,5.283,10.001]);
    b.quad(black,[u,5.116,10.001],[u,5.116,11.994],[u,4.884,11.497],[u,4.884,10.001]);
    line(lower,[s*4.406,2.196,-1.296],[s*6.681,2.164,-1.296],.032);
@@ -1952,14 +1956,16 @@ function relief(x,z,ix){
    h=mix(h*.65,Math.min(h,a.h-4-(long-26)*.19),smooth(28,122,long)*(1-smooth(81,264,Math.abs(u))));
    h=mix(h,a.h+Math.min(0,31-long)*.115,rim);
   }else if(a.tier===3){
-   // An exposed shelf, with a rock wall on the right and a drop on the left.
-   let cap=a.h-42-Math.max(0,long)*.25;
-   let cliff=a.h+Math.max(0,u-93)*1.51;
-   let ravine=Math.min(h,cap-260-420*noise(x*.002,z*.002));
-   let bank=mix(ravine,Math.max(h,Math.min(cliff,a.h+710)),smooth(-205,145,u));
-   h=mix(h,bank,1-smooth(116,1086,Math.max(Math.abs(u),long)));
-   h=mix(h,Math.min(h,cap), (1-smooth(28+long*.035,134+Math.max(0,long)*.153,Math.abs(u)))*(1-smooth(3100,5340,long)));
-   h=mix(a.h,h,smooth(0,1,Math.max((-u-62)/98,(u-118)/127,(long-68)/122)))
+   // A shelf above an open valley. Keep the approaches falling away into it.
+   let runout=Math.max(0,long-61),rise=Math.max(0,u-101),drop=Math.max(0,-u-48);
+   let distance=Math.hypot(u,v),spurs=(n-.52)*.66+(n2-.44)*.45+(n3-.5)*.23+(ridge-.32)*.83;
+   let spine=rise*(.78+spurs)+Math.min(0,u*.15);
+   let valley=drop*(.94+spurs*.6)+runout*(.38+spurs*.39);
+   let shelf=a.h+Math.min(1360,spine)-Math.min(1300,valley);
+   h=mix(shelf,h,smooth(1150,2900,distance));
+   let corridor=(1-smooth(95+runout*.06,705+runout*.245,Math.abs(u)))*(1-smooth(3500,5450,runout));
+   h=mix(h,Math.min(h,a.h-Math.min(1210,runout*(.28+.21*n))),corridor);
+   h=mix(a.h,h,smooth(0,1,Math.max((-u-54)/84,(u-100)/102,(long-58)/106)))
   }else{
    h=mix(a.h,h,smooth(0,1,Math.max((Math.abs(u)-747)/1540,(long-460)/1220)));
    let beyond=Math.max(0,long),corridor=1-smooth(288+.079*beyond,1050+.175*beyond,Math.abs(u));
@@ -2284,9 +2290,16 @@ function shortField(a,idx){
  for(let k=0;k<7;k++)join(local,k%2?0xfe682e:0xfff9eb,pt(r+21+k*.59,9-k*.122,41),pt(r+21+(k+1)*.59,9-(k+1)*.122,41),.47-.044*k);
  if(crag){
   for(let n=0;n<116;n++){
-   let across=86+hash(n,84)*285,along=(hash(n,18)-.5)*547;
+   let across=127+hash(n,84)*390,along=(hash(n,18)-.5)*547;
    let [u,v]=world(a,across,along),y=land(u,v),r=8+hash(n,5)*18;
-   local.add(cragRock,n%2?0x766f66:0x56595a,u,y-r*.28,v,r,r*(.72+hash(n,1)),r*1.34,0,hash(n,6)*PI,.37)
+   local.add(cragRock,n%2?0x766f66:0x56595a,u,y-r*.48,v,r,r*(.72+hash(n,1)),r*1.34,0,hash(n,6)*PI,.37)
+  }
+  for(let n=0;n<496;n++){
+   let u=n%4?104+hash(n,71)*546:-97-hash(n,312)*481,v=(hash(n,141)-.5)*1580;
+   let [x,z]=world(a,u,v),y=land(x,z),r=7+hash(n,30)*14;
+   if(y>1920||y<480)continue;
+   local.add(pineGeo,n%2?0x25443b:0x365343,x,y+r*.28,z,r*.186,r*1.24,r*.186,0,n*2.39);
+   local.add(pineGeo,0x4d6a54,x,y+r*.73,z,r*.128,r*.74,r*.128,0,n)
   }
   for(let i=-7;i<=7;i++)for(let j=0;j<3;j++)box(j%2?0x5a4d44:0x746757,-16-j*1.69,-4.3-j*7,i*11,3.4,9,11);
   for(let i=-6;i<=6;i++)box(i%2?0xff7926:0xfff9eb,-15,.87,i*12,.26,1.8,.26)
@@ -3319,7 +3332,7 @@ function overlayMenu(){
 }
 function help(){
  let a=[['Peaceful / dogfight','X'],['Arcade guns','Hold Z'],['Pitch up / down','W / S'],['Roll left / right','A / D'],['Rudder left / right','← / →'],['Throttle up / down','↑ / ↓'],['Brake / airbrake','Space'],['Reverse thrust','Hold B'],['Gear / flaps','G / F'],['Fine control','Hold Shift'],['Beginner / Advanced','L'],['Set / clear pitch trim','T / Shift + T'],['Altitude hold','H'],['Select altitude ±100 ft','[ / ]'],['Navigation autopilot','N'],['Autopilot panel','J'],['Change view','C'],['Look / zoom','Drag / scroll'],['Navigation map','M'],['Sound','V'],['Toggle touch controls','Y'],['Pause / resume','Esc / P']];
- pop('Pilot notes','<p><strong>Handling · '+(assist?'Beginner':'Advanced')+'</strong>   /   Change in the hangar or press L in flight.</p><p><strong>Advanced</strong> uses aircraft-relative pitch, roll and yaw with unrestricted pitch and bank. At 90° of bank, pulling turns you sideways. High angles of attack can stall the wing. Uneven lift and yaw can start a spin. Hold Shift for fine corrections. T memorises your current pitch. Release W and S and the aircraft returns to that angle. Shift + T clears trim. Airspeed, load and flaps affect the flight path. A stall can drop the nose.</p><p><strong>Dogfight</strong> is optional in Public sky on military aircraft. Press X to enter. Hold Z in the air to fire arcade pulses at other participants. Five hits ends a flight. You can return to peaceful mode 30 seconds after your last shot or hit. Civilian aircraft and planes on the ground are protected.</p><p><strong>H</strong> holds altitude while you steer. <strong>M</strong> selects a destination and <strong>N</strong> engages navigation with altitude and speed control. It may climb before turning and will orbit on arrival. Check terrain and land manually. <strong>J</strong> opens the autopilot panel.</p><p>For '+P.name+', hold ↑ for full throttle and press W at '+P.vr+' kt. Raise the gear and retract flaps once climbing. In Beginner, release W after rotation for a gentle initial climb. Tap S to cancel the climb. Outside take-off and approach, letting go eases the nose towards level flight. '+(!assist?'Pitch and bank are unrestricted.':P.aerobatic?'This plane can roll through 360°. Centre the wings yourself.':'Maximum bank is '+Math.round(P.limit/R)+'°.')+' Hold Shift for smaller corrections.</p><div id="guide">'+a.map(([k,v])=>'<div>'+k+'<kbd>'+v+'</kbd></div>').join('')+'</div><p>On approach, lower gear, use two stages of flaps and aim for '+P.reference+' kt. Tap S to descend. Touch down wings level, below 1,280 ft/min, then hold Space to brake. Hold B for reverse thrust on the ground. Release B to return to idle. Land on any marked runway. Other aircraft and scenery objects are non-solid.</p><p>Touch controls use the left stick for bank and pitch. Drag up to climb. Hold + or − to adjust power. Hold REV on the ground for reverse thrust. On a gamepad use the left stick, triggers, A for view and B for brakes.</p><p>'+(online?'Public sky joins one room with up to 20 pilots. Opening a menu while flying pauses your flight and frees your slot.':'Solo mode. For the public sky, open flightline-isles.onrender.com in a separate tab.')+'</p>'+(online&&!arcade?'<div class="row"><a class="tool" href="/download/Flightline-5.0.html" download>Download solo HTML</a><a class="tool" href="/download/Flightline-5.0.webp" download>Download cover</a></div>':''),'help')
+ pop('Pilot notes','<p><strong>Handling · '+(assist?'Beginner':'Advanced')+'</strong>   /   Change in the hangar or press L in flight.</p><p><strong>Advanced</strong> uses aircraft-relative pitch, roll and yaw with unrestricted pitch and bank. At 90° of bank, pulling turns you sideways. High angles of attack can stall the wing. Uneven lift and yaw can start a spin. Hold Shift for fine corrections. T memorises your current pitch. Release W and S and the aircraft returns to that angle. Shift + T clears trim. Airspeed, load and flaps affect the flight path. A stall can drop the nose.</p><p><strong>Dogfight</strong> is optional in Public sky on military aircraft. Press X to enter. Hold Z in the air to fire arcade pulses at other participants. Five hits ends a flight. You can return to peaceful mode 30 seconds after your last shot or hit. Civilian aircraft and planes on the ground are protected.</p><p><strong>H</strong> holds altitude while you steer. <strong>M</strong> selects a destination and <strong>N</strong> engages navigation with altitude and speed control. It may climb before turning and will orbit on arrival. Check terrain and land manually. <strong>J</strong> opens the autopilot panel.</p><p>For '+P.name+', hold ↑ for full throttle and press W at '+P.vr+' kt. Raise the gear and retract flaps once climbing. In Beginner, release W after rotation for a gentle initial climb. Tap S to cancel the climb. Outside take-off and approach, letting go eases the nose towards level flight. '+(!assist?'Pitch and bank are unrestricted.':P.aerobatic?'This plane can roll through 360°. Centre the wings yourself.':'Maximum bank is '+Math.round(P.limit/R)+'°.')+' Hold Shift for smaller corrections.</p><div id="guide">'+a.map(([k,v])=>'<div>'+k+'<kbd>'+v+'</kbd></div>').join('')+'</div><p>On approach, lower gear, use two stages of flaps and aim for '+P.reference+' kt. Tap S to descend. Touch down wings level, below 1,280 ft/min, then hold Space to brake. Hold B for reverse thrust on the ground. Release B to return to idle. Land on any marked runway. Other aircraft and scenery objects are non-solid.</p><p>Touch controls use the left stick for bank and pitch. Drag up to climb. Hold + or − to adjust power. Hold REV on the ground for reverse thrust. On a gamepad use the left stick, triggers, A for view and B for brakes.</p><p>'+(online?'Public sky joins one room with up to 20 pilots. Opening a menu while flying pauses your flight and frees your slot.':'Solo mode. For the public sky, open flightline-isles.onrender.com in a separate tab.')+'</p>'+(online&&!arcade?'<div class="row"><a class="tool" href="/download/Flightline-5.0.1.html" download>Download solo HTML</a><a class="tool" href="/download/Flightline-5.0.1.webp" download>Download cover</a></div>':''),'help')
 }
 function silhouette(p){
  const [,le,root,tip,sweep,,fin]=shapes[p.type]?[0,...shapes[p.type]]:dimensions[p.id],b=35*p.B/p.L,l=35,span=Math.max(53,b*1.11),ink='#'+p.paint.toString(16).padStart(6,'0');
