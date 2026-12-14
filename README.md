@@ -6,7 +6,7 @@ A browser flight simulator with 20 aircraft, four airfields and a single public 
 
 ## Play
 
-Select a plane with the arrows or open **All aircraft**. Pick a departure, lighting and start. **In flight** lets you try the controls first. **On runway** starts stationary with idle throttle. **Final approach** starts with flaps and landing gear down.
+Select a plane with the arrows or open **All aircraft**. Pick a departure, lighting and start. **On runway** is the default. You start on the centreline at idle with the gear down and take-off flaps set. **In flight** lets you try the controls at altitude. **Final approach** starts with flaps and landing gear down.
 
 | Controls | Action |
 | --- | --- |
@@ -16,6 +16,8 @@ Select a plane with the arrows or open **All aircraft**. Pick a departure, light
 | Q / E | Rudder or taxi steering |
 | G / F | Gear or cycle flaps |
 | Space | Brake or airbrake |
+| Hold Shift | Fine pitch, bank and rudder adjustments |
+| L | Toggle flight assist |
 | H | Hold current altitude |
 | C | Chase, cockpit or wing view |
 | Mouse drag / scroll | Look around or zoom |
@@ -23,9 +25,13 @@ Select a plane with the arrows or open **All aircraft**. Pick a departure, light
 | V | Toggle sound |
 | P / Esc | Pause and release your seat |
 
-For your first departure use the Kestrel 4. Hold W to reach full power. Once the rotation prompt appears, hold ↑ briefly to climb. Retract the gear and flaps. Release the controls to level out. Check **Controls** in the hangar for approach speed tips specific to your aircraft.
+Hold **W** for full power. When **Rotate** appears, hold **↑** until the wheels lift off. Release the arrow, then tap **G** and press **F** twice to retract the gear and flaps. With assist on, a gentle climb continues until roughly 1,200 feet above the field or 65 seconds after take-off, whichever comes first. Tap **↓** to level off sooner.
 
-For a score, land on a marked runway and brake to a stop. Aircraft and decorative structures are non-solid. Flight controls use simplified dynamics, including automatic levelling and assisted yaw. Best scores stay in your browser.
+Use short taps to make small corrections. Open the pause menu for persistent low sensitivity or manual attitude control. Airliners and larger transports have a 67° bank limit, executive and light jets 85°, and other light aircraft 90°. The Rook ST, Skylark and Firefly R can roll all the way over and need manual wing levelling.
+
+The cockpit has an attitude indicator, airspeed and altitude tapes, a heading-up navigation display and engine instruments. Use **M** to select the destination for approach guidance. Check **Controls** in the hangar for approach speed tips specific to your aircraft.
+
+For a score, land on a marked runway and brake to a stop. Aircraft and decorative structures are non-solid. Flight controls use simplified dynamics, including optional automatic levelling and assisted yaw. Best scores stay in your browser.
 
 ## Build and host
 
