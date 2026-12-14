@@ -923,7 +923,7 @@ function loft(p,r,l,group){
    if(edge){g.lineWidth=w;g.strokeStyle=edge;g.stroke()}
   }
   function label(text,x,y,h,c,width){
-   g.save();g.translate(x,y);g.scale(side,1);g.font='bold '+h+'px Arial';g.textAlign='center';g.fillStyle=c;g.fillText(text,0,0,width);g.restore()
+   g.save();g.translate(x,y);g.scale(-side,1);g.font='bold '+h+'px Arial';g.textAlign='center';g.fillStyle=c;g.fillText(text,0,0,width);g.restore()
   }
   g.fillStyle=base;g.fillRect(0,0,2000,400);
   for(let i=96;i<1970;i+=ga?249:94){g.fillStyle='rgba(16,32,48,.14)';g.fillRect(i,0,1,400)}
@@ -937,7 +937,7 @@ function loft(p,r,l,group){
   if(!ga&&!delta)panel(a,[[1440,0],[2000,0],[2000,139],[1780,123]]);
   if(racer||bi){
     for(let x=0;x<8;x++)for(let y=0;y<7;y++)if((x+y)%2===0){g.fillStyle='#fff6e1';g.fillRect(212+x*25,38+y*23,25,23)}
-    label(id===19?'19':bi?'04':'27',1141,217,49,'white',118)
+    label(id===19?'19':bi?'04':'27',1171,189,46,'white',118)
   }
   const glass=g.createLinearGradient(0,28,0,203);
   for(const [at,col] of [[0,'#143349'],[.33,'#376584'],[.55,'#87b2ce'],[.59,'#33556d'],[.83,'#132b3d'],[1,'#071823']])glass.addColorStop(at,col);
@@ -1148,11 +1148,14 @@ function model(id){
   let h=new Batch();
   for(let i=0;i<count;i++){
    let a=i*TAU/count;
-   function off(u,k){return [rr*(u*Math.cos(a)-k*Math.sin(a)),rr*(u*Math.sin(a)+k*Math.cos(a)),rr*k*.42]}
-   const blade=[[.097,.026,0],[.46,.061,.017],[.812,.052,.064],[.91,.045,.091],[.945,.041,.105],[.99,.032,.13],[1,.009,.15]];
+   function off(u,k){return [rr*(u*Math.cos(a)-k*Math.sin(a)),rr*(u*Math.sin(a)+k*Math.cos(a)),rr*k*.21]}
+   const blade=[[.097,.026,0],[.46,.076,.017],[.812,.062,.064],[.91,.045,.091],[.945,.041,.105],[.99,.032,.13],[1,.009,.15]];
    for(let j=1;j<blade.length;j++){
     let [u,w,c]=blade[j-1],[v,q,m]=blade[j];
-    h.quad(j===4?W:j>=5?0xffbd32:K,off(u,c-w),off(u,c+w),off(v,m+q),off(v,m-q))
+    const color=j===4?W:j>=5?0xffbd32:K;
+    const p0=off(u,c-w),p1=off(u,c+w),p2=off(v,m+q),p3=off(v,m-q);
+    h.quad(color,p0,p1,p2,p3);
+    for(let [a,b] of [[p0,p3],[p1,p2]])h.quad(color,a,b,[b[0],b[1],b[2]+rr*.021],[a[0],a[1],a[2]+rr*.021])
    }
   }
   let fan=h.mesh(satin);fan.position.set(x,y,z);fan.name='prop';group.add(fan)
@@ -1292,6 +1295,29 @@ landMat.onBeforeCompile=shader=>{
  diffuseColor.rgb*=clamp((rock*.85+detail*.75+folds-.99)*.84,.34,1.18);
  `)
 };
+// Split foliage into a small number of instanced stands. Their silhouettes
+// have transparent gaps, avoiding a triangle per leaf on integrated GPUs.
+const forestCards=[],forestTiles=[];
+function sapling(kind){
+ const cv=document.createElement('canvas');cv.width=160;cv.height=256;
+ const c=cv.getContext('2d'),conifer=kind===0,rand=i=>hash(i,kind+129);
+ function twig(a,b,w,col){c.beginPath();c.moveTo(...a);c.lineTo(...b);c.strokeStyle=col;c.lineWidth=w;c.stroke()}
+ twig([80,256],[80,50],7,'#463b29');
+ for(let i=0;i<52;i++){
+   let y=conifer?204-i*3.64:146-100*rand(i+122),s=i%2?1:-1;
+   let x=80+s*(conifer?y*.289:55*Math.sqrt(Math.max(.1,1-((y-91)/85)**2)))*(.5+.52*rand(i));
+   let end=y+(conifer?13:-21);
+   twig([80,y+(conifer?-7:39)],[x,end],2,'#473e2d');
+   for(let k=0;k<23;k++){
+    let u=rand(i*169+k),v=rand(i*122+k+310),p=rand(i*135+k+710);
+    c.fillStyle=(conifer?['#234838','#2c5a3e','#427247','#687f45']:['#315332','#487138','#63883c','#93a651'])[Math.floor(clamp(1.2+p*1.9-v*1.2+(s<0?.47:0),0,3))];
+    c.beginPath();c.ellipse(mix(80,x,u)+(v-.5)*15,mix(y,end,u)+(v-.5)*(conifer?17:39),3+7*p,4+10*p,conifer?-s*.95:v*PI,0,TAU);c.fill()
+   }
+ }
+ let map=new T.CanvasTexture(cv);map.colorSpace=T.SRGBColorSpace;
+ return new T.MeshLambertMaterial({map,alphaTest:.39,side:T.DoubleSide})
+}
+forestCards.push(sapling(0),sapling(1));
 const reefMat=new T.MeshBasicMaterial({vertexColors:true,transparent:true,depthWrite:false,side:T.DoubleSide});
 for(let [ix,[cx,cz,rx,rz]] of islands.entries()){
  const s=ix<4?81:ix<9?108:155,w=Math.ceil(rx*2.55/s),h=Math.ceil(rz*2.55/s),x=cx-w*s/2,z=cz-h*s/2;
@@ -1319,7 +1345,7 @@ for(let [ix,[cx,cz,rx,rz]] of islands.entries()){
  let m=new T.Mesh(geo,landMat);m.position.set(cx,0,cz);scene.add(m);
  let strip=geo.clone(),ids=[];for(let j=0;j<geo.index.count;j+=3){let [a,b,c]=[geo.index.array[j],geo.index.array[j+1],geo.index.array[j+2]];if(foam[a*4+3]||foam[b*4+3]||foam[c*4+3])ids.push(a,b,c)}strip.setIndex(ids);let ips=strip.attributes.position;for(let k=0;k<ips.count;k++)ips.setY(k,.32);
  strip.setAttribute('color',new T.Float32BufferAttribute(foam,4));let sh=new T.Mesh(strip,reefMat);sh.position.copy(m.position);scene.add(sh);
- const copse=new Batch();
+ const copse=[[],[]];
  for(let j=0;j<(ix<4?3760:ix<9?1450:720);j++){
   let u=cx+(rand()-.5)*2*rx,v=cz+(rand()-.5)*2*rz,H=land(u,v);
   if(H<8||H>1240||noise(u*.001,v*.001)<.33)continue;
@@ -1327,13 +1353,27 @@ for(let [ix,[cx,cz,rx,rz]] of islands.entries()){
   let k=7+rand()*19;
   for(let m=0;m<4;m++){
    let xx=u+(hash(j,m)-.5)*105,zz=v+(hash(m,j)-.5)*105,size=k*(.5+.56*hash(j+3,m));
-   let y=land(xx,zz),r=size*.34,tone=C(0x193b30).lerp(C(0x65804c),hash(j+8,m)*.7);
-   for(let [dx,dz] of [[r,0],[0,r]]){
-    copse.quad(tone,[xx-dx,y-2,zz-dz],[xx+dx,y-2,zz+dz],[xx+dx*.08,y+size,zz+dz*.08],[xx-dx*.08,y+size,zz-dz*.08])
+   let y=land(xx,zz);
+   if(y<=4)continue;
+   if(airports[ix]){
+    const a=airports[ix],[cross,long]=coords(a,xx,zz);
+    if(Math.abs(cross)<146&&Math.abs(long)<a.run*.5+1280)continue
    }
+   copse[y<395&&hash(j,m+77)>.35?1:0].push([xx,y,zz,size])
   }
  }
- let obj=copse.mesh();scene.add(obj);copses.push({x:cx,z:cz,obj})
+ copse.forEach((patch,k)=>{
+  if(!patch.length)return;
+  const obj=new T.InstancedMesh(new T.PlaneGeometry(1,1),forestCards[k],patch.length*2);
+  patch.forEach(([x,y,z,h],i)=>{
+   let tone=C(0xd3eaba).multiplyScalar(.54+.52*hash(i,4));
+   for(let j=0;j<2;j++){
+    const m=new T.Matrix4().makeRotationY(i*2.41+j*PI/2);
+    m.scale(V(h*(k?.89:.67),h,1));m.setPosition(x,y+h*.405,z);
+    obj.setMatrixAt(2*i+j,m);obj.setColorAt(2*i+j,tone)
+   }
+  });scene.add(obj);copses.push({x:cx,z:cz,obj})
+ })
 }
 // Set runway layers slightly apart to remain visible on long approaches.
 // Asphalt aggregate, pavement joints and touchdown rubber. Reuse one mipmapped texture.
@@ -1366,29 +1406,6 @@ function litSign(a,x,z,text,yaw){
  let [u,v]=world(a,x,z);m.position.set(u,a.h+1.2,v);m.rotation.y=yaw;scene.add(m)
 }
 const runwayTags=[];
-// Split foliage into a small number of instanced stands. Their silhouettes
-// have transparent gaps, avoiding a triangle per leaf on integrated GPUs.
-const forestCards=[],forestTiles=[];
-function sapling(kind){
- const cv=document.createElement('canvas');cv.width=160;cv.height=256;
- const c=cv.getContext('2d'),conifer=kind===0,rand=i=>hash(i,kind+129);
- function twig(a,b,w,col){c.beginPath();c.moveTo(...a);c.lineTo(...b);c.strokeStyle=col;c.lineWidth=w;c.stroke()}
- twig([80,256],[80,50],7,'#463b29');
- for(let i=0;i<52;i++){
-   let y=conifer?204-i*3.64:146-100*rand(i+122),s=i%2?1:-1;
-   let x=80+s*(conifer?y*.289:55*Math.sqrt(Math.max(.1,1-((y-91)/85)**2)))*(.5+.52*rand(i));
-   let end=y+(conifer?13:-21);
-   twig([80,y+(conifer?-7:39)],[x,end],2,'#473e2d');
-   for(let k=0;k<23;k++){
-    let u=rand(i*169+k),v=rand(i*122+k+310),p=rand(i*135+k+710);
-    c.fillStyle=(conifer?['#234838','#2c5a3e','#427247','#687f45']:['#315332','#487138','#63883c','#93a651'])[Math.floor(clamp(1.2+p*1.9-v*1.2+(s<0?.47:0),0,3))];
-    c.beginPath();c.ellipse(mix(80,x,u)+(v-.5)*15,mix(y,end,u)+(v-.5)*(conifer?17:39),3+7*p,4+10*p,conifer?-s*.95:v*PI,0,TAU);c.fill()
-   }
- }
- let map=new T.CanvasTexture(cv);map.colorSpace=T.SRGBColorSpace;
- return new T.MeshLambertMaterial({map,alphaTest:.39,side:T.DoubleSide})
-}
-forestCards.push(sapling(0),sapling(1));
 function airfieldDetails(a,idx){
  const A=new Batch(),metal=new Batch(),rail=0x687571;
  const H=a.h,half=a.run*.5,warm=[0,2,4,6,7].includes(idx);
@@ -1652,7 +1669,7 @@ function scenery(x,y,z){
    m.scale.set(Math.max(1,d/1990),Math.max(1,d/505),1)
  }
  }
- for(let t of copses)t.obj.visible=Math.abs(x-t.x)<6500&&Math.abs(z-t.z)<6500;
+ for(let t of copses)t.obj.visible=Math.abs(x-t.x)<9900&&Math.abs(z-t.z)<9900;
 }
 
 const K=1.94384,FT=3.28084,keys=new Set(),has=k=>keys.has(k),axis=(a,b)=>Number(has(a))-Number(has(b)),hasTouch=navigator.maxTouchPoints>0;
@@ -2213,6 +2230,22 @@ function cockpit(){
 }
 function drawHUD(){
  const s=st;ctx.clearRect(0,0,W,H);const thin=W<790,short=H<510,wx=W/2,hy=H/2;
+ // Keep individual PAPI lamps readable below the pixel size of a bulb.
+ if(!s.ground&&view!==2)for(let {a,m,s:side,j} of papis){
+  if(j||!m.visible)continue;
+  let [offset,long]=coords(a,s.x,s.z),d=long*side-a.run*.5+283;
+  if(d<330||d>4900||Math.abs(offset)>d*.19||s.y-a.h>d*.18)continue;
+  let pos=m.position.clone().project(cam),q=papis.find(o=>o.a===a&&o.s===side&&o.j===1).m.position.clone().project(cam);
+  if(pos.z>1||pos.z<0||Math.abs(pos.x)>1||Math.abs(pos.y)>1)continue;
+  let dx=(q.x-pos.x)*wx,dy=(pos.y-q.y)*hy,k=Math.max(1,4.5/Math.max(.01,Math.hypot(dx,dy)));
+  ctx.save();ctx.globalAlpha=smooth(330,560,d)*smooth(4900,3200,d);
+  for(let lamp of papis)if(lamp.a===a&&lamp.s===side){
+   let white=lamp.m.material.color.g>.5;
+   ctx.fillStyle=white?'#fffce8':'#ff2c0a';ctx.shadowColor=white?'#ffebbc':'#ff3514';ctx.shadowBlur=4;
+   ctx.beginPath();ctx.arc(wx*(1+pos.x)+dx*k*lamp.j,hy*(1-pos.y)+dy*k*lamp.j,1.68,0,TAU);ctx.fill()
+  }
+  ctx.restore()
+ }
  if(view===1)cockpit();
  let a=airports[s.dest],x=a.x-s.x,z=a.z-s.z,dist=Math.hypot(x,z),course=wrap(Math.atan2(x,-z)-s.head);
  let g=(s.head/R+360)%360;let by=short?11:22;if(W>=672){
