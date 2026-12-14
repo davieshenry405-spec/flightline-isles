@@ -5,7 +5,7 @@
 'use strict';
 const manifest={
   "name": "flightline-isles",
-  "version": "2.0.0",
+  "version": "3.0.0",
   "private": true,
   "scripts": {
     "start": "node flightline.cjs",
@@ -95,7 +95,7 @@ ws.on('connection',s=>{
 });
 http.listen(Number(process.env.PORT)||10000,'0.0.0.0',()=>console.log('Flightline ready'));
 
-function page(){return String.raw`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>Flightline • Alder Isles • 2.0</title>
+function page(){return String.raw`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>Flightline • Alder Isles • 3.0</title>
 <style>
 @font-face{font-family:Barlow;src:url(data:font/woff2;base64,BARLOWFONT);font-weight:700}
 @font-face{font-family:Manrope;src:url(data:font/woff2;base64,MANROPEFONT);font-weight:200 800}
@@ -191,6 +191,32 @@ h1{font-size:clamp(36px,11vw,73px);margin:10px 0}h1 br{display:none}
 #fleet{grid-template-columns:repeat(2,1fr)}#hudbar{top:8%}
 }
 @media(max-height:430px){h1{font-size:11vh}.micro{font-size:8px}#stats{margin:9px 0 12px}#selection{top:43%}#count{font-size:12px}.eyebrow{font-size:9px}.brand{font-size:20px}#stick{width:90px}#alert{top:25%;font-size:11px}}
+#dispatch label:first-child{flex:1.36}
+#dispatch label{padding-inline:clamp(9px,1.4vw,23px)}
+#dispatch select{font-size:clamp(12px,1.22vw,18px)}
+#dispatch label:after{right:9px}
+#fly{width:18%}
+#pilot.active,.panel .tool.active{background:#12433d;color:#92f5ce;border-color:#54c7a2}
+#destinations{display:grid;grid-template-columns:repeat(3,1fr);margin-top:12px}
+#destinations button{height:auto;padding:10px;text-align:left;justify-content:start;line-height:1.4}
+#destinations b{color:#84eac7;min-width:34px}
+#destinations button.active{background:#49281f;color:#ffbf99;border-color:#e47752}
+#destinations button.active b{color:#ff9864}
+#destinations small{color:#aac3d4;font-size:10px;display:block}
+#chart{max-height:40vh}
+#systems{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0}
+#systems button{height:auto;min-height:64px;flex-direction:column;gap:4px}
+#systems small{font-size:11px;color:#adcad8;font-weight:650}
+.altbug{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;padding:13px;background:#071524;border-radius:8px}
+.altbug strong{font-size:20px;min-width:112px;text-align:center;color:#94ebc6}
+.altbug button{height:30px}
+#content .row{gap:8px;justify-content:start}
+@media(max-aspect-ratio:4/5){#fly{grid-column:1/-1;width:100%;min-height:40px}#dispatch label{border:none!important}#dispatch select{font-size:13px}#dispatch{bottom:2%}#drag{display:none}#selection{top:12%}}
+@media(max-width:790px){#dispatch label{padding-inline:6px}#dispatch label:after{right:4px}#destinations button{padding:5px;font-size:11px;gap:3px}#destinations b{min-width:24px}#pilot{padding:0 6px}#hudbar .tool{padding:0 5px}}
+@media(max-width:580px){#destinations{grid-template-columns:1fr 1fr}#chart{max-height:31vh}.altbug{gap:4px;padding:8px 1px}.altbug strong{font-size:15px;min-width:80px}.altbug button{padding:0 6px}#systems button{font-size:12px}#systems small{font-size:10px}}
+@media(min-height:500px){#alert{top:max(17%,110px)}}
+@media(max-height:499px){#alert{top:27%;font-size:11px;padding:6px 10px}}
+@media(max-width:480px){.brand svg{display:none}.brand{font-size:18px}.mode,.top .tool{padding-inline:6px;font-size:10px}.top .row{gap:4px}}
 </style></head>
 <body>
 <canvas id="view"></canvas><canvas id="hud" hidden></canvas>
@@ -204,10 +230,11 @@ h1{font-size:clamp(36px,11vw,73px);margin:10px 0}h1 br{display:none}
 <div id="dispatch" class="controls">
 <label><span class="micro">Departure</span><select id="base" aria-label="Departure"></select></label>
 <label><span class="micro">Start</span><select id="start" aria-label="Start"><option>In flight</option><option selected>On runway</option><option>Final approach</option></select></label>
+<label><span class="micro">Handling</span><select id="handling" aria-label="Handling"><option>Beginner</option><option>Advanced</option></select></label>
 <label><span class="micro">Light</span><select id="light" aria-label="Light"><option>Daylight</option><option>Golden hour</option></select></label>
 <button id="fly" class="launch">Fly now <svg viewBox="0 0 32 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M0 12H30M20 2L30 12 20 22"/></svg></button>
 </div></div>
-<div id="hudbar" hidden><button id="cam" class="tool">View</button><button class="tool" id="map">Map</button><button class="tool" id="quick">?</button><button class="tool" id="pause">Ⅱ</button></div>
+<div id="hudbar" hidden><button id="cam" class="tool">View</button><button class="tool" id="map">Map</button><button class="tool" id="pilot">AP</button><button class="tool" id="quick">?</button><button class="tool" id="pause">Ⅱ</button></div>
 <div id="touch" hidden><div id="stick"><div id="knob"></div></div><div><div class="row"><button id="gear" class="tool">Gear</button><button id="flap" class="tool">Flaps</button><button id="auto" class="tool">Hold</button></div><br><div class="row"><button id="dec" class="tool">−</button><button id="inc" class="tool">+</button><button id="brake" class="tool">Brake</button></div></div></div>
 <div id="alert" hidden></div>
 <div id="modal" class="screen overlay" hidden><div class="panel"><div class="row"><h2 id="title"></h2><button id="close" class="tool">Close ×</button></div><div id="content"></div></div></div>
@@ -265,6 +292,26 @@ class Batch{
  g.setIndex(this.i);return new T.Mesh(g,mat)
  }
 }
+// Interpolate the longitudinal profile with bounded, shape-preserving tangents.
+function fairing(points,steps){
+ let result=[];
+ function slope(i,k){
+  const diff=j=>(points[j+1][k]-points[j][k])/(points[j+1][0]-points[j][0]);
+  if(i===0)return diff(0);
+  if(i===points.length-1)return diff(i-1);
+  let a=diff(i-1),b=diff(i);return a*b<=0?0:2*a*b/(a+b)
+ }
+ for(let i=0;i<points.length-1;i++){
+  let a=points[i],b=points[i+1],length=b[0]-a[0];
+  let count=a[1]===b[1]&&a[2]===b[2]?1:steps;
+  for(let j=0;j<count;j++){
+   let t=j/count,f=t*t*(3-2*t);
+   result.push(a.map((v,k)=>k?mix(v,b[k],f)+length*t*(1-t)*((1-t)*slope(i,k)-t*slope(i+1,k)):v+length*t))
+  }
+ }
+ result.push(points.at(-1));return result
+}
+const canopyGeo=new T.SphereGeometry(1,36,22),casingGeo=new T.CylinderGeometry(1,1,1,40);
 const planes=new Map();
 function model(id){
  if(planes.has(id))return planes.get(id).clone();
@@ -272,22 +319,23 @@ function model(id){
  const W=0xf9f9f4,N=0x132c43,G=0x365e75,S=0xc7d3dd,M=0x87959e,K=0x131924,skin=sport||bi?A:W;
  const group=new T.Group(),body=new Batch(),wheels=new Batch(),lights=new Batch(),fans=[];
  const nose=single?-.88:-1;
- const sections=delta?[[-1,.015,-.28],[-.66,.7,-.08],[-.52,1,0],[.46,1,0],[.996,.08,.15]]:
+ const controlPoints=delta?[[-1,.015,-.28],[-.66,.7,-.08],[-.52,1,0],[.46,1,0],[.996,.08,.15]]:
  single?[[-.88,.68,-.08],[-.77,.83,-.06],[-.44,.96,-.02],[-.31,1.05,.08],[.04,1.02,.08],[.36,.74,.02],[.90,.21,.13],[1,.055,.22]]:
  [[-1,.025,-.24],[-.98,.36,-.24],[-.94,.62,-.18],[-.88,.84,-.12],[-.81,.965,0],[-.70,1,0],[.48,1,0],[.62,.96,.06],[.77,.69,.20],[.96,.19,.4],[1,.02,.45]];
- const at=(s,i)=>{let a=i*TAU/40;return [r*s[1]*Math.cos(a),r*(s[1]*Math.sin(a)+s[2]),l*s[0]]};
- for(let j=1;j<sections.length;j++)for(let i=0;i<40;i++){
- let y=Math.sin((i+.5)*TAU/40),c=y<-.5?D:y<-.28?A:y<-.15?W:y<0?D:skin;
+ const sections=fairing(controlPoints,4),sides=64;
+ const at=(s,i)=>{let a=i*TAU/sides;return [r*s[1]*Math.cos(a),r*(s[1]*Math.sin(a)+s[2]),l*s[0]]};
+ for(let j=1;j<sections.length;j++)for(let i=0;i<sides;i++){
+ let y=Math.sin((i+.5)*TAU/sides),c=y<-.5?D:y<-.28?A:y<-.15?W:y<0?D:skin;
  body.quad(c,at(sections[j-1],i),at(sections[j-1],i+1),at(sections[j],i+1),at(sections[j],i));
  for(let [k,idx] of [i,i+1,i+1,i].entries()){
-  let a=idx*TAU/40,m=k<2?j-1:j,u=sections[Math.max(0,m-1)],v=sections[Math.min(sections.length-1,m+1)];
+  let a=idx*TAU/sides,m=k<2?j-1:j,u=sections[Math.max(0,m-1)],v=sections[Math.min(sections.length-1,m+1)];
   const n=V(Math.cos(a),Math.sin(a),-r*((v[1]-u[1])+(v[2]-u[2])*Math.sin(a))/(l*(v[0]-u[0]))).normalize();
   body.n.splice(body.n.length-12+k*3,3,n.x,n.y,n.z)
  }
  }
  if(single){
- body.orb(N,0,r*.63,-.14*l,r*.91,r*.85,l*.335);
- body.orb(G,0,r*.71,-.18*l,r*.875,r*.8,l*.24);
+ body.add(canopyGeo,N,0,r*.63,-.14*l,r*.91,r*.85,l*.335);
+ body.add(canopyGeo,G,0,r*.71,-.18*l,r*.875,r*.8,l*.24);
  for(let z of [-.33,-.12,.05])body.orb(D,0,.84*r,z*l,r*.925,(z===-.12?.69:.58)*r,.024*l);
  body.tube(A,0,-.07*r,-.845*l,.72*r,.09*l,.72*r,PI/2);
  }else{
@@ -311,21 +359,35 @@ function model(id){
  }
   const point=(sg,u,ch,ht,base)=>[sg*u,ht,base+ch];
  function foil(s,y,start,span,root,tip,sweep,rise,col,winglet=false){
- let edges=[[0,0],[.075,.086],[.26,.126],[.68,.07],[1,0],[.4,-.028],[.08,-.025],[0,0]];
+ let edges=[[0,.011],[.006,.036],[.025,.059],[.065,.083],[.12,.103],[.21,.119],[.29,.121],[.45,.109],[.68,.068],[1,0],[.68,-.012],[.38,-.025],[.15,-.023],[.055,-.017],[.013,-.006],[0,.011]];
+ const hingeIndex=8;
  for(let [a,b0] of [[0,.16],[.16,.41],[.41,.64],[.64,.84],[.84,.94],[.94,1]]){
  function pt(u,k){let [x,h]=edges[k],ch=mix(root,tip,u);return point(s,u*span,ch*x,y+rise*(.58*u+.42*u*u)+h*ch,start+sweep*u)}
  let movable=span===b&&a>=.16&&b0<=.84;
- for(let j=0;j<7;j++)if(!movable||j!==3&&j!==4)body.quad(a>=.94?A:a>=.84?D:j===0?M:j===3?S:col,pt(a,j),pt(b0,j),pt(b0,j+1),pt(a,j+1));
+ function section(mesh,u,v,j,color,pivot){
+  let vs=[[u,j],[v,j],[v,j+1],[u,j+1]];
+  const at=(x,k)=>V(...pt(x,k));
+  mesh.quad(color,...vs.map(([x,k])=>at(x,k).sub(pivot).toArray()));
+  for(let [i,[x,k]] of vs.entries()){
+   const along=at(v,k).sub(at(u,k));
+   let i0=k===0?edges.length-2:k-1,i1=k===edges.length-1?1:k+1;
+   if(k===9){i0=j===8?8:9;i1=j===8?9:10}
+   let n=along.cross(at(x,i1).sub(at(x,i0))).normalize();
+   mesh.n.splice(mesh.n.length-12+i*3,3,n.x,n.y,n.z)
+  }
+ }
+ for(let j=0;j<edges.length-1;j++)if(!movable||j!==8&&j!==9)section(body,a,b0,j,a>=.94?A:a>=.84?D:j===0?M:j===8?S:col,V());
  if(movable){
-  const pivot=V(...pt(a,3)),hinge=V(...pt(b0,3)).sub(pivot).normalize(),part=new Batch();
-  function q(v,k){return V(...pt(v,k)).sub(pivot).toArray()}
-  for(let j of [3,4])part.quad(j===3?0xc4d1da:0x939ea7,q(a+.001,j),q(b0-.001,j),q(b0-.001,j+1),q(a+.001,j+1));
+  const pivot=V(...pt(a,hingeIndex)),hinge=V(...pt(b0,hingeIndex)).sub(pivot).normalize(),part=new Batch();
+  for(let j of [8,9])section(part,a+.0004,b0-.0004,j,j===8?0xc4d1da:0x939ea7,pivot);
+  part.quad(0x566573,...[[a,8],[b0,8],[b0,10],[a,10]].map(([x,j])=>V(...pt(x,j)).sub(pivot).toArray()));
   let obj=part.mesh(satin);obj.position.copy(pivot);obj.name=a>=.64?'aileron':'flap';obj.userData={s,axis:hinge.toArray()};group.add(obj)
  }
-  if(b0===1){for(let i=1;i<6;i++)body.quad(A,pt(1,0),pt(1,i),pt(1,i+1),pt(1,0))}
+  if(b0===1){for(let i=1;i<edges.length-2;i++)body.quad(A,pt(1,0),pt(1,i),pt(1,i+1),pt(1,0))}
  }
  if(winglet){
- const z=start+sweep;body.quad(A,[s*span,y+rise,z],[s*span*1.04,y+rise+span*.115,z+tip*.72],[s*span*1.04,y+rise+span*.115,z+tip*1.01],[s*span,y+rise,z+tip])
+ const w=(t,edge)=>[s*span*(1+.037*(1-Math.exp(-3*t))+.011*t),y+rise+span*.122*t*t,start+sweep+tip*(edge?1+.03*t:.69*t)];
+ for(let i=0;i<10;i++)body.quad(A,w(i/10,0),w((i+1)/10,0),w((i+1)/10,1),w(i/10,1))
  }
  }
  const wingY=high?.74*r:bi?-.54*r:single?-.25*r:-.56*r;
@@ -343,8 +405,8 @@ function model(id){
      let rw=Math.min(.145*r,.175*L/count),rh=r*(small?.24:.122);
      function windowPane(offset,w,h){
        let point=(t,scale)=>{let y=offset+h*Math.sin(t),x=Math.sqrt(1.008-y*y);return [s*r*(x+scale),r*y,z+w*Math.cos(t)]};
-       for(let j=0;j<8;j++){let t=j*PI/4;
-        body.quad(j<4?0x203d54:0x0c1b32,point(t,0),point(t+PI/4,0),[s*r*Math.sqrt(1.008-offset*offset),r*offset,z],[s*r*Math.sqrt(1.008-offset*offset),r*offset,z+r*.0001])
+       for(let j=0;j<16;j++){let t=j*PI/8;
+        body.quad(j<8?0x203d54:0x0c1b32,point(t,0),point(t+PI/8,0),[s*r*Math.sqrt(1.008-offset*offset),r*offset,z],[s*r*Math.sqrt(1.008-offset*offset),r*offset,z+r*.0001])
        }
      }
      windowPane(.217,rw,rh/r);
@@ -360,11 +422,19 @@ function model(id){
     const u=rear?r*1.23:b*(delta?.32+.22*k:.32+.285*k),rr=r*(rear?.445:delta?.58:jet?.535:.42),
     yy=rear?r*.33:wingY+(jet?-.70*r:-.39*r),zz=rear?.565*l:baseZ+u/b*back+(delta?.66*l:jet?.012*l:.014*l);
     body.box(M,s*u,yy+.42*rr,zz+.66*rr,.39*rr,2.08*rr,2.3*rr);
-    body.tube(jet?A:W,s*u,yy,zz,rr,rr*2.6,rr,PI/2);
-    body.tube(M,s*u,yy,zz-1.3*rr,rr*1.01,rr*.14,rr*1.01,PI/2);
-    body.tube(K,s*u,yy,zz-1.39*rr,rr*.87,rr*.05,rr*.87,PI/2);
-    body.tube(D,s*u,yy,zz+1.56*rr,rr*.76,rr*.62,rr*.76,PI/2);
-    body.tube(K,s*u,yy,zz+1.91*rr,rr*.59,rr*.14,rr*.59,PI/2);
+    let profile=[[-1.386,.86],[-1.407,.91],[-1.39,.96],[-1.343,.993],[-1.245,1.008],[-.7,1.023],[.54,.991],[.93,.952],[1.23,.855],[1.34,.775]];
+    let skin=(i,j)=>{let [z,r]=profile[i],a=TAU*j/40;return [s*u+rr*r*Math.cos(a),yy+rr*r*Math.sin(a),zz+rr*z]};
+    for(let i=1;i<profile.length;i++)for(let j=0;j<40;j++){
+     body.quad(i<=4?M:jet?A:W,skin(i-1,j),skin(i-1,j+1),skin(i,j+1),skin(i,j));
+     for(let t=0;t<4;t++){
+      let k=i-(t<2?1:0),v=V(...skin(Math.min(k+1,profile.length-1),j)).sub(V(...skin(Math.max(k-1,0),j))),a=TAU*(j+(t===1||t===2?1:0))/40;
+      let n=V(v.z*Math.cos(a),v.z*Math.sin(a),-v.x*Math.cos(TAU*j/40)-v.y*Math.sin(TAU*j/40)).normalize();
+      body.n.splice(body.n.length-12+3*t,3,n.x,n.y,n.z)
+     }
+    }
+    body.add(casingGeo,K,s*u,yy,zz-1.39*rr,rr*.87,rr*.05,rr*.87,PI/2);
+    body.add(casingGeo,D,s*u,yy,zz+1.56*rr,rr*.76,rr*.62,rr*.76,PI/2);
+    body.add(casingGeo,K,s*u,yy,zz+1.91*rr,rr*.59,rr*.14,rr*.59,PI/2);
     body.orb(M,s*u,yy,zz-1.44*rr,.24*rr,.25*rr,.35*rr);
     if(!jet)fans.push([s*u,yy,zz-1.65*rr,Math.min(b*(n===4?.126:.196),r*1.44)]);
     else for(let j=0;j<12;j++){let a=j*PI/6;body.box(0x455261,s*u+.52*rr*Math.cos(a),yy+.52*rr*Math.sin(a),zz-1.43*rr,.53*rr,.065*rr,.045*rr,0,0,a+.23)}
@@ -448,9 +518,14 @@ const airports=[
  {code:'ALD',name:'Alder Bay',x:-2850,z:0,h:19,run:3080,heading:0},
  {code:'TOR',name:'Torvik',x:11200,z:-12900,h:44,run:2660,heading:60},
  {code:'PNT',name:'Pointe Verde',x:-14500,z:-9200,h:15,run:2280,heading:140},
- {code:'SKY',name:'Skye Ridge',x:6800,z:13600,h:348,run:2600,heading:90}
+ {code:'SKY',name:'Skye Ridge',x:6800,z:13600,h:348,run:2600,heading:90},
+ {code:'BRI',name:'Brindle Cay',x:-19600,z:-18800,h:8,run:2360,heading:30},
+ {code:'EAS',name:'Eastwatch',x:19900,z:-5100,h:61,run:2540,heading:160},
+ {code:'LUM',name:'Lumen Reef',x:-19400,z:18300,h:12,run:2450,heading:110},
+ {code:'HAV',name:'Haven Sound',x:-5100,z:18800,h:26,run:2680,heading:180},
+ {code:'SOL',name:'Solvik',x:19000,z:17100,h:110,run:2520,heading:300}
 ];
-const islands=[[0,-1200,6550,8060,2300],[10800,-15100,5230,6540,1500],[-14700,-11100,5520,5300,1280],[6100,12000,5900,5140,2120],[-14300,8600,3170,5700,1360],[18200,4700,3520,5200,1880],[-4500,-19500,4830,2900,1330],[-4850,9660,1610,1420,320],[-9800,2100,1190,2000,460],[15100,12200,1950,1260,540]];
+const islands=[[0,-1200,6550,8060,2300],[10800,-15100,5230,6540,1500],[-14700,-11100,5520,5300,1280],[6100,12000,5900,5140,2120],[-18800,-18900,3600,3000,370],[18900,-5100,3550,3860,1320],[-19600,17600,3690,2860,290],[-6000,19000,4240,3670,830],[18900,18000,3960,3910,1650],[-14300,8600,3170,5700,1360],[18200,4700,3520,5200,1880],[-4500,-19500,4830,2900,1330],[-4850,9660,1610,1420,320],[-9800,2100,1190,2000,460],[15100,12200,1950,1260,540]];
 const copses=[];const sc=new Batch(),beams=new Batch(),trees=new Batch(),stones=new Batch();
 function coords(a,x,z){let t=a.heading*R,c=Math.cos(t),s=Math.sin(t);return [(x-a.x)*c+(z-a.z)*s,(z-a.z)*c-(x-a.x)*s]}
 function world(a,x,z){let t=a.heading*R;return [a.x+Math.cos(t)*x-Math.sin(t)*z,a.z+Math.sin(t)*x+Math.cos(t)*z]}
@@ -510,7 +585,7 @@ landMat.onBeforeCompile=shader=>{
 };
 const reefMat=new T.MeshBasicMaterial({vertexColors:true,transparent:true,depthWrite:false,side:T.DoubleSide});
 for(let [ix,[cx,cz,rx,rz]] of islands.entries()){
- const s=ix<4?93:158,w=Math.ceil(rx*2.55/s),h=Math.ceil(rz*2.55/s),x=cx-w*s/2,z=cz-h*s/2;
+ const s=ix<4?93:ix<9?115:158,w=Math.ceil(rx*2.55/s),h=Math.ceil(rz*2.55/s),x=cx-w*s/2,z=cz-h*s/2;
  const geo=new T.PlaneGeometry(s*w,s*h,w,h);geo.rotateX(-PI/2);let pos=geo.attributes.position;
  let grid=new Float32Array(pos.count),col=[],foam=[],deep=new T.Color(0x2396a3);
  patches.push({x,z,w,h,s,grid});
@@ -518,6 +593,7 @@ for(let [ix,[cx,cz,rx,rz]] of islands.entries()){
  let u=cx+pos.getX(k),v=cz+pos.getZ(k),l=relief(u,v,ix);pos.setY(k,l);grid[k]=l;
  let variance=noise(.00184*u,.00184*v),e=l+variance*105;
  let c=C(0xeed598).lerp(C(0x909358),smooth(4,18,l)).lerp(C(0x375c40),smooth(40,550,e)).lerp(C(0x394c3b),smooth(500,1050,e)).lerp(C(0x777475),smooth(800,1260,e)).lerp(C(0xf8fcff),smooth(1360,1690,e+variance*140));
+ if(ix>=4&&ix<9&&l>1&&l<540)c.lerp(C([0xcabe73,0x425c45,0x64ac7b,0x779e55,0x575c51][ix-4]),.52);
  c.multiplyScalar(.72+.25*variance+rand()*.22);col.push(c.r,c.g,c.b);
  let shore=deep.clone().lerp(C(0x53e2ca),smooth(-93,0,l)).lerp(C(0xe0f8db),smooth(-15,2,l));foam.push(shore.r,shore.g,shore.b,l>0||l< -110?0:.77*smooth(-110,-22,l))
  }
@@ -535,7 +611,7 @@ for(let [ix,[cx,cz,rx,rz]] of islands.entries()){
  let strip=geo.clone(),ids=[];for(let j=0;j<geo.index.count;j+=3){let [a,b,c]=[geo.index.array[j],geo.index.array[j+1],geo.index.array[j+2]];if(foam[a*4+3]||foam[b*4+3]||foam[c*4+3])ids.push(a,b,c)}strip.setIndex(ids);let ips=strip.attributes.position;for(let k=0;k<ips.count;k++)ips.setY(k,.32);
  strip.setAttribute('color',new T.Float32BufferAttribute(foam,4));let sh=new T.Mesh(strip,reefMat);sh.position.copy(m.position);scene.add(sh);
  const copse=new Batch();
- for(let j=0;j<(ix<4?2900:680);j++){
+ for(let j=0;j<(ix<4?2900:ix<9?1150:680);j++){
   let u=cx+(rand()-.5)*2*rx,v=cz+(rand()-.5)*2*rz,H=land(u,v);
   if(H<22||H>1240||noise(u*.001,v*.001)<.33)continue;
   if(airports[ix]){let [a,b]=coords(airports[ix],u,v);if(Math.abs(a)<500&&Math.abs(b)<airports[ix].run*.5+450)continue}
@@ -631,6 +707,44 @@ function airport(a,idx){
    let m=new T.Mesh(new T.BoxGeometry(3.4,1.6,.32),new T.MeshBasicMaterial({color:0xff2921}));
    m.position.set(xx,H+1.55,zz+s*1.08);m.rotation.y=yaw;papis.push({m,a,s,j});scene.add(m)
   }
+ }
+ if(idx>=4){
+  // Regional terminals, hangars, windsocks and five island landmarks.
+  let accent=[0xe26b34,0x34749a,0x17a88f,0x6e8954,0x963b42][idx-4];
+  for(let j=-1;j<=1;j++){
+   bx(0xe2ded6,231,7,71*j,48,14,66);bx(accent,231,15,71*j,52,2,69);
+   bx(0x2b546c,206,7,71*j,2,9,60);
+   for(let i=-4;i<=4;i++)bx(0xbacec8,205,7,71*j+i*7,.6,10,.38)
+  }
+  for(let n=0;n<4;n++){
+   let z=170+72*n;
+   bx(0xd0d6d6,210,9,z,61,18,61);bx(0x475863,179,8,z,2,15,49);
+   bx(accent,210,18,z,63,2,64);line(169,z,42,.56,0xffce4d)
+  }
+  bx(0xdde0ce,172,16,-163,10,32,10);bx(0x1f4055,172,34,-163,18,6,18);bx(accent,172,38,-163,20,2,20);
+  bx(0xf53b20,172,41,-163,1.5,3,1.5,true);
+  for(let q of [-1,1]){
+   bx(0xededed,58,6,710*q,.26,12,.26);
+   for(let i=0;i<6;i++)bx(i%2?0xf1ede2:0xff5018,58+i*.87,11.7-i*.17,710*q,1,1.7-i*.19,1.7-i*.19)
+  }
+  for(let n=0;n<54;n++){
+    let u=390+n%6*54,v=(Math.floor(n/6)-4)*65,h=4+hash(n,idx)*6;
+    bx(0xe6decc,u,h*.5,v,25,h,21);bx(n%2?accent:0x657481,u,h,v,28,1.3,24)
+  }
+  if(idx===4)for(let i=0;i<13;i++){
+   let q=world(a,-445,820);local.tube(i===12?0x382936:i%3?0xf1ede1:0xcb4836,q[0],H+3+i*6,q[1],i>10?9:10-i*.37,6,i>10?9:10-i*.37);
+   bx(0xffefac,-445,69,820,16,5,16,true)
+  }
+  if(idx===5)for(let i=0;i<4;i++){let q=world(a,-408,485-i*225);bx(0xd5d6db,-408,17,485-i*225,14,34,14);local.orb(0xf7f9fc,q[0],H+42,q[1],21,21,21)}
+  if(idx===6)for(let i=0;i<24;i++){
+    let q=world(a,-144,55*i-660);local.tube(0x694429,q[0],H+8,q[1],.63,16,.63);
+    for(let j=0;j<5;j++)local.orb(0x296d47,q[0],H+16,q[1],8,.82,2,.13,j*1.26,.17)
+  }
+  if(idx===7)for(let i=0;i<6;i++){
+   bx(accent,-405,30,212*i-560,7,60,8);bx(0xf4e6cf,-405,62,212*i-560,102,4,6);bx(0x404951,-405,49,212*i-560,13,9,11)
+  }
+  if(idx===8)for(let i=0;i<21;i++)bx(i%2?0xf6efdc:0xcf3630,-462,4+i*8,370,11-i*.42,8,11-i*.42);
+  let group=new T.Group();group.add(local.mesh(),lamps.mesh(glow));scene.add(group);fieldProps.push({a,group});return
  }
  // Terminal with a glass curtain wall, apron gates, floodlights and maintenance hangars.
  for(let i=-3;i<=3;i++){
@@ -757,7 +871,7 @@ for(let p of fleet){
   thrust:p.type==='delta'?5.45:p.jet?mix(5.1,3.66,weight):aerobatic?5.1:3.25,
   vr:Math.ceil(p.vs*1.06),reference:Math.ceil(p.vs*1.23)})
 }
-let assist=read('assist','1')!=='0',shortThrow=read('fine','0')==='1';
+let assist=read('controls3','1')!=='0',shortThrow=read('fine','0')==='1';
 function spawn(p,a,start=1){
  const final=start===2,ground=start===1;
  const [x,z]=world(a,0,ground?a.run/2-154:final?a.run/2+3100:a.run/2+3900);
@@ -765,7 +879,7 @@ function spawn(p,a,start=1){
  const path=final?-.0508:0;
  const s={x,z,y:a.h+(ground?0:final?169:720),head:a.heading*R,bank:0,pitch:path,climb:Math.sin(path)*v,speed:v,path,
  throttle:0,engine:0,gear:start!==0,flap:final?2:ground?1:0,ground,ap:false,
- hold:0,stall:false,airTime:0,distance:0,arrived:false,landing:null,dest:airports.indexOf(a),brake:false,
+ hold:0,nav:false,orbiting:false,powerAuto:false,pitchTrim:null,targetBank:0,stall:false,airTime:0,distance:0,arrived:false,landing:null,dest:airports.indexOf(a),brake:false,
  pitchRate:0,rollRate:0,yawRate:0,trim:final?path:0,load:1,alpha:0,gearTravel:start===0?1:0,flapTravel:final?2:ground?1:0,spool:0,
  spring:0,lastV:0,elapsed:0,agl:0};
  if(!ground){s.throttle=s.engine=clamp((dragForce(s,p)+9.81*Math.sin(path))/p.thrust,.05,1);s.alpha=trimAngle(s,p);s.pitch+=s.alpha}
@@ -790,7 +904,7 @@ function physics(s,p,u,dt){
  s.brake=u.brake;
  s.spring=lag(s.spring,0,4,dt);
  const vmin=(p.vs/K)*(1-.078*s.flapTravel),authority=clamp(s.speed/vmin,.24,1.2),vmax=velocity(p);
- if(Math.abs(u.pitch)+Math.abs(u.bank)+Math.abs(u.rudder)>.06)s.ap=false;
+ flightDirector(s,p,u,dt);
  const a=p.thrust*s.engine-dragForce(s,p)-9.81*Math.sin(s.ground?0:s.path);
  s.speed=clamp(s.speed+dt*a,0,1.25*vmax);
  s.lastV=lag(s.lastV,a,3,dt);
@@ -802,22 +916,19 @@ function physics(s,p,u,dt){
    s.bank=0;s.path=0;s.alpha=s.pitch;s.load=1;s.stall=false;
    if(s.speed*K>=p.vr&&s.pitch>.054){
      s.ground=false;s.airTime=0;s.landing=null;s.arrived=false;s.y+=.085;
-     s.path=.035;s.pitch=s.path+trimAngle(s,p);s.trim=.12;s.departure=s.y;s.rollRate=s.pitchRate=0
+     s.path=.035;s.pitch=s.path+trimAngle(s,p);s.trim=assist?.12:0;s.departure=s.y;s.rollRate=s.pitchRate=0
    }
  }else{
    s.airTime+=dt;
    let response=1-.23*p.weight,rate=1-.43*smooth(.64,1.18,s.speed/vmax);
-   let rollCmd=u.bank*p.rollSpeed*rate*fine*clamp(authority,.48,1);
-   if(!u.bank&&(s.ap||assist&&!p.aerobatic))rollCmd=clamp(-s.bank*1.18,-p.rollSpeed*.62,p.rollSpeed*.62);
-   s.rollRate=lag(s.rollRate,rollCmd,(u.bank?5.8:9)*response,dt);
-   s.bank+=s.rollRate*dt;
-   if(p.aerobatic)s.bank=wrap(s.bank);
-   else if(Math.abs(s.bank)>p.limit){s.bank=Math.sign(s.bank)*p.limit;s.rollRate=0}
+   cockpitRoll(s,p,u,dt,rate,response,authority,fine);
+   if(!assist)advancedFlight(s,p,u,dt,vmin,rate,response,authority,fine);
+   else {
    let upright=Math.cos(s.bank),tilt=Math.sin(s.bank);
    s.stall=s.speed<vmin*(.96+.09*tilt*tilt);
    const control=p.aerobatic?upright:1;
    const glideLoss=clamp((.33-s.engine)*.35,0,.09)*smooth(1.28,1,s.speed/vmin);
-   let neutral=s.ap?clamp((s.hold-s.y)*.49/Math.max(s.speed,20),-.16,.16):s.trim-glideLoss;
+   let neutral=s.ap?holdPath(s,p)+.026*tilt*tilt:s.trim-glideLoss;
    // Positive climb after rotation until 1,200 ft above the field or pilot override.
    if(s.trim>0){
     if(!assist||s.ap||u.pitch<0||s.throttle<.64||s.y-s.departure>366||s.airTime>65)s.trim=0;
@@ -828,6 +939,7 @@ function physics(s,p,u,dt){
    if(!u.pitch&&(assist||s.ap)&&(!p.aerobatic||upright>.75||s.ap)){
       target=clamp((neutral+alpha0-s.pitch)*1.04,-p.pitchSpeed*.67,p.pitchSpeed*.67)
    }
+   if(s.stall&&s.ap)disengage(s);
    if(s.stall)target=Math.min(target,-.22*(1-smooth(.72,1,s.speed/vmin))-.022);
    s.pitchRate=lag(s.pitchRate,target,(u.pitch?5.7:8)*response,dt);
    s.pitch=clamp(s.pitch+dt*s.pitchRate,-p.maxPitch,p.maxPitch);
@@ -848,11 +960,12 @@ function physics(s,p,u,dt){
    s.path=clamp(s.path+change*dt,-1.5,1.49);s.alpha=s.pitch-s.path;
    if(s.pitch-s.path>.22)s.pitch=s.path+.22;
    if(s.pitch-s.path<-.17)s.pitch=s.path-.17
+   }
  }
  s.head=wrap(s.head);
  const horizontal=s.speed*Math.cos(s.path);
  s.x+=Math.sin(s.head)*horizontal*dt;s.z-=Math.cos(s.head)*horizontal*dt;s.distance+=s.speed*dt;
- if(Math.abs(s.x)>25950||Math.abs(s.z)>25950){s.x=clamp(s.x,-25948,25948);s.z=clamp(s.z,-25948,25948);s.head=Math.atan2(-s.x,s.z);s.bank=0;s.turned=true}
+ if(Math.abs(s.x)>25950||Math.abs(s.z)>25950){s.x=clamp(s.x,-25948,25948);s.z=clamp(s.z,-25948,25948);s.head=Math.atan2(-s.x,s.z);s.bank=0;disengage(s);s.turned=true}
  if(!s.ground){s.y=Math.min(14100,s.y+s.speed*Math.sin(s.path)*dt);s.climb=dt?(s.y-before)/dt:s.climb}else s.climb=0;
  const floor=land(s.x,s.z);s.agl=Math.max(0,s.y-floor);
  if(s.y<=floor+.025||s.ground){
@@ -866,7 +979,7 @@ function physics(s,p,u,dt){
     if(Math.abs(Math.sin(s.head-apt.heading*R))>.29)return 'Off heading';
     if(s.speed>p.vs/K*1.83)return 'Too fast';
     if(s.airTime>2)s.landing={apt,sink:Math.max(0,-s.climb),points:clamp(Math.round(100-Math.abs(s.climb)*7-Math.abs(off)*.79-Math.abs(s.bank)*85),1,100)};
-    s.ap=false;s.ground=true;s.throttle=0;s.bank=0;s.spring=clamp(-s.climb*.035,0,.2);s.pitchRate=s.rollRate=s.yawRate=0;s.trim=0
+    disengage(s);s.ground=true;s.throttle=0;s.bank=0;s.spring=clamp(-s.climb*.035,0,.2);s.pitchRate=s.rollRate=s.yawRate=0;s.trim=0
    }
    s.y=apt.h;s.climb=0;
    if(s.landing&&s.speed<1.7&&!s.arrived){s.arrived=true;return 'Landed'}
@@ -884,7 +997,162 @@ function message(s,seconds=3){$('#alert').textContent=s;$('#alert').hidden=false
 function cameraMode(){view=(view+1)%3;orbit=0;tilt=.25;zoom=1;message(['Chase','Cockpit','Wing view'][view],1.25)}
 function gearSwitch(){if(st.ground)return message('Gear locked on runway');st.gear=!st.gear;message(st.gear?'Gear down':'Gear up',1.3)}
 function flapSwitch(){st.flap=(st.flap+1)%3;message('Flaps · '+['Up','Take-off','Landing'][st.flap],1.4)}
-function hold(){if(st.ground||st.stall)return message('Climb to a safe flying speed first');st.ap=!st.ap;st.hold=st.y;message(st.ap?'Altitude hold · steer to disengage':'Flying manually')}
+function disengage(s){
+ s.ap=false;s.nav=false;s.orbiting=false;s.outbound=0;s.caution=false;s.targetBank=0;s.pitchTrim=null;s.trim=0;s.powerAuto=false
+}
+function flightDirector(s,p,u,dt){
+ if(!s.ap||s.ground)return;
+ if(Math.abs(u.pitch)>.055||(s.nav&&(Math.abs(u.bank)>.07||Math.abs(u.rudder)>.07))||s.stall||Math.abs(s.bank)>1.29){
+  disengage(s);if(s===st)message('Autopilot disconnected',1.6);return
+ }
+ if(!s.nav)return;
+ const a=airports[s.dest],dx=a.x-s.x,dz=a.z-s.z,range=Math.hypot(dx,dz);
+ let hdg=Math.atan2(dx,-dz),v=Math.max(s.speed,12);
+ if(s.outbound>0){
+   s.outbound=Math.max(0,s.outbound-v*dt);hdg=s.exitCourse
+ }
+ const radius=clamp(v*v/(9.81*Math.tan(26*R)),850,12000);
+ if(!s.outbound&&range<Math.max(450,Math.min(1450,v*5))&&!s.orbiting){
+   s.orbiting=true;
+   s.side=(s.x*Math.cos(s.head)+s.z*Math.sin(s.head)>0)?-1:1;
+   s.orbitX=s.x+s.side*radius*Math.cos(s.head);s.orbitZ=s.z+s.side*radius*Math.sin(s.head);
+   s.orbitR=radius;if(s===st)message(a.code+' reached · orbiting · N to disconnect')
+ }
+ if(s.orbiting){
+  let x=s.orbitX-s.x,z=s.orbitZ-s.z;
+  hdg=Math.atan2(x,-z)+s.side*(-PI/2+Math.atan2(Math.hypot(x,z)-s.orbitR,s.orbitR*.51))
+ }
+ const bias=s.orbiting?s.side*Math.atan2(v*v,9.81*s.orbitR):0;
+ s.targetBank=clamp(bias+wrap(hdg-s.head)*clamp(v*.029,1.31,5.4),-.52,.52);
+ if(u.power||u.brake)s.powerAuto=false;
+ if(s.powerAuto){
+  const demand=(dragForce(s,p)+9.81*Math.sin(s.path)+(s.cruise/K-v)*.38)/p.thrust;
+  s.throttle=lag(s.throttle,clamp(demand,0,1),2.2,dt)
+ }
+}
+function holdPath(s,p){
+ const margin=s.speed*K/p.vs;
+ const maxUp=clamp((margin-1.08)*.31,-.09,.13);
+ return clamp((s.hold-s.y)*.34/Math.max(18,s.speed),-.135,maxUp)
+}
+function cockpitRoll(s,p,u,dt,rate,response,authority,fine){
+ let command=u.bank*p.rollSpeed*rate*fine*clamp(authority,.35,1);
+ if(s.nav)command=clamp((s.targetBank-s.bank)*1.75,-p.rollSpeed*.74,p.rollSpeed*.74);
+ else if(!u.bank&&assist&&!p.aerobatic)command=clamp(-s.bank*1.18,-p.rollSpeed*.62,p.rollSpeed*.62);
+ s.rollRate=lag(s.rollRate,command,(u.bank?5.8:assist?9:7.9)*response,dt);
+ s.bank+=s.rollRate*dt;
+ if(p.aerobatic)s.bank=wrap(s.bank);
+ else if(Math.abs(s.bank)>p.limit){s.bank=Math.sign(s.bank)*p.limit;s.rollRate=0}
+}
+// Advanced longitudinal model. Pitch, flight path and angle of attack are separate.
+// The wing's lift slope is calibrated to each aeroplane's speed and flap setting.
+function advancedFlight(s,p,u,dt,vmin,rate,response,authority,fine){
+ const v=Math.max(7,s.speed),q=(v/vmin)**2,g=9.81;
+ const cos=Math.cos(s.bank),sn=Math.sin(s.bank);
+ const incidence=R*(.75-.59*s.flapTravel);
+ const slope=R*5.7*(1-.078*s.flapTravel)**-2;
+ const alpha1=incidence+slope/Math.max(.42,q);
+ const alpha=s.pitch-s.path;
+ const bodyAlpha=alpha*cos;
+ const norm=(bodyAlpha-incidence)/slope;
+ const stallAlpha=R*(p.aerobatic?17:15);
+ const clipped=clamp(norm,-.83,1.12),post=1-.72*smooth(stallAlpha,stallAlpha+.21,Math.abs(bodyAlpha));
+ let lift=clamp(q*clipped*post,p.aerobatic?-4:-1.5,p.aerobatic?7.8:2.7+1.35*(1-p.weight));
+ // Bank tilts lift out of the vertical. Back pressure adds load in the turn.
+ if(Math.abs(cos)<.55)lift=mix(clamp(s.load,-1,1),lift,Math.abs(cos)/.55);
+ let stall=s.speed<vmin*(s.stall?1.02:.935)||Math.abs(bodyAlpha)>stallAlpha*(s.stall?.84:1);
+ if(stall&&!s.stall){disengage(s);s.pitchRate=Math.min(0,s.pitchRate)}
+ s.stall=stall;
+ let stick=u.pitch*fine;
+ const r=p.pitchSpeed*rate*clamp(authority,.31,1);
+ const allow=clamp((p.aerobatic?6.4:2.25)*g/v,.05,r);
+ let demand=clamp(stick*r,-allow,allow)*cos;
+ if(s.ap){
+  const correction=holdPath(s,p)+incidence+slope/Math.max(.32,q*cos*cos)-s.pitch;
+  demand=clamp(correction*1.58,-.24,.24)
+ }else if(!stick&&s.pitchTrim!==null){
+  demand=clamp((s.pitchTrim-s.pitch)*1.55,-.32,.32)
+ }
+ if(stall)demand=Math.min(demand,-clamp(.09+Math.max(0,alpha)*1.6,.09,.59));
+ const damping=s.ap?6.8:stick?5.1:12;
+ s.pitchRate=lag(s.pitchRate,demand,damping*response,dt);
+ s.pitch+=dt*s.pitchRate;
+ if(p.aerobatic&&Math.abs(s.pitch)>PI/2){
+  s.pitch=Math.sign(s.pitch)*PI-s.pitch;s.path=Math.sign(s.pitch)*PI-s.path;
+  s.bank=wrap(s.bank+PI);s.head+=PI;s.pitchRate*=-1;s.pitchTrim=null
+ }else s.pitch=clamp(s.pitch,p.aerobatic?-PI/2:-1.29,p.aerobatic?PI/2:1.29);
+ const slip=clamp(u.rudder,-1,1)*fine;
+ const turn=lift*sn*g/v+slip*(.22-.102*p.weight)*authority;
+ s.yawRate=lag(s.yawRate,turn,5,dt);
+ s.head+=s.yawRate*dt;
+ s.load=lag(s.load,lift,5,dt);
+ const vertical=lift*cos-Math.cos(s.path)+.19*slip*sn;
+ s.path=clamp(s.path+dt*vertical*g/v,-1.56,1.56);
+ s.alpha=s.pitch-s.path;
+ s.speed=Math.max(0,s.speed-dt*(Math.min(7,Math.max(0,s.load*s.load-1)*.21/Math.max(.6,q))+.48*slip*slip+(stall?1.25:0)));
+}
+function setTrim(clear=false){
+ if(clear){st.pitchTrim=null;message('Pitch trim cleared');return}
+ if(assist)return message('Choose Advanced or press L for manual trim');
+ if(st.ground||st.stall||Math.abs(st.bank)>1.39)return message('Set trim in stable flight');
+ disengage(st);st.pitchTrim=st.pitch;st.pitchRate=0;
+ message('Trim set  '+signedAngle(st.pitchTrim)+'   ·   Shift + T to clear')
+}
+const signedAngle=a=>(a>=0?'+':'')+(a/R).toFixed(1)+'°';
+function readyForAP(){
+ if(st.ground||st.stall||st.speed*K<P.vs*1.085||Math.abs(st.bank)>1.2){
+  message('Climb clear, reduce bank and gain airspeed');return false
+ }
+ return true
+}
+function hold(){
+ if(st.ap){disengage(st);message('Altitude hold off · manual flight');return}
+ if(!readyForAP())return;
+ disengage(st);st.ap=true;st.hold=st.y;
+ message('ALT   '+Math.round(st.hold*FT)+' ft   ·   Steer freely, pitch to cancel')
+}
+// Trial paths use the same aerodynamic model. Prefer direct flight and a low cruise
+// altitude, then try a longer straight departure to clear rising terrain.
+function planLeg(s,p,locked=false){
+ const a=airports[s.dest],distance=Math.hypot(a.x-s.x,a.z-s.z);
+ const zero={bank:0,rudder:0,pitch:0,brake:false,power:0};
+ const current=s.hold;
+ s.exitCourse=s.head;s.orbiting=false;s.outbound=0;s.caution=false;
+ let best=0,choice=null;
+ for(let [out,ft] of [[0,0],[0,9000],[3500,9000],[6900,9000],[10400,9000],[14300,9000],[17300,9000]]){
+  let hold=locked?current:Math.max(current,ft/FT);
+  if(ft&&out===0&&hold===current)continue;
+  const trial={...s,outbound:out,hold};
+  let time=0,reached=-1;
+  for(;time<2100;time+=.08){
+    let result=physics(trial,p,zero,.08);
+    if(result||trial.turned||!trial.nav||trial.agl<Math.min(85,s.agl*.55)&&time>3)break;
+    if(trial.orbiting&&reached===-1)reached=time;
+    if(reached>=0&&time-reached>Math.min(135,TAU*trial.orbitR/trial.speed)){
+      s.hold=hold;s.outbound=out;return
+    }
+    if(reached===-1&&time>60+2.7*(distance+out)/Math.max(s.cruise/K,12))break
+  }
+  if(time>best){choice={out,hold};best=time}
+ }
+ if(choice){s.hold=choice.hold;s.outbound=choice.out}
+ s.caution=true
+}
+function navigate(){
+ if(st.nav){disengage(st);message('Autopilot disconnected');return}
+ if(!readyForAP())return;
+ const locked=st.ap,altitude=locked?st.hold:st.y;
+ disengage(st);st.nav=st.ap=st.powerAuto=true;st.hold=altitude;
+ st.cruise=clamp(Math.round(st.speed*K),Math.ceil(P.vs*1.42),Math.min(P.kt,255));
+ planLeg(st,P,locked);
+ message((st.caution?'Check terrain · ':st.outbound?'Departure climb · ':'NAV   ')+airports[st.dest].code+'   ·   '+Math.round(st.hold*FT)+' ft   ·   '+st.cruise+' kt')
+}
+function adjustAltitude(step){
+ if(!st.ap){hold();if(!st.ap)return}
+ st.hold=clamp(Math.round(st.hold*FT/100)*100+step,100,45000)/FT;
+ if(st.nav)st.caution=st.hold<airports[st.dest].h+80;
+ message('Selected altitude   '+Math.round(st.hold*FT)+' ft',1.25)
+}
 function selectModel(i){
  selection=(i+20)%20;save('plane',selection);P=fleet[selection];if(plane)scene.remove(plane);
  plane=model(selection);gear=plane.getObjectByName('gear');props=plane.children.filter(c=>c.name==='prop');scene.add(plane);
@@ -958,7 +1226,7 @@ function connect(){
  c.onmessage=e=>{
    if(c!==connection)return;
    if(typeof e.data==='string'){
-    let a=JSON.parse(e.data);if(a.id){self=a.id;roomFull=false;message('Connected to Alder Isles · '+idTag(self),2)}else if(a.left)drop(a.left);
+    let a=JSON.parse(e.data);if(a.id){self=a.id;roomFull=false;if(alertTime<=0)message('Connected to Alder Isles · '+idTag(self),2)}else if(a.left)drop(a.left);
    }else{
    let d=new DataView(e.data);
    for(let i=0;i+20<=d.byteLength;i+=20){
@@ -1065,7 +1333,7 @@ function cockpit(){
  }
  panel(-211,-218,422,23,'#101820',4);
  text('FLIGHTLINE     /     '+P.name.toUpperCase(),-198,-207,10,'#afc3d3','left');
- text(s.ap?'ALT HOLD':s.trim>0&&assist?'CLIMB':assist?'ASSIST':'MANUAL',155,-207,10,mint);
+ text(s.nav?'NAV + ALT':s.ap?'ALT HOLD':s.pitchTrim!==null?'TRIM '+signedAngle(s.pitchTrim):s.trim>0&&assist?'CLIMB':assist?'ASSIST':'ADVANCED',155,-207,10,mint);
  for(let [x,width] of [[-385,315],[-54,253],[215,170]]){
   panel(x-4,-188,width+8,191,'#697884');panel(x-3,-187,width+6,191,'#0b1016');panel(x+4,-180,width-8,179,'#112333')
  }
@@ -1113,7 +1381,7 @@ function drawHUD(){
  const s=st;ctx.clearRect(0,0,W,H);const thin=W<790,short=H<510,wx=W/2,hy=H/2;
  if(view===1)cockpit();
  let a=airports[s.dest],x=a.x-s.x,z=a.z-s.z,dist=Math.hypot(x,z),course=wrap(Math.atan2(x,-z)-s.head);
- let g=(s.head/R+360)%360;let by=short?11:22;if(W>=540){
+ let g=(s.head/R+360)%360;let by=short?11:22;if(W>=672){
  let bar=thin?150:266;
  panel(wx-bar/2,by,bar,35);
  for(let i=Math.round(g)-40;i<=Math.round(g)+40;i++)if(!(i%5)){
@@ -1141,14 +1409,23 @@ function drawHUD(){
    }
   }
  }
- if(!s.ground&&view===0&&large){
-  let y=by+64;
-  panel(wx-68,y-10,136,21,glass);
-  text('BANK  '+Math.round(s.bank/R)+'°   /   '+s.load.toFixed(1)+' G',wx,y,10)
+ if($('#pilot').classList.contains('active')!==s.ap)$('#pilot').classList.toggle('active',s.ap);
+ if(!s.ground||!assist){
+  const str=s.ap?(s.nav?(s.orbiting?'ORBIT ':s.outbound?'OUTBOUND ':'NAV ')+a.code+'    /    ':'')+'ALT   '+Math.round(s.hold*FT)+' FT'+(s.nav&&s.powerAuto?'    /    '+s.cruise+' KT':''):!assist?'ADV    /    PITCH  '+signedAngle(s.pitch)+'    /    TRIM  '+(s.pitchTrim===null?'OFF':signedAngle(s.pitchTrim)):null;
+  const yy=by+(W<672?45:61);
+  if(str){
+   const wid=Math.min(W-20,Math.max(188,str.length*6.6+14));
+   panel(wx-wid/2,yy-11,wid,22,glass);text(str,wx,yy,W<500?9:11,s.ap?mint:white)
+  }
+  if(!s.ground&&view===0&&large&&(!str||alertTime<=0)){
+   let y=yy+(str?26:0);
+   panel(wx-87,y-10,174,20,glass);
+   text('BANK  '+Math.round(s.bank/R)+'°    /    '+s.load.toFixed(1)+' G'+(!assist?'   /   α '+(s.alpha/R).toFixed(1)+'°':''),wx,y,10)
+  }
  }
  const status=publicMode?(self?idTag(self)+'  /  '+(others.size+1)+' ONLINE':roomFull?'FULL · SOLO':'RECONNECTING'):'SOLO';
  panel(W*.025,by,thin?104:176,short?31:40);text(status,W*.025+(thin?52:88),by+(short?15:20),thin?9:12,mint);
- const y=H-(short?26:43),bits=[s.gearTravel>.015&&s.gearTravel<.985?'GEAR …':s.gear?'GEAR ↓':'GEAR ↑','FLAP '+s.flap,s.ap?'HOLD':s.brake?'BRAKE':s.ground?'GROUND':s.trim>0&&assist?'CLIMB':assist?'ASSIST':'MANUAL'];
+ const y=H-(short?26:43),bits=[s.gearTravel>.015&&s.gearTravel<.985?'GEAR …':s.gear?'GEAR ↓':'GEAR ↑','FLAP '+s.flap,s.nav?'NAV':s.ap?'ALT HOLD':s.brake?'BRAKE':s.ground?'GROUND':s.trim>0&&assist?'CLIMB':assist?'ASSIST':'MANUAL'];
  if(view!==1&&(!touchMode||W>720)){panel(wx-115,y-13,230,29);text(bits.join('    /    '),wx,y+1,11)}
  if(large&&!touchMode&&view!==1){
  panel(W*.025,H-82,185,60);text(a.code+'    '+a.name,W*.025+14,H-64,13,white,'left');
@@ -1158,15 +1435,19 @@ function drawHUD(){
  const rotate=s.speed*K>=P.vr;
  let warning=s.stall?'STALL  ·  LOWER NOSE + ADD POWER':!s.ground&&!s.gear&&s.agl<70&&s.climb<-1?'LOW ALTITUDE  ·  GEAR UP':s.agl<130&&s.climb<-9?'PULL UP':Math.max(Math.abs(s.x),Math.abs(s.z))>24000?'MAP EDGE  ·  TURN BACK':'';
  let tip=s.landing&&s.ground?(touchMode?'Hold brake to stop':'Hold SPACE to stop'):s.ground?rotate?(touchMode?'Rotate   /   Push the stick up':'Rotate   /   Hold ↑ to lift off'):(s.throttle<.98?(touchMode?'Hold +':'Hold W')+' for power':'Full power')+'    ·    '+(touchMode?'Stick up':'↑')+' at '+P.vr+' kt':s.airTime<12&&s.climb>0&&s.agl>12&&s.gear&&s.flap===1?(touchMode?'Raise gear and retract flaps':'G   Gear up      F twice   Flaps up'):'';
+ if(s.nav){
+   tip=s.caution?'Check terrain   /   N to take control':s.orbiting?'Orbiting '+a.code+'   /   N to take control':'';
+   if(!warning&&land(s.x+Math.sin(s.head)*s.speed*6,s.z-Math.cos(s.head)*s.speed*6)>s.y+s.climb*6-50)warning='TERRAIN   /   TAKE CONTROL'
+ }
  if(!tip&&s.trim>0&&assist&&!touchMode&&s.airTime>5&&s.airTime<14)tip='Climb assist    /    Tap ↓ to level off';
- if(!warning&&!tip&&s.gear&&!s.ground&&dist<8000){
+ if(!s.nav&&!warning&&!tip&&s.gear&&!s.ground&&dist<8000){
   let [loc,dz]=coords(a,s.x,s.z),range=Math.abs(dz)-a.run/2+230,err=s.y-a.h-range*.052;
   if(range>0&&Math.abs(loc)<range*.25&&Math.cos(s.head-a.heading*R)*Math.sign(dz)>.85){
    tip=a.code+'   /   '+(Math.abs(loc)<10?'Centred':loc*dz>0?'Fly left':'Fly right')+'   /   '+(Math.abs(err)<7?'On slope':Math.abs(Math.round(err*FT))+' ft '+(err>0?'high':'low'))+'   /   '+P.reference+' kt'
   }
  }
  if(warning||tip&&alertTime<=0){
-  let y=H*(short?.239:.188),c=warning?'#ac301c':rotate&&s.ground&&!s.landing?'#00674e':'#071927e8',w=Math.min(W-12,306);
+  let y=Math.max((s.ap||!assist)?(short?108:143):0,H*(short?.239:.188)),c=warning?'#ac301c':rotate&&s.ground&&!s.landing?'#00674e':'#071927e8',w=Math.min(W-12,306);
   panel(wx-w/2,y-17,w,34,c);text(warning||tip,wx,y,Math.min(13,W/28),white);
   if(s.ground&&!s.landing)panel(wx-w/2,y+14,w*clamp(s.speed*K/P.vr,0,1),3,mint,1)
  }
@@ -1190,18 +1471,20 @@ function closePop(){
  popup='';$('#modal').hidden=true;blocked=false;keys.clear();rollStick=pitchStick=0;retryAt=0
 }
 function toggleAssist(){
- assist=!assist;save('assist',assist?'1':'0');st.ap=false;
- if(popup==='pause')overlayMenu();else message(assist?'Flight assist on':'Manual attitude · L to restore assist')
+ assist=!assist;save('controls3',assist?'1':'0');$('#handling').selectedIndex=assist?0:1;
+ if(st){disengage(st);st.pitchRate=0;st.rollRate=0}
+ if(!flight)return;
+ if(popup==='pause')overlayMenu();else message(assist?'Beginner · flight assist on':'Advanced · T captures pitch trim')
 }
 function overlayMenu(){
- pop('Flight paused','<p>'+P.name+' · '+(st.distance/1852).toFixed(1)+' nautical miles flown. '+(publicMode?'Pausing leaves the public sky. Resume to reconnect.':'')+'</p><div class="row"><button class="launch" id="resume">Resume</button><button class="tool" id="restart">Restart</button><button class="tool" id="leave">Hangar</button><button class="tool" id="assist">Assist '+(assist?'on':'off')+'</button><button class="tool" id="fine">Sensitivity · '+(shortThrow?'Low':'Normal')+'</button><button class="tool" id="toggleSound">Sound '+(sound?'on':'off')+'</button></div>','pause');
+ pop('Flight paused','<p>'+P.name+' · '+(st.distance/1852).toFixed(1)+' nautical miles flown. '+(publicMode?'Pausing leaves the public sky. Resume to reconnect.':'')+'</p><div class="row"><button class="launch" id="resume">Resume</button><button class="tool" id="restart">Restart</button><button class="tool" id="leave">Hangar</button><button class="tool" id="assist">Handling · '+(assist?'Beginner':'Advanced')+'</button><button class="tool" id="fine">Sensitivity · '+(shortThrow?'Low':'Normal')+'</button><button class="tool" id="toggleSound">Sound '+(sound?'on':'off')+'</button></div>','pause');
  $('#resume').onclick=closePop;$('#restart').onclick=startFlight;$('#leave').onclick=home;
  $('#assist').onclick=toggleAssist;$('#fine').onclick=()=>{shortThrow=!shortThrow;save('fine',shortThrow?'1':'0');overlayMenu()};
  $('#toggleSound').onclick=()=>{audioToggle();overlayMenu()}
 }
 function help(){
- let a=[['Throttle up / down','W / S'],['Pitch up / down','↑ / ↓'],['Bank left / right','A / D or ← →'],['Rudder / taxi','Q / E'],['Brake / airbrake','Space'],['Gear / flaps','G / F'],['Fine control','Hold Shift'],['Auto-level assist','L'],['Altitude hold','H'],['Change view','C'],['Look / zoom','Drag / scroll'],['Navigation map','M'],['Sound','V'],['Toggle touch controls','T'],['Pause / resume','Esc / P']];
- pop('Pilot notes','<p>For '+P.name+', use full throttle and pitch up gently at '+P.vr+' kt. Raise the gear and retract flaps once climbing. With assist on, release ↑ after rotation for a gentle initial climb. Tap ↓ to cancel the climb. Outside take-off and approach, letting go eases the nose towards level flight. '+(P.aerobatic?'This plane can roll through 360°. Centre the wings yourself.':'Maximum bank is '+Math.round(P.limit/R)+'°.')+' Hold Shift for smaller corrections.</p><div id="guide">'+a.map(([k,v])=>'<div>'+k+'<kbd>'+v+'</kbd></div>').join('')+'</div><p>On approach, lower gear, use two stages of flaps and aim for '+P.reference+' kt. Tap pitch down to descend. Touch down wings level, below 1,280 ft/min, then brake to a stop. Land on any marked runway. Other aircraft and scenery objects are non-solid.</p><p>Touch controls use the left stick for bank and pitch. Drag up to climb. Tap + or − to adjust power. On a gamepad use the left stick, triggers, A for view and B for brakes.</p><p>'+(online?'Public sky joins one room with up to 20 pilots. Opening a menu while flying pauses your flight and frees your slot.':'Offline mode. Open the hosted game in its own tab for the shared sky.')+'</p>','help')
+ let a=[['Throttle up / down','W / S'],['Pitch up / down','↑ / ↓'],['Bank left / right','A / D or ← →'],['Rudder / taxi','Q / E'],['Brake / airbrake','Space'],['Gear / flaps','G / F'],['Fine control','Hold Shift'],['Beginner / Advanced','L'],['Set / clear pitch trim','T / Shift + T'],['Altitude hold','H'],['Select altitude ±100 ft','[ / ]'],['Navigation autopilot','N'],['Autopilot panel','J'],['Change view','C'],['Look / zoom','Drag / scroll'],['Navigation map','M'],['Sound','V'],['Toggle touch controls','Y'],['Pause / resume','Esc / P']];
+ pop('Pilot notes','<p><strong>Handling · '+(assist?'Beginner':'Advanced')+'</strong>   /   Change in the hangar or press L in flight.</p><p><strong>Advanced</strong> keeps your pitch when you release the elevator. Hold Shift for fine corrections. T memorises your current pitch. Release the arrow keys and the aircraft returns to that angle. Shift + T clears trim. Airspeed, load and flaps affect the flight path. A stall can drop the nose.</p><p><strong>H</strong> holds altitude while you steer. <strong>M</strong> selects a destination and <strong>N</strong> engages navigation with altitude and speed control. It may climb before turning and will orbit on arrival. Check terrain and land manually. <strong>J</strong> opens the autopilot panel.</p><p>For '+P.name+', use full throttle and pitch up gently at '+P.vr+' kt. Raise the gear and retract flaps once climbing. In Beginner, release ↑ after rotation for a gentle initial climb. Tap ↓ to cancel the climb. Outside take-off and approach, letting go eases the nose towards level flight. '+(P.aerobatic?'This plane can roll through 360°. Centre the wings yourself.':'Maximum bank is '+Math.round(P.limit/R)+'°.')+' Hold Shift for smaller corrections.</p><div id="guide">'+a.map(([k,v])=>'<div>'+k+'<kbd>'+v+'</kbd></div>').join('')+'</div><p>On approach, lower gear, use two stages of flaps and aim for '+P.reference+' kt. Tap pitch down to descend. Touch down wings level, below 1,280 ft/min, then brake to a stop. Land on any marked runway. Other aircraft and scenery objects are non-solid.</p><p>Touch controls use the left stick for bank and pitch. Drag up to climb. Tap + or − to adjust power. On a gamepad use the left stick, triggers, A for view and B for brakes.</p><p>'+(online?'Public sky joins one room with up to 20 pilots. Opening a menu while flying pauses your flight and frees your slot.':'Offline mode. Open the hosted game in its own tab for the shared sky.')+'</p>','help')
 }
 function hangar(){
  let cards=fleet.map(p=>{
@@ -1210,17 +1493,31 @@ function hangar(){
  }).join('');
  pop('Aircraft hangar','<div id="fleet">'+cards+'</div>','hangar');$$('[data-id]').forEach(b=>b.onclick=()=>{selectModel(+b.dataset.id);closePop()})
 }
+function autopilotPanel(){
+ const s=st;
+ const tile=(id,label,sub,on)=>'<button class="tool '+(on?'active':'')+'" id="'+id+'">'+label+'<small>'+sub+'</small></button>';
+ const current=airports[s.dest],alt=s.ap?s.hold:s.y;
+ pop('Autopilot','<p>'+P.name+'   /   '+(assist?'Beginner':'Advanced')+'   /   '+Math.round(s.y*FT)+' ft MSL</p><div id="systems">'+
+ tile('altBtn','H · Altitude hold',s.ap?'Disconnect and fly manually':'Hold altitude while steering',s.ap)+
+ tile('navBtn','N · '+(s.nav?'Disconnect':'Fly to')+' '+current.code,current.name+' · '+(s.orbiting?'Orbit':s.nav?'En route':'Navigation'),s.nav)+
+ tile('trimBtn',s.pitchTrim===null?'T · Set pitch trim':'Clear trim '+signedAngle(s.pitchTrim),assist?'Switch to Advanced first':'Pitch now '+signedAngle(s.pitch),s.pitchTrim!==null)+
+ tile('routeBtn','M · Destination','Choose one of nine airfields',false)+'</div><div class="altbug"><button class="tool" id="subK">−1k</button><button class="tool" id="subH">−100</button><strong>'+Math.round(alt*FT)+' ft</strong><button class="tool" id="addH">+100</button><button class="tool" id="addK">+1k</button></div><p>'+ (s.ground?'Available after take-off. Select a destination before you depart.':s.caution&&s.nav?'Terrain ahead. Check altitude and take over if needed.':'Adjusting altitude engages hold. Press N for automatic routing and cruise power. W or S returns power to you. Steering overrides navigation. Pitch cancels altitude hold.')+'</p><div class="row"><button id="continue" class="launch">Resume</button><button id="switchMode" class="tool">Switch to '+(assist?'Advanced':'Beginner')+'</button></div>','autopilot');
+ const run=fn=>()=>{closePop();fn()};
+ $('#altBtn').onclick=run(hold);$('#navBtn').onclick=run(navigate);$('#trimBtn').onclick=run(()=>setTrim(s.pitchTrim!==null));
+ $('#routeBtn').onclick=chart;$('#switchMode').onclick=()=>{toggleAssist();autopilotPanel()};$('#continue').onclick=closePop;
+ for(let [id,n] of [['subK',-1000],['subH',-100],['addH',100],['addK',1000]])$('#'+id).onclick=()=>{if(!readyForAP()){closePop();return}adjustAltitude(n);autopilotPanel()}
+}
 function chart(){
- pop('Navigation','<p>Choose an airfield to move the orange heading marker. Your aircraft is white. Other pilots are mint.</p><canvas id="chart" width="810" height="570"></canvas><div id="destinations">'+airports.map((a,i)=>'<button class="tool" data-dest="'+i+'">'+a.code+' · '+a.name+'</button>').join('')+'</div>','chart');
+ pop('Navigation','<p>Select an airfield, then press <b>N</b> in flight for autopilot. Orange marks your route. White marks your aircraft.</p><canvas id="chart" width="810" height="570"></canvas><div id="destinations">'+airports.map((a,i)=>'<button class="tool '+(st.dest===i?'active':'')+'" data-dest="'+i+'"><b>'+a.code+'</b><span>'+a.name+'<small>'+(Math.hypot(a.x-st.x,a.z-st.z)/1852).toFixed(1)+' NM   ·   RWY '+pad(a.heading/10||36)+'</small></span></button>').join('')+'</div>','chart');
  const c=$('#chart').getContext('2d'),X=x=>405+x*.0106,Y=z=>285+z*.0106;c.fillStyle='#062037';c.fillRect(0,0,810,570);
  for(let j=-130;j<130;j++)for(let k=-130;k<130;k++){let h=land(j*200,k*200);if(h>0){c.fillStyle=h>1300?'#bcc9bb':h>700?'#638673':h>150?'#3a765f':'#227266';c.fillRect(X(j*200),Y(k*200),2.4,2.4)}}
  for(let i=-5;i<=5;i++){c.fillStyle='#ffffff1e';c.fillRect(X(i*5000),0,1,570);c.fillRect(0,Y(i*5000),810,1)}
  c.lineWidth=2;c.font='bold 18px Arial';c.fillStyle='#fff';c.fillText('↑ N',25,34);
- let target=airports[st.dest];c.setLineDash([5,6]);c.strokeStyle='#ffa367';c.beginPath();c.moveTo(X(st.x),Y(st.z));c.lineTo(X(target.x),Y(target.z));c.stroke();c.setLineDash([]);
+ let target=airports[st.dest];c.setLineDash([5,6]);c.strokeStyle='#ffa367';c.beginPath();c.moveTo(X(st.x),Y(st.z));if(st.nav&&st.outbound)c.lineTo(X(st.x+Math.sin(st.exitCourse)*st.outbound),Y(st.z-Math.cos(st.exitCourse)*st.outbound));c.lineTo(X(target.x),Y(target.z));c.stroke();c.setLineDash([]);
  for(let a of airports){c.save();c.translate(X(a.x),Y(a.z));c.fillStyle=a===target?'#ff9d56':'#d8f2ff';c.fillText(a.code,11,-11);c.rotate(a.heading*R);c.fillRect(-2,-15,4,30);c.restore()}
  function mark(x,z,h,color){c.save();c.translate(X(x),Y(z));c.rotate(h);c.fillStyle=color;c.beginPath();c.moveTo(0,-12);c.lineTo(8,9);c.lineTo(0,5);c.lineTo(-8,9);c.fill();c.restore()}
  for(let obj of mapPilots)mark(...obj,mint);mark(st.x,st.z,st.head,white);
- $$('[data-dest]').forEach(b=>b.onclick=()=>{st.dest=+b.dataset.dest;closePop();message('Direct to '+airports[st.dest].name)})
+ $$('[data-dest]').forEach(b=>b.onclick=()=>{st.dest=+b.dataset.dest;if(st.nav)planLeg(st,P);closePop();message(airports[st.dest].name+(st.nav?' · NAV updated':' · N for autopilot'))})
 }
 let mapPilots=[];
 function openChart(){mapPilots=[...others.values()].map(o=>[o.pos.x,o.pos.z,-o.model.rotation.y]);chart()}
@@ -1245,26 +1542,28 @@ function finish(reason){
 }
 function bind(id,fn){$('#'+id).onclick=fn}
 $('#base').innerHTML=airports.map(a=>'<option>'+a.name+' · '+a.code+'</option>').join('');
+$('#handling').selectedIndex=assist?0:1;
+$('#handling').onchange=()=>{if(($('#handling').selectedIndex===0)!==assist)toggleAssist()};
 $('#light').onchange=()=>timeOfDay($('#light').selectedIndex===1);
 $('.prev').onclick=()=>selectModel(selection-1);$('.next').onclick=()=>selectModel(selection+1);
 window.addEventListener('pointerdown',e=>{if(e.pointerType==='touch'&&hasTouch){touchMode=true;if(flight&&!blocked)$('#touch').hidden=false}});
-bind('choose',hangar);bind('help',help);bind('quick',help);bind('fly',startFlight);bind('cam',cameraMode);bind('map',openChart);bind('pause',overlayMenu);bind('sound',audioToggle);bind('gear',gearSwitch);bind('auto',hold);bind('flap',flapSwitch);bind('return',home);bind('retry',startFlight);bind('close',closePop);
+bind('pilot',autopilotPanel);bind('choose',hangar);bind('help',help);bind('quick',help);bind('fly',startFlight);bind('cam',cameraMode);bind('map',openChart);bind('pause',overlayMenu);bind('sound',audioToggle);bind('gear',gearSwitch);bind('auto',hold);bind('flap',flapSwitch);bind('return',home);bind('retry',startFlight);bind('close',closePop);
 bind('mode',()=>{if(!online)return message('Solo file · open the hosted game in a separate tab for multiplayer.');publicMode=!publicMode;save('public',publicMode?'1':'0');badge();message(publicMode?'Fly now to join the public sky · 20 seats':'Private solo flight',2.5)});
 $('#modal').onclick=e=>{if(e.target===$('#modal'))closePop()};
 window.addEventListener('keydown',e=>{
  let k=e.code;
- if(flight&&!blocked&&k==='KeyT'){touchMode=!touchMode;$('#touch').hidden=!touchMode;return}
+ if(flight&&!blocked&&!e.repeat&&k==='KeyY'){touchMode=!touchMode;$('#touch').hidden=!touchMode;return}
  if(flight&&touchMode&&['KeyW','KeyA','KeyS','KeyD','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(k)){touchMode=false;$('#touch').hidden=true;rollStick=pitchStick=0}
  if(e.target.tagName==='SELECT'&&!flight)return;
  if(['ArrowDown','ArrowUp','ArrowLeft','ArrowRight','Space'].includes(k))e.preventDefault();
  if(e.repeat)return;
- if(popup){if(k==='Escape'||k==='KeyP'||k==='KeyM'&&popup==='chart')closePop();return}
+ if(popup){if(k==='Escape'||k==='KeyP'||k==='KeyM'&&popup==='chart'||k==='KeyJ'&&popup==='autopilot')closePop();return}
  if(finished){if(k==='Enter')startFlight();if(k==='Escape')home();return}
  if(!flight){
  if(k==='ArrowRight'||k==='ArrowLeft')selectModel(selection+(k==='ArrowRight'?1:-1));
  if(k==='Enter'&&e.target.tagName!=='BUTTON')startFlight();return}
  keys.add(k);
- const cmd={KeyL:toggleAssist,KeyC:cameraMode,KeyG:gearSwitch,KeyF:flapSwitch,KeyH:hold,KeyV:audioToggle,KeyM:openChart,KeyP:overlayMenu,Escape:overlayMenu};
+ const cmd={KeyT:()=>setTrim(e.shiftKey),KeyN:navigate,KeyJ:autopilotPanel,BracketLeft:()=>adjustAltitude(e.shiftKey?-1000:-100),BracketRight:()=>adjustAltitude(e.shiftKey?1000:100),KeyL:toggleAssist,KeyC:cameraMode,KeyG:gearSwitch,KeyF:flapSwitch,KeyH:hold,KeyV:audioToggle,KeyM:openChart,KeyP:overlayMenu,Escape:overlayMenu};
  cmd[k]?.()
 });
 window.addEventListener('keyup',e=>keys.delete(e.code));window.addEventListener('blur',()=>{keys.clear();rollStick=pitchStick=0;drag=null});
