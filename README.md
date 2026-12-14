@@ -2,7 +2,15 @@
 
 [Play Flightline online](https://flightline-isles.onrender.com/)
 
-A browser flight simulator with 20 aircraft, four airfields and a single public airspace. Built for a hobby project. The aircraft and handling are fictional and the game is for entertainment.
+A browser flight simulator with 20 aircraft, nine island airfields and a single public airspace. Built for a hobby project. The aircraft and handling are fictional and the game is for entertainment.
+
+## Handling
+
+Choose **Beginner** or **Advanced** in the hangar. Your browser remembers your choice. Press **L** in flight to switch. Both modes start on the runway unless you choose a different start.
+
+- **Beginner** eases towards level flight and helps with the initial climb.
+- **Advanced** gives you manual pitch and bank control. Release the elevator to stop pitching without an automatic return to level flight. Speed, flap position, load and angle of attack affect lift. Airspeed can decay in a climb, and a stall can lower the nose. Pitch and the actual flight path can differ.
+- **T** captures the present pitch angle in Advanced mode. You can still override it with the elevator. Release to return to that angle or use **Shift + T** to clear it. This is a simulated pitch reference, different from a physical trim wheel.
 
 ## Play
 
@@ -17,7 +25,13 @@ Select a plane with the arrows or open **All aircraft**. Pick a departure, light
 | G / F | Gear or cycle flaps |
 | Space | Brake or airbrake |
 | Hold Shift | Fine pitch, bank and rudder adjustments |
-| L | Toggle flight assist |
+| L | Switch Beginner / Advanced |
+| T / Shift + T | Capture / clear Advanced pitch trim |
+| N | Navigation autopilot on or off |
+| J | Open the AP panel |
+| [ / ] | Decrease or increase selected altitude by 100 ft |
+| Shift with [ / ] | Change selected altitude by 1,000 ft |
+| Y | Toggle touch controls |
 | H | Hold current altitude |
 | C | Chase, cockpit or wing view |
 | Mouse drag / scroll | Look around or zoom |
@@ -25,13 +39,23 @@ Select a plane with the arrows or open **All aircraft**. Pick a departure, light
 | V | Toggle sound |
 | P / Esc | Pause and release your seat |
 
-Hold **W** for full power. When **Rotate** appears, hold **↑** until the wheels lift off. Release the arrow, then tap **G** and press **F** twice to retract the gear and flaps. With assist on, a gentle climb continues until roughly 1,200 feet above the field or 65 seconds after take-off, whichever comes first. Tap **↓** to level off sooner.
+Hold **W** for full power. When **Rotate** appears, hold **↑** until the wheels lift off. Release the arrow, then tap **G** and press **F** twice to retract the gear and flaps. In Beginner mode, a gentle climb continues until roughly 1,200 feet above the field or 65 seconds after take-off, whichever comes first. Tap **↓** to level off sooner.
 
 Use short taps to make small corrections. Open the pause menu for persistent low sensitivity or manual attitude control. Airliners and larger transports have a 67° bank limit, executive and light jets 85°, and other light aircraft 90°. The Rook ST, Skylark and Firefly R can roll all the way over and need manual wing levelling.
 
 The cockpit has an attitude indicator, airspeed and altitude tapes, a heading-up navigation display and engine instruments. Use **M** to select the destination for approach guidance. Check **Controls** in the hangar for approach speed tips specific to your aircraft.
 
 For a score, land on a marked runway and brake to a stop. Aircraft and decorative structures are non-solid. Flight controls use simplified dynamics, including optional automatic levelling and assisted yaw. Best scores stay in your browser.
+
+## Island hopping
+
+Press **M** and choose one of nine airfields. The five new destinations are Brindle Cay, Eastwatch, Lumen Reef, Haven Sound and Solvik.
+
+**H** captures the current altitude in feet above mean sea level. You can steer while altitude hold controls pitch. Pitch input cancels it. Use the AP panel or square brackets to change altitude.
+
+**N** engages navigation, altitude control and automatic cruise power. It checks candidate paths and may climb or continue straight before turning. Set altitude hold first to request a particular cruise altitude. Change destination on the map to replan. The aircraft circles near the destination. Disconnect with N for a manual approach and landing.
+
+Steering or pitching takes over from navigation. W, S or the speed brake returns power control to the pilot. Monitor terrain and airspeed, especially after overriding power or altitude. Terrain clearance and reaching the destination are not guaranteed. This is a game with simplified flight dynamics.
 
 ## Build and host
 
