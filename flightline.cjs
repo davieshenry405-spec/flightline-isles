@@ -28,7 +28,7 @@ if(process.argv[2]==='build'){
   files.writeFileSync('package.json',JSON.stringify(manifest,null,2));
   require('node:child_process').execFileSync(process.platform==='win32'?'npm.cmd':'npm',['install','--no-audit','--no-fund'],{stdio:'inherit',shell:process.platform==='win32'});
   const text=file=>files.readFileSync(path.join(__dirname,'node_modules',file));
-  const code=require('esbuild').buildSync({stdin:{contents:"import * as T from 'three';("+simulator.toString()+")(T);",resolveDir:__dirname},bundle:true,write:false,minify:true,format:'iife',target:'es2020',charset:'utf8'}).outputFiles[0].text;
+  const code=require('esbuild').buildSync({stdin:{contents:"import * as T from 'three';("+launch.toString()+")(T,"+simulator.toString()+");",resolveDir:__dirname},bundle:true,write:false,minify:true,format:'iife',target:'es2020',charset:'utf8'}).outputFiles[0].text;
   const attributions=['three','@fontsource/barlow-condensed','@fontsource-variable/manrope'].map(name=>text(name+'/LICENSE').toString()).join('\n');
   let html=page().replace('GAME_CODE',()=>code.replace(/<\/script/gi,'<\\/script')).replace('BARLOWFONT',text('@fontsource/barlow-condensed/files/barlow-condensed-latin-700-normal.woff2').toString('base64')).replace('MANROPEFONT',text('@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2').toString('base64'));
   files.writeFileSync('Flightline.html',html+'\n<!--\n'+attributions.replaceAll('-->','-- >')+'\n-->');console.log('Built Flightline.html');process.exit(0)
@@ -50,7 +50,10 @@ const http=createServer((req,res)=>{
   res.end(req.method==='HEAD'?null:file);return
  }
  if(path==='/health'){res.writeHead(200,{'content-type':'application/json','cache-control':'no-store'});res.end(JSON.stringify({pilots:room.size,capacity:20}));return}
- if(!['/','/index.html','/Flightline.html'].includes(path)){res.writeHead(404);res.end();return}
+ if(path==='/arcade'){
+  res.setHeader('Content-Security-Policy',"frame-ancestors https://thearcade.ct.ws; default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src data:; img-src data: blob:; connect-src wss://flightline-isles.onrender.com/airspace; base-uri 'none'; form-action 'none'");
+ }
+ if(!['/','/index.html','/Flightline.html','/arcade'].includes(path)){res.writeHead(404);res.end();return}
  if(req.headers['if-none-match']===etag){res.writeHead(304);res.end();return}
  const zip=/\bgzip\b/.test(req.headers['accept-encoding']||'');
  res.writeHead(200,{'Content-Type':'text/html; charset=utf-8','Vary':'Accept-Encoding','ETag':etag,'Cache-Control':'public,max-age=0,must-revalidate',...(zip?{'Content-Encoding':'gzip'}:{})});
@@ -775,7 +778,34 @@ a.tool{display:inline-flex;align-items:center;text-decoration:none;color:#e1f3ff
 <div class="screen" id="problem" hidden>Flightline needs WebGL 2. Enable graphics acceleration in your browser, then reload.</div>
 <script>GAME_CODE</script></body></html>
 `}
-function simulator(T){
+function launch(T,run){
+ if(window.parent===window||location.pathname!=='/arcade'){run(T);return}
+ const host='https://thearcade.ct.ws';
+ const allowed=new Set(['plane','controls3','best','landings','fine','public']);
+ function receive(event){
+  if(event.source!==parent||event.origin!==host||event.data?.type!=='flightline.init')return;
+  removeEventListener('message',receive);
+  const prefs={};
+  for(const k of allowed){
+   const value=event.data.state?.['fl-'+k];
+   if(typeof value==='string'&&/^\d{1,10}$/.test(value))prefs['fl-'+k]=value
+  }
+  const bridge={
+   read:(key,fallback)=>prefs['fl-'+key]??fallback,
+   save(key,value){
+    if(!allowed.has(key)||prefs['fl-'+key]===String(value))return;
+    prefs['fl-'+key]=String(value);
+    parent.postMessage({type:'arcade.save',raw:JSON.stringify(prefs)},host)
+   }
+  };
+  run(T,bridge);
+  parent.postMessage({type:'flightline.started'},host)
+ }
+ addEventListener('message',receive);
+ parent.postMessage({type:'flightline.ready'},host)
+}
+
+function simulator(T,arcade=null){
 
 const PI=Math.PI,TAU=2*PI,R=PI/180,V=(...p)=>new T.Vector3(...p),C=c=>new T.Color(c),clamp=(x,a,b)=>Math.max(a,Math.min(b,x)),mix=(x,y,t)=>x+(y-x)*t,smooth=(a,b,t)=>{let f=clamp((t-a)/(b-a),0,1);return f*f*(3-2*f)},wrap=a=>Math.atan2(Math.sin(a),Math.cos(a)),pad=(n,l=2)=>String(n).padStart(l,'0');
 let seed=917;const rand=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296);
@@ -1377,7 +1407,7 @@ function scenery(x,y,z){
 const K=1.94384,FT=3.28084,keys=new Set(),has=k=>keys.has(k),axis=(a,b)=>Number(has(a))-Number(has(b)),hasTouch=navigator.maxTouchPoints>0;
 let touchMode=hasTouch&&Boolean(window.matchMedia?.('(pointer: coarse)').matches);
 let plane,P,gear,props,st,flight=false,blocked=false,finished=false,view=0,rollStick=0,pitchStick=0,orbit=0,tilt=.25,drag=null,zoom=1,scale=1,W=1,H=1,clock=0,popup='',alertTime=0;
-const save=(k,v)=>{try{localStorage.setItem('fl-'+k,v)}catch{}},read=(k,v)=>{try{return localStorage.getItem('fl-'+k)??v}catch{return v}};
+const save=arcade?.save??((k,v)=>{try{localStorage.setItem('fl-'+k,v)}catch{}}),read=arcade?.read??((k,v)=>{try{return localStorage.getItem('fl-'+k)??v}catch{return v}});
 let selection=clamp(+read('plane',0)||0,0,19),logged=Number(read('landings',0)),best=Number(read('best',0));
 const hud=$('#hud'),ctx=hud.getContext('2d');
 let resolution=1;
@@ -1746,7 +1776,7 @@ function showPlane(dt){
  cam.updateProjectionMatrix();sky.position.copy(cam.position);
 }
 
-let online=/^https?:$/.test(location.protocol)&&window.top===window.self,publicMode=online&&read('public','1')==='1',connection=null,self=0,retryAt=0,lastSent=0,roomFull=false;
+let online=!!arcade||(/^https?:$/.test(location.protocol)&&window.top===window.self),publicMode=online&&read('public','1')==='1',connection=null,self=0,retryAt=0,lastSent=0,roomFull=false;
 const others=new Map(),idTag=id=>'FL'+pad(id,3);
 function badge(){
  $('#mode').textContent=publicMode?(flight?(self?'Live · '+(1+others.size)+'/20':roomFull?'Full · solo':'Connecting'):'Public sky'):'Solo';$('#mode').classList.toggle('up',publicMode)
@@ -2020,7 +2050,7 @@ function overlayMenu(){
 }
 function help(){
  let a=[['Pitch up / down','W / S'],['Roll left / right','A / D'],['Rudder left / right','← / →'],['Throttle up / down','↑ / ↓'],['Brake / airbrake','Space'],['Reverse thrust','Hold B'],['Gear / flaps','G / F'],['Fine control','Hold Shift'],['Beginner / Advanced','L'],['Set / clear pitch trim','T / Shift + T'],['Altitude hold','H'],['Select altitude ±100 ft','[ / ]'],['Navigation autopilot','N'],['Autopilot panel','J'],['Change view','C'],['Look / zoom','Drag / scroll'],['Navigation map','M'],['Sound','V'],['Toggle touch controls','Y'],['Pause / resume','Esc / P']];
- pop('Pilot notes','<p><strong>Handling · '+(assist?'Beginner':'Advanced')+'</strong>   /   Change in the hangar or press L in flight.</p><p><strong>Advanced</strong> keeps your pitch when you release the elevator. Hold Shift for fine corrections. T memorises your current pitch. Release W and S and the aircraft returns to that angle. Shift + T clears trim. Airspeed, load and flaps affect the flight path. A stall can drop the nose.</p><p><strong>H</strong> holds altitude while you steer. <strong>M</strong> selects a destination and <strong>N</strong> engages navigation with altitude and speed control. It may climb before turning and will orbit on arrival. Check terrain and land manually. <strong>J</strong> opens the autopilot panel.</p><p>For '+P.name+', hold ↑ for full throttle and press W at '+P.vr+' kt. Raise the gear and retract flaps once climbing. In Beginner, release W after rotation for a gentle initial climb. Tap S to cancel the climb. Outside take-off and approach, letting go eases the nose towards level flight. '+(P.aerobatic?'This plane can roll through 360°. Centre the wings yourself.':'Maximum bank is '+Math.round(P.limit/R)+'°.')+' Hold Shift for smaller corrections.</p><div id="guide">'+a.map(([k,v])=>'<div>'+k+'<kbd>'+v+'</kbd></div>').join('')+'</div><p>On approach, lower gear, use two stages of flaps and aim for '+P.reference+' kt. Tap S to descend. Touch down wings level, below 1,280 ft/min, then hold Space to brake. Hold B for reverse thrust on the ground. Release B to return to idle. Land on any marked runway. Other aircraft and scenery objects are non-solid.</p><p>Touch controls use the left stick for bank and pitch. Drag up to climb. Hold + or − to adjust power. Hold REV on the ground for reverse thrust. On a gamepad use the left stick, triggers, A for view and B for brakes.</p><p>'+(online?'Public sky joins one room with up to 20 pilots. Opening a menu while flying pauses your flight and frees your slot.':'Solo mode. For the public sky, open flightline-isles.onrender.com in a separate tab.')+'</p>'+(online?'<div class="row"><a class="tool" href="/download/Flightline-3.1.html" download>Download solo HTML</a><a class="tool" href="/download/Flightline-3.1.webp" download>Download cover</a></div>':''),'help')
+ pop('Pilot notes','<p><strong>Handling · '+(assist?'Beginner':'Advanced')+'</strong>   /   Change in the hangar or press L in flight.</p><p><strong>Advanced</strong> keeps your pitch when you release the elevator. Hold Shift for fine corrections. T memorises your current pitch. Release W and S and the aircraft returns to that angle. Shift + T clears trim. Airspeed, load and flaps affect the flight path. A stall can drop the nose.</p><p><strong>H</strong> holds altitude while you steer. <strong>M</strong> selects a destination and <strong>N</strong> engages navigation with altitude and speed control. It may climb before turning and will orbit on arrival. Check terrain and land manually. <strong>J</strong> opens the autopilot panel.</p><p>For '+P.name+', hold ↑ for full throttle and press W at '+P.vr+' kt. Raise the gear and retract flaps once climbing. In Beginner, release W after rotation for a gentle initial climb. Tap S to cancel the climb. Outside take-off and approach, letting go eases the nose towards level flight. '+(P.aerobatic?'This plane can roll through 360°. Centre the wings yourself.':'Maximum bank is '+Math.round(P.limit/R)+'°.')+' Hold Shift for smaller corrections.</p><div id="guide">'+a.map(([k,v])=>'<div>'+k+'<kbd>'+v+'</kbd></div>').join('')+'</div><p>On approach, lower gear, use two stages of flaps and aim for '+P.reference+' kt. Tap S to descend. Touch down wings level, below 1,280 ft/min, then hold Space to brake. Hold B for reverse thrust on the ground. Release B to return to idle. Land on any marked runway. Other aircraft and scenery objects are non-solid.</p><p>Touch controls use the left stick for bank and pitch. Drag up to climb. Hold + or − to adjust power. Hold REV on the ground for reverse thrust. On a gamepad use the left stick, triggers, A for view and B for brakes.</p><p>'+(online?'Public sky joins one room with up to 20 pilots. Opening a menu while flying pauses your flight and frees your slot.':'Solo mode. For the public sky, open flightline-isles.onrender.com in a separate tab.')+'</p>'+(online&&!arcade?'<div class="row"><a class="tool" href="/download/Flightline-3.1.html" download>Download solo HTML</a><a class="tool" href="/download/Flightline-3.1.webp" download>Download cover</a></div>':''),'help')
 }
 function hangar(){
  let cards=fleet.map(p=>{
