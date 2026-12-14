@@ -16,7 +16,7 @@ const manifest={
   },
   "dependencies": {
     "ws": "8.23.2",
-    "three": "0.2.0.0",
+    "three": "0.170.0",
     "esbuild": "0.28.2",
     "@fontsource/barlow-condensed": "5.3.1",
     "@fontsource-variable/manrope": "5.3.2"
@@ -802,7 +802,7 @@ function physics(s,p,u,dt){
    s.bank=0;s.path=0;s.alpha=s.pitch;s.load=1;s.stall=false;
    if(s.speed*K>=p.vr&&s.pitch>.054){
      s.ground=false;s.airTime=0;s.landing=null;s.arrived=false;s.y+=.085;
-     s.path=.035;s.pitch=s.path+trimAngle(s,p);s.trim=.062;s.rollRate=s.pitchRate=0
+     s.path=.035;s.pitch=s.path+trimAngle(s,p);s.trim=.12;s.departure=s.y;s.rollRate=s.pitchRate=0
    }
  }else{
    s.airTime+=dt;
@@ -818,8 +818,11 @@ function physics(s,p,u,dt){
    const control=p.aerobatic?upright:1;
    const glideLoss=clamp((.33-s.engine)*.35,0,.09)*smooth(1.28,1,s.speed/vmin);
    let neutral=s.ap?clamp((s.hold-s.y)*.49/Math.max(s.speed,20),-.16,.16):s.trim-glideLoss;
-   if(s.airTime>3&&!s.ap&&s.trim>0)s.trim=lag(s.trim,0,.9,dt);
-   if(u.pitch&&Math.abs(s.trim)>.001)s.trim=0;
+   // Positive climb after rotation until 1,200 ft above the field or pilot override.
+   if(s.trim>0){
+    if(!assist||s.ap||u.pitch<0||s.throttle<.64||s.y-s.departure>366||s.airTime>65)s.trim=0;
+    else s.trim=lag(s.trim,clamp(.06+(s.speed/vmin-1)*.23,.03,.155),2,dt)
+   }else if(u.pitch&&s.trim<0)s.trim=0;
    const alpha0=trimAngle(s,p);
    let target=u.pitch*p.pitchSpeed*fine*rate*authority*control;
    if(!u.pitch&&(assist||s.ap)&&(!p.aerobatic||upright>.75||s.ap)){
@@ -850,7 +853,7 @@ function physics(s,p,u,dt){
  const horizontal=s.speed*Math.cos(s.path);
  s.x+=Math.sin(s.head)*horizontal*dt;s.z-=Math.cos(s.head)*horizontal*dt;s.distance+=s.speed*dt;
  if(Math.abs(s.x)>25950||Math.abs(s.z)>25950){s.x=clamp(s.x,-25948,25948);s.z=clamp(s.z,-25948,25948);s.head=Math.atan2(-s.x,s.z);s.bank=0;s.turned=true}
- if(!s.ground){s.y=Math.min(14100,s.y+s.speed*Math.sin(s.path)*dt);s.climb=(s.y-before)/dt}else s.climb=0;
+ if(!s.ground){s.y=Math.min(14100,s.y+s.speed*Math.sin(s.path)*dt);s.climb=dt?(s.y-before)/dt:s.climb}else s.climb=0;
  const floor=land(s.x,s.z);s.agl=Math.max(0,s.y-floor);
  if(s.y<=floor+.025||s.ground){
    let apt,off;
@@ -1062,7 +1065,7 @@ function cockpit(){
  }
  panel(-211,-218,422,23,'#101820',4);
  text('FLIGHTLINE     /     '+P.name.toUpperCase(),-198,-207,10,'#afc3d3','left');
- text(s.ap?'ALT HOLD':assist?'ASSIST':'MANUAL',155,-207,10,mint);
+ text(s.ap?'ALT HOLD':s.trim>0&&assist?'CLIMB':assist?'ASSIST':'MANUAL',155,-207,10,mint);
  for(let [x,width] of [[-385,315],[-54,253],[215,170]]){
   panel(x-4,-188,width+8,191,'#697884');panel(x-3,-187,width+6,191,'#0b1016');panel(x+4,-180,width-8,179,'#112333')
  }
@@ -1145,7 +1148,7 @@ function drawHUD(){
  }
  const status=publicMode?(self?idTag(self)+'  /  '+(others.size+1)+' ONLINE':roomFull?'FULL · SOLO':'RECONNECTING'):'SOLO';
  panel(W*.025,by,thin?104:176,short?31:40);text(status,W*.025+(thin?52:88),by+(short?15:20),thin?9:12,mint);
- const y=H-(short?26:43),bits=[s.gearTravel>.015&&s.gearTravel<.985?'GEAR …':s.gear?'GEAR ↓':'GEAR ↑','FLAP '+s.flap,s.ap?'HOLD':s.brake?'BRAKE':s.ground?'GROUND':assist?'ASSIST':'MANUAL'];
+ const y=H-(short?26:43),bits=[s.gearTravel>.015&&s.gearTravel<.985?'GEAR …':s.gear?'GEAR ↓':'GEAR ↑','FLAP '+s.flap,s.ap?'HOLD':s.brake?'BRAKE':s.ground?'GROUND':s.trim>0&&assist?'CLIMB':assist?'ASSIST':'MANUAL'];
  if(view!==1&&(!touchMode||W>720)){panel(wx-115,y-13,230,29);text(bits.join('    /    '),wx,y+1,11)}
  if(large&&!touchMode&&view!==1){
  panel(W*.025,H-82,185,60);text(a.code+'    '+a.name,W*.025+14,H-64,13,white,'left');
@@ -1154,7 +1157,8 @@ function drawHUD(){
  }
  const rotate=s.speed*K>=P.vr;
  let warning=s.stall?'STALL  ·  LOWER NOSE + ADD POWER':!s.ground&&!s.gear&&s.agl<70&&s.climb<-1?'LOW ALTITUDE  ·  GEAR UP':s.agl<130&&s.climb<-9?'PULL UP':Math.max(Math.abs(s.x),Math.abs(s.z))>24000?'MAP EDGE  ·  TURN BACK':'';
- let tip=s.landing&&s.ground?(touchMode?'Hold brake to stop':'Hold SPACE to stop'):s.ground?rotate?(touchMode?'Rotate   /   Push the stick up':'Rotate   /   Hold ↑ to lift off'):(s.throttle<.98?(touchMode?'Hold +':'Hold W')+' for power':'Full power')+'    ·    '+(touchMode?'Stick up':'↑')+' at '+P.vr+' kt':s.airTime<12&&s.climb>0&&s.agl>12&&s.gear&&s.flap===1?(touchMode?'Raise gear and retract flaps':'G   Gear up      F   Cycle flaps to 0'):'';
+ let tip=s.landing&&s.ground?(touchMode?'Hold brake to stop':'Hold SPACE to stop'):s.ground?rotate?(touchMode?'Rotate   /   Push the stick up':'Rotate   /   Hold ↑ to lift off'):(s.throttle<.98?(touchMode?'Hold +':'Hold W')+' for power':'Full power')+'    ·    '+(touchMode?'Stick up':'↑')+' at '+P.vr+' kt':s.airTime<12&&s.climb>0&&s.agl>12&&s.gear&&s.flap===1?(touchMode?'Raise gear and retract flaps':'G   Gear up      F twice   Flaps up'):'';
+ if(!tip&&s.trim>0&&assist&&!touchMode&&s.airTime>5&&s.airTime<14)tip='Climb assist    /    Tap ↓ to level off';
  if(!warning&&!tip&&s.gear&&!s.ground&&dist<8000){
   let [loc,dz]=coords(a,s.x,s.z),range=Math.abs(dz)-a.run/2+230,err=s.y-a.h-range*.052;
   if(range>0&&Math.abs(loc)<range*.25&&Math.cos(s.head-a.heading*R)*Math.sign(dz)>.85){
@@ -1197,7 +1201,7 @@ function overlayMenu(){
 }
 function help(){
  let a=[['Throttle up / down','W / S'],['Pitch up / down','↑ / ↓'],['Bank left / right','A / D or ← →'],['Rudder / taxi','Q / E'],['Brake / airbrake','Space'],['Gear / flaps','G / F'],['Fine control','Hold Shift'],['Auto-level assist','L'],['Altitude hold','H'],['Change view','C'],['Look / zoom','Drag / scroll'],['Navigation map','M'],['Sound','V'],['Toggle touch controls','T'],['Pause / resume','Esc / P']];
- pop('Pilot notes','<p>For '+P.name+', use full throttle and pitch up gently at '+P.vr+' kt. Raise the gear and retract flaps once climbing. With assist on, release the controls to ease back towards level flight. '+(P.aerobatic?'This plane can roll through 360°. Centre the wings yourself.':'Maximum bank is '+Math.round(P.limit/R)+'°.')+' Hold Shift for smaller corrections.</p><div id="guide">'+a.map(([k,v])=>'<div>'+k+'<kbd>'+v+'</kbd></div>').join('')+'</div><p>On approach, lower gear, use two stages of flaps and aim for '+P.reference+' kt. Tap pitch down to descend. Touch down wings level, below 1,280 ft/min, then brake to a stop. Land on any marked runway. Other aircraft and scenery objects are non-solid.</p><p>Touch controls use the left stick for bank and pitch. Drag up to climb. Tap + or − to adjust power. On a gamepad use the left stick, triggers, A for view and B for brakes.</p><p>'+(online?'Public sky joins one room with up to 20 pilots. Opening a menu while flying pauses your flight and frees your slot.':'Offline mode. Open the hosted game in its own tab for the shared sky.')+'</p>','help')
+ pop('Pilot notes','<p>For '+P.name+', use full throttle and pitch up gently at '+P.vr+' kt. Raise the gear and retract flaps once climbing. With assist on, release ↑ after rotation for a gentle initial climb. Tap ↓ to cancel the climb. Outside take-off and approach, letting go eases the nose towards level flight. '+(P.aerobatic?'This plane can roll through 360°. Centre the wings yourself.':'Maximum bank is '+Math.round(P.limit/R)+'°.')+' Hold Shift for smaller corrections.</p><div id="guide">'+a.map(([k,v])=>'<div>'+k+'<kbd>'+v+'</kbd></div>').join('')+'</div><p>On approach, lower gear, use two stages of flaps and aim for '+P.reference+' kt. Tap pitch down to descend. Touch down wings level, below 1,280 ft/min, then brake to a stop. Land on any marked runway. Other aircraft and scenery objects are non-solid.</p><p>Touch controls use the left stick for bank and pitch. Drag up to climb. Tap + or − to adjust power. On a gamepad use the left stick, triggers, A for view and B for brakes.</p><p>'+(online?'Public sky joins one room with up to 20 pilots. Opening a menu while flying pauses your flight and frees your slot.':'Offline mode. Open the hosted game in its own tab for the shared sky.')+'</p>','help')
 }
 function hangar(){
  let cards=fleet.map(p=>{
