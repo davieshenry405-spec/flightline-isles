@@ -1162,16 +1162,20 @@ function loft(p,r,l,group){
    if(id===1||id===20||id===7){panel('#ffffff01',[[642,178],[703,103],[947,103],[956,274],[670,274]],'#536e8088');g.fillStyle=d;g.fillRect(873,193,53,5)}
   }else{
    let scale=exec||twin?1.51:freight?.872:1,offset=delta?186:0;
-   for(const pane of [[[132,-2],[197,-2],[216,87],[156,111]],[[157,117],[218,93],[240,137],[174,156]],[[180,162],[243,145],[277,154],[252,177],[192,176]]]){
-    panel(glass,pane.map(([z,y])=>[z*scale+offset+(id===6?28:freight?42:0),id===3?y*.667+6:large?y*.67+48:y*.9]),'#142536',4)
+   if(id===3){
+    for(let pane of [[[114,3],[146,3],[163,46],[131,56]],[[134,59],[165,49],[183,69],[151,77]],[[157,78],[189,70],[218,73],[213,86],[174,88]]])panel(glass,pane,'#23374a',2.1);
+    panel('#6e8089',[[652,82],[692,85],[692,117],[651,112]]);
+    panel(cream,[[656,85],[688,88],[688,113],[655,109]])
+   }else for(const pane of [[[132,-2],[197,-2],[216,87],[156,111]],[[157,117],[218,93],[240,137],[174,156]],[[180,162],[243,145],[277,154],[252,177],[192,176]]]){
+    panel(glass,pane.map(([z,y])=>[(z-176)*(exec?.87:large?.714:.805)*scale+176*scale+offset+(id===6?28:freight?42:0),large?y*.531+62:y*.785]),'#142536',4)
    }
    let count=freight?3:twin?3:exec?(id===32?21:7):delta?41:id===6?9:id===8?17:classic?9:Math.ceil(L*.731);
    for(let row=0;row<=(large||id===3?1:0);row++){
-    let N=row&&id===3?16:count;
+    let N=row&&id===3?18:count;
     for(let j=0;j<N;j++){
-     let X=mix(row&&id===3?285:twin||exec?475:delta?532:id===3?177:329,row&&id===3?612:freight?566:twin?993:1433,j/(N-1));
-     let y=row?(id===3?87:114):large?193:id===3?184:175,w=Math.min(23,318/count),h=id===6?21:exec?23:classic||twin?29:large||id===3?8:delta?9:13;
-     if(!row&&count>=10&&(j===1||j===N-2||count>26&&j===Math.floor(N*.476))){
+     let X=mix(row&&id===3?248:twin||exec?475:delta?532:id===3?127:329,row&&id===3?619:freight?566:twin?993:1433,j/(N-1));
+     let y=row?(id===3?91:114):large?193:id===3?184:175,w=Math.min(22,288/count),h=id===6?21:exec?23:classic||twin?29:large||id===3?7:delta?8:11;
+     if(!row&&count>=10&&(j===1||j===N-2||count>26&&j===Math.floor(N*.476)||count>42&&(j===Math.floor(N*.26)||j===Math.floor(N*.756)))){
       panel(cream,[[X-w*1.53,136],[X+w*1.53,136],[X+w*1.53,238],[X-w*1.53,238]],'#778895',2);g.fillStyle=d;g.fillRect(X-w*.64,208,w*1.28,3)
      }
      g.beginPath();id===6||id===8?g.roundRect(X-w,y-h,w*2,h*2,7):g.ellipse(X,y,w,h,0,0,TAU);g.fillStyle=glass;g.fill();g.lineWidth=2;g.strokeStyle='#9eafb9';g.stroke()
@@ -1190,9 +1194,9 @@ function loft(p,r,l,group){
   for(let i=0;i<rows.length;i++)for(let j=0;j<=steps;j++){
    let [z,w,hi,lo]=rows[i],angle=PI*j/steps,k=pos.length/3;
    const power=sky||freight||id===6?.79:1,warp=x=>Math.sign(x)*Math.abs(x)**power;
-   const t=angle/PI,deck=id===3?1.535*smooth(-.928,-.768,z)*(1-smooth(-.45,-.225,z)):0;
+   const t=angle/PI,deck=id===3?1.168*smooth(-.922,-.778,z)*(1-smooth(-.416,-.197,z)):0;
    let y=((hi+lo)+(hi-lo)*warp(Math.cos(angle)))*.5;
-   if(deck&&t<.415)y+=deck*.529*Math.pow(1-smooth(.0,.415,t),1.58);
+   if(deck&&t<.39)y+=deck*.529*Math.pow(1-smooth(.018,.39,t),1.74);
    pos.push(sign*w*warp(Math.sin(angle))*r,y*r,z*l);
    uv.push((z+1)/2,1-((sign===1?0:1)+j/steps)*.5);
    if(i&&j){let a=k-steps-2,b=k-1,c=k,d=k-steps-1;
@@ -1738,7 +1742,7 @@ function showcase(p){
     if(j<=3&&spit&&i>11)return 0xf9b937;
     if(serial<20&&i>6&&i<12)return i%2?W:extra?K:0x202635;
     if(j===9||i%6===0&&j===10)return C(base).multiplyScalar(.62);
-    if(!extra&&k<0)return 0xa8b4bc;
+    if(!extra&&k<0)return gull?0x526e87:0xa8b4bc;
     if(spit||hurricane)return Math.cos(i*.48+j*.32)+Math.sin(j*.81-i*.38)>.36?stripe:base;
     return null
    }
@@ -2029,6 +2033,15 @@ function makeModel(id){
    }
   }
   body.box(S,0,(id===18?1.337:1.045)*r,.334*l,.034*r,.175*r,.16*r);body.orb(W,0,(id===18?1.29:1)*r,.19*l,.23*r,.085*r,.343*r)}
+ if(heavy)for(let s of [-1,1]){
+  let x=s*.536*r,h=-gearH+.156*r,z=l*.174;
+  join(wheels,S,[x,-r*.76,z-.242*r],[x,h,z],.055*r);
+  join(wheels,M,[x,h,z-.226*r],[x,h,z+.226*r],.042*r);
+  for(let j of [-1,1])for(let k of [-1,1]){
+   wheels.add(tireGeo,K,x+j*.094*r,h,z+k*.191*r,.156*r,.156*r,.182*r,0,PI/2);
+   wheels.tube(S,x+j*.094*r,h,z+k*.191*r,.085*r,.09*r,.085*r,0,0,PI/2)
+  }
+ }
  const gear=wheels.mesh(satin);gear.name='gear';group.add(body.mesh(satin),lights.mesh(glow),gear);group.userData.gearH=gearH;
  for(let m of group.children){m.castShadow=true;m.receiveShadow=true}return group
 }
@@ -3231,7 +3244,7 @@ function disconnect(){
  let c=connection;connection=null;c?.close();self=0;clearArena();for(const id of others.keys())drop(id);badge()
 }
 function connect(){
- if(!flight||blocked||connection||!publicMode||clock<retryAt)return;
+ if(!flight||blocked||connection||!publicMode||clock<retryAt||wreck)return;
  let c;try{c=new WebSocket((location.protocol==='https:'?'wss://':'ws://')+location.host+'/airspace')}catch{retryAt=clock+8;return}
  connection=c;c.binaryType='arraybuffer';badge();
  c.onmessage=e=>{
@@ -3840,6 +3853,7 @@ let mapPilots=[];
 function openChart(){mapPilots=[...others.values()].map(o=>[o.pos.x,o.pos.z,-o.model.rotation.y]);chart()}
 function startFlight(){
  if(!owns(selection)){store6();return}
+ $('#alert').hidden=true;alertTime=0;
  tidy();earned=0;noticeTime=0;hp=5;
  closePop();disconnect();finished=false;$('#result').hidden=true;
  let a=airports[$('#base').selectedIndex],i=$('#start').selectedIndex;
