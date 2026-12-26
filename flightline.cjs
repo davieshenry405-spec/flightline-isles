@@ -5,7 +5,7 @@
 'use strict';
 const manifest={
   "name": "flightline-isles",
-  "version": "2.1.2",
+  "version": "2.1.3",
   "private": true,
   "scripts": {
     "start": "node flightline.cjs",
@@ -61,7 +61,7 @@ const http=createServer((req,res)=>{
  const path=req.url.split('?')[0];
  res.setHeader('X-Content-Type-Options','nosniff');
  res.setHeader('Referrer-Policy','no-referrer');
- if(path==='/download/Flightline-2.1.2.html'||path==='/download/Flightline-7.1.html'||path==='/download/Flightline-7.1.webp'||path==='/download/Flightline-7.0.html'||path==='/download/Flightline-7.0.webp'||path==='/download/Flightline-6.1.html'||path==='/download/Flightline-6.1.webp'||path==='/download/Flightline-6.0.html'||path==='/download/Flightline-6.0.webp'||path==='/download/Flightline-5.0.2.html'||path==='/download/Flightline-5.0.2.webp'||path==='/download/Flightline-5.0.1.html'||path==='/download/Flightline-5.0.1.webp'||path==='/download/Flightline-5.0.html'||path==='/download/Flightline-5.0.webp'||path==='/download/Flightline-4.1.html'||path==='/download/Flightline-4.1.webp'||path==='/download/Flightline-4.0.html'||path==='/download/Flightline-4.0.webp'||path==='/download/Flightline-3.2.html'||path==='/download/Flightline-3.2.webp'||path==='/download/Flightline-3.1.html'||path==='/download/Flightline-3.1.webp'){
+ if(path==='/download/Flightline-2.1.3.html'||path==='/download/Flightline-7.1.html'||path==='/download/Flightline-7.1.webp'||path==='/download/Flightline-7.0.html'||path==='/download/Flightline-7.0.webp'||path==='/download/Flightline-6.1.html'||path==='/download/Flightline-6.1.webp'||path==='/download/Flightline-6.0.html'||path==='/download/Flightline-6.0.webp'||path==='/download/Flightline-5.0.2.html'||path==='/download/Flightline-5.0.2.webp'||path==='/download/Flightline-5.0.1.html'||path==='/download/Flightline-5.0.1.webp'||path==='/download/Flightline-5.0.html'||path==='/download/Flightline-5.0.webp'||path==='/download/Flightline-4.1.html'||path==='/download/Flightline-4.1.webp'||path==='/download/Flightline-4.0.html'||path==='/download/Flightline-4.0.webp'||path==='/download/Flightline-3.2.html'||path==='/download/Flightline-3.2.webp'||path==='/download/Flightline-3.1.html'||path==='/download/Flightline-3.1.webp'){
   const art=path.endsWith('.webp'),file=art?artwork:html;
   res.writeHead(200,{'Content-Type':art?'image/webp':'text/html; charset=utf-8','Content-Disposition':'attachment; filename="'+path.split('/').pop()+'"','Content-Length':file.length});
   res.end(req.method==='HEAD'?null:file);return
@@ -94,14 +94,44 @@ const flights12=new Set();
 let serial12=0;
 // Public session stores aliases and score summaries only. All credit here is for this build.
 const stats20=new Map(),repeat20=new Map(),hangar20=new Set();
-const specs20={"56":[135000,0,0,0,0,0,0,0],"57":[108000,0,0,0,0,0,0,0],"0":[795000,3,4,180,0,0,0,0],"1":[20000,2,1,3,0,0,0,0],"2":[95000,0,0,0,0,0,0,0],"3":[6600000,5,4,416,0,0,0,0],"4":[68000,0,0,0,0,0,0,0],"5":[2800000,2,7,16,0,0,0,0],"6":[535000,4,2,19,0,0,0,0],"7":[69000,2,1,3,0,0,0,0],"8":[445000,4,3,68,0,0,0,0],"9":[3490000,4,4,290,0,0,0,0],"10":[840000,0,0,0,3600,1200,2,16],"11":[1180000,0,0,0,3000,510,2,12],"12":[1320000,0,0,0,3000,900,4,12],"13":[2250000,5,0,0,0,0,0,0],"14":[1740000,0,0,0,2850,240,4,16],"15":[1110000,0,0,0,2250,330,2,10],"16":[119000,0,0,0,1350,900,0,0],"17":[1350000,0,0,0,3000,570,4,14],"18":[1850000,0,0,0,3300,480,4,18],"19":[116000,0,0,0,1050,540,0,0],"20":[0,1,0,0,0,0,0,0],"21":[145000,3,2,5,0,0,0,0],"23":[370000,3,2,8,0,0,0,0],"24":[965000,3,4,174,0,0,0,0],"25":[1200000,3,4,220,0,0,0,0],"26":[5300000,5,4,368,0,0,0,0],"27":[9750000,5,4,525,0,0,0,0],"28":[1510000,4,4,200,0,0,0,0],"29":[620000,4,3,78,0,0,0,0],"30":[705000,3,3,100,0,0,0,0],"31":[1860000,2,5,8,0,0,0,0],"32":[4300000,2,7,17,0,0,0,0],"33":[305000,3,2,28,0,0,0,0],"34":[12500000,0,4,100,0,0,0,0],"35":[0,0,0,0,900,450,0,0],"36":[122000,0,0,0,1440,960,0,0],"37":[117000,0,0,0,1650,1200,0,0],"38":[112000,0,0,0,1260,870,0,0],"39":[103000,0,0,0,960,420,0,0],"40":[105000,0,0,0,990,390,0,0],"41":[102000,0,0,0,1080,630,0,0],"42":[127000,0,0,0,1440,690,0,0],"43":[1490000,0,0,0,2040,300,4,16],"44":[1450000,0,0,0,1860,300,4,14],"45":[1130000,0,0,0,1800,300,2,10],"46":[1390000,0,0,0,3000,675,4,12],"47":[635000,0,0,0,1860,540,2,8],"48":[415000,0,0,0,1200,240,0,6],"49":[1300000,0,0,0,1800,300,4,14],"52":[1750000,0,0,0,0,0,0,0],"53":[7950000,0,0,0,0,0,0,0],"54":[2950000,0,0,0,0,0,0,0],"58":[44000,2,1,3,0,0,0,0],"59":[103000,2,1,3,0,0,0,0],"60":[192000,3,2,5,0,0,0,0],"61":[245000,3,2,5,0,0,0,0]};
+const specs20={"56":[135000,0,0,0,0,0,0,0],"57":[108000,0,0,0,0,0,0,0],"0":[795000,3,4,180,0,0,0,0],"1":[20000,2,1,3,0,0,0,0],"2":[95000,0,0,0,0,0,0,0],"3":[6600000,5,4,416,0,0,0,0],"4":[68000,0,0,0,0,0,0,0],"5":[2800000,2,7,16,0,0,0,0],"6":[535000,4,2,19,0,0,0,0],"7":[69000,2,1,3,0,0,0,0],"8":[445000,4,3,68,0,0,0,0],"9":[3490000,4,4,290,0,0,0,0],"10":[840000,0,0,0,3600,1200,2,16],"11":[1180000,0,0,0,3000,510,2,12],"12":[1320000,0,0,0,3000,900,4,12],"13":[2250000,5,0,0,0,0,0,0],"14":[1740000,0,0,0,2850,240,4,16],"15":[1110000,0,0,0,2250,330,2,10],"16":[119000,0,0,0,1350,900,0,0],"17":[1350000,0,0,0,3000,570,4,14],"18":[1850000,0,0,0,3300,480,4,18],"19":[116000,0,0,0,1050,540,0,0],"20":[0,1,0,0,0,0,0,0],"21":[145000,3,2,5,0,0,0,0],"23":[370000,3,2,8,0,0,0,0],"24":[965000,3,4,174,0,0,0,0],"25":[1200000,3,4,220,0,0,0,0],"26":[5300000,5,4,368,0,0,0,0],"27":[9750000,5,4,525,0,0,0,0],"28":[1510000,4,4,200,0,0,0,0],"29":[620000,4,3,78,0,0,0,0],"30":[705000,3,3,100,0,0,0,0],"31":[1860000,2,5,8,0,0,0,0],"32":[4300000,2,7,17,0,0,0,0],"33":[305000,3,2,28,0,0,0,0],"34":[12500000,0,4,100,0,0,0,0],"35":[0,0,0,0,900,450,0,0],"36":[122000,0,0,0,1440,960,0,0],"37":[117000,0,0,0,1650,1200,0,0],"38":[112000,0,0,0,1260,870,0,0],"39":[103000,0,0,0,960,420,0,0],"40":[105000,0,0,0,990,390,0,0],"41":[102000,0,0,0,1080,630,0,0],"42":[127000,0,0,0,1440,690,0,0],"43":[1490000,0,0,0,2040,300,4,16],"44":[1450000,0,0,0,1860,300,4,14],"45":[1130000,0,0,0,1800,300,2,10],"46":[1390000,0,0,0,3000,675,4,12],"47":[635000,0,0,0,1860,540,2,8],"48":[415000,0,0,0,1200,240,0,6],"49":[1300000,0,0,0,1800,300,4,14],"52":[1750000,2,2,6,0,0,0,0],"53":[7950000,4,2,28,0,0,0,0],"54":[2950000,4,2,28,0,0,0,0],"58":[44000,2,1,3,0,0,0,0],"59":[103000,2,1,3,0,0,0,0],"60":[192000,3,2,5,0,0,0,0],"61":[245000,3,2,5,0,0,0,0]};
+// Only the Arcade holds the signing key. Seat numbers remain local to this server.
+const key213=crypto.createPublicKey({key:Buffer.concat([Buffer.from('302a300506032b6570032100','hex'),Buffer.from('9wXooRXMzSb/0fAZi5FaOO6tgNkigUFVptQfZ1Xc1Z8=','base64')]),type:'spki',format:'der'});
+const moderation213=new Map();
+function crew213(){
+ const pilots213=[...room].map(s=>[s.id,s.name213||'']);
+ broadcast({pilots213})
+}
+function identity213(s,token){
+ if(typeof token!=='string'||token.length>580)return;
+ const [body,sig]=token.split('.');
+ if(!sig||!crypto.verify(null,Buffer.from(body),key213,Buffer.from(sig,'base64')))return;
+ const p=JSON.parse(Buffer.from(body,'base64').toString());
+ if(p.aud!=='flightline17'||p.exp*1000<Date.now()||!Number.isInteger(p.uid))return;
+ const prev=moderation213.get(p.uid);
+ if(p.type==='change'){
+  if(prev&&prev.rev>=p.rev)return;
+  moderation213.set(p.uid,{rev:p.rev,ban:p.ban,until:p.exp});
+  for(const x of room)if(x.uid213===p.uid){
+   info(x,{refresh213:true,blocked213:p.ban});
+   if(p.ban)x.close(4003,'Access removed')
+  }
+  return
+ }
+ if(p.type!=='pilot'||!/^[A-Za-z0-9_]{1,64}$/.test(p.name))return;
+ if(prev?.ban&&p.rev<=prev.rev)return s.close(4003,'Access removed');
+ if(s.uid213&&p.uid!==s.uid213)return;
+ const changed=s.name213!==p.name;
+ s.uid213=p.uid;s.name213=p.name;s.until213=p.exp;
+ if(changed)crew213()
+}
 function same20(a,b){return a.lane===b.lane}
 function route20(s,data){for(const q of room)if(same20(s,q))info(q,data)}
 function flightInfo20(s,data){
  if(data.season!==211||!/^FL-[A-Z0-9]{6}$/.test(data.tag)||!Array.isArray(data.stats)||data.stats.length!==4||!data.stats.every(x=>Number.isSafeInteger(x)&&x>=0&&x<1e12))return;
  if(!s.pilot||!s.packet&&s.pilot===data.tag){s.pilot=data.tag;s.lane=data.lane==='jet'?'jet':'prop';s.perk=Number.isInteger(data.perk)?data.perk&7:0}
  if(s.pilot!==data.tag||s.reported&&Date.now()-s.reported<4500)return;
- s.reported=Date.now();stats20.set(s.pilot,[s.pilot,...data.stats]);
+ s.reported=Date.now();stats20.set(s.uid213?'user'+s.uid213:s.pilot,[s.name213||'FL'+String(s.id).padStart(3,'0'),...data.stats]);
  if(stats20.size>350)stats20.delete(stats20.keys().next().value);
  info(s,{ranked20:[...stats20.values()]})
 }
@@ -279,8 +309,9 @@ function apron202(s,b,now){
 }
 
 function sendWorld(){
- tick++;const now=Date.now();tick12(now);
+ tick++;const now=Date.now();tick12(now);if(tick%500===0)for(const [id,r] of moderation213)if(r.until*1000<now)moderation213.delete(id);
  for(const dest of room){
+   if(dest.until213 && dest.until213*1000<now){dest.close(4010,'Refresh identity');continue}
    if(now-dest.last>13000){dest.terminate();continue}
    if(!(dest.packet||dest.walk)||dest.readyState!==WebSocket.OPEN||dest.bufferedAmount>8192)continue;
    const frames=[];
@@ -305,7 +336,7 @@ ws.on('connection',s=>{
  if(room.size>=20){s.close(4001,'Airspace full');return}
  let id=1;while([...room].some(p=>p.id===id))id++;
  s.match={active:false,hp:5,score:0,lock:0,next:0};s.id=id;s.last=Date.now();s.bucket=Date.now();s.count=0;room.add(s);
- s.send(JSON.stringify({id}));
+ s.send(JSON.stringify({id}));crew213()
  if(!loop)loop=setInterval(sendWorld,50);
  s.on('error',()=>s.terminate());
  s.on('close',()=>{
@@ -315,7 +346,7 @@ ws.on('connection',s=>{
     if(returns.size>=100)returns.delete(returns.keys().next().value);
     returns.set(s.ticket,{match:s.match,expires:Date.now()+31000})
    }
-   room.delete(s);if(!room.size){clearInterval(loop);loop=null}
+   room.delete(s);crew213();if(!room.size){clearInterval(loop);loop=null}
    for(let p of room)if(p.readyState===1)p.send(JSON.stringify({left:s.id}));
  });
  s.on('message',(b,binary)=>{
@@ -323,7 +354,7 @@ ws.on('connection',s=>{
    if(now-s.bucket>=1000){s.bucket=now;s.count=0}
    if(++s.count>42)return s.close(1008,'Bad packet');
    if(!binary){
-    if(b[0]===123){try{const a=JSON.parse(b.toString());if(a.fl20===1){flightInfo20(s,a);return}}catch{}}
+    if(b[0]===123){try{const a=JSON.parse(b.toString());if(a.signed213){if(now-(s.signedAt213||0)>100||s.signedBurst213<3){if(now-(s.signedAt213||0)>100)s.signedBurst213=0;s.signedAt213=now;s.signedBurst213++;identity213(s,a.signed213)}return}if(a.fl20===1){flightInfo20(s,a);return}}catch{}}
     if(!s.packet&&!s.walk)return info(s,{notice102:'Waiting for your aircraft. Try again in a moment.'});
     const line=b.toString('utf8').normalize('NFKC').replace(/[\p{Cc}\p{Cf}\s]+/gu,' ').trim();
     if(!line||line.length>140)return info(s,{notice102:'Use 1–140 characters.'});
@@ -893,7 +924,7 @@ const artwork=Buffer.from([
 'atMIZ5JxRXhHX/VoFjWrpgyTrKb427ZDum8/FEEqWOMoenhTfaUeeCz9z/2F7MwKE3F11nX0z3yMT5BhnJ6inkxCL0NIz2FEpxcI8pd7Sa5FIaVtjV85GUTiNSOs6tsxZwwcqSf2cW0GDoa535x4GEUfS/5Siw3fKbX6EeuDDIJVIaq9n/6SI5P2ZrD/Lmag7w/HcZLgd7PJC/0BBD7iVR7J21/CB3EskCyQc04j7yRvijDj4u4eXYl0C8vsD5E0T2iJOeUUhlG1p9T/iLOajoztyNdWcJJnnN24jgMeyhBRpeHsRB+7GwpwO/3YDnOedtEEuyf+jiBISwAA'
 ].join(''),'base64');
 
-function page(){return String.raw`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>Flightline • Meridian Isles • 2.1.2</title>
+function page(){return String.raw`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>Flightline • Meridian Isles • 2.1.3</title>
 <style>
 @font-face{font-family:Barlow;src:url(data:font/woff2;base64,BARLOWFONT);font-weight:700}
 @font-face{font-family:Manrope;src:url(data:font/woff2;base64,MANROPEFONT);font-weight:200 800}
@@ -1516,7 +1547,7 @@ h1{font-size:clamp(41px,min(8.25vw,13vh),164px);letter-spacing:-.008em;line-heig
 <body>
 <div id="loading201"><strong>FLIGHTLINE</strong><i></i><small>Preparing the airfield</small></div><canvas id="view"></canvas><canvas id="hud" hidden></canvas>
 <div id="home" class="screen" hidden>
-<div class="top"><div class="brand"><svg viewBox="0 0 57 30"><path d="M0 2h53L40 9H7zm10 10h28l-12 7H17z"/><path fill="#ff5929" d="M20 22h13l-7 6z"/></svg>FLIGHTLINE<small style="font:600 10px Manrope,sans-serif;color:#ffd2a4;letter-spacing:.09em">2.1.2</small></div>
+<div class="top"><div class="brand"><svg viewBox="0 0 57 30"><path d="M0 2h53L40 9H7zm10 10h28l-12 7H17z"/><path fill="#ff5929" d="M20 22h13l-7 6z"/></svg>FLIGHTLINE<small style="font:600 10px Manrope,sans-serif;color:#ffd2a4;letter-spacing:.09em">2.1.3</small></div>
 <div class="row controls"><button class="mode" id="mode">Solo</button><button class="tool" id="weather7">Auto wind</button><button class="tool" id="walk20">Walk</button><button class="tool" id="inspect8" title="Inspect aircraft · I / Esc to exit">Inspect</button><button class="tool" id="sound">Sound off</button><button class="tool" id="graphics12">Display</button><button class="tool" id="help">Controls</button></div></div>
 <section id="selection"><div class="eyebrow" id="class"></div><h1 id="name"></h1><div id="stats"></div>
 <div class="row controls"><button class="prev" aria-label="Previous aircraft">‹</button><span id="count"></span><button class="next" aria-label="Next aircraft">›</button><button id="choose">Airport</button><button id="wallet" aria-label="Career score and quests"></button></div>
@@ -1555,7 +1586,7 @@ h1{font-size:clamp(41px,min(8.25vw,13vh),164px);letter-spacing:-.008em;line-heig
 <div id="descent207" hidden><section><b id="phase207">Freefall</b><div><strong id="height207">0</strong><small>ft AGL</small></div><div><strong id="speed207">0</strong><small>ft/min</small></div><button id="pull207">E &nbsp; Deploy chute</button></section><div id="diveInfo207"></div></div>
 <div id="ground201" hidden>
  <div class="head201">
-  <div class="brand"><svg viewBox="0 0 57 30"><path d="M0 2h53L40 9H7zm10 10h28l-12 7H17z"/><path fill="#ff5929" d="M20 22h13l-7 6z"/></svg>FLIGHTLINE <small>2.1.2</small></div>
+  <div class="brand"><svg viewBox="0 0 57 30"><path d="M0 2h53L40 9H7zm10 10h28l-12 7H17z"/><path fill="#ff5929" d="M20 22h13l-7 6z"/></svg>FLIGHTLINE <small>2.1.3</small></div>
   <div class="nav201"><button id="hudShop201"><span id="cash201"></span> Aircraft shop</button><button id="sound201"></button><button id="groundSettings" aria-label="Settings"><svg viewBox="0 0 24 24"><path d="M3 6h8m4 0h6M3 18h4m4 0h10"/><circle cx="13" cy="6" r="2.5"/><circle cx="9" cy="18" r="2.5"/></svg></button></div>
  </div>
  <div class="strip201">
@@ -1588,7 +1619,7 @@ function launch(T,run){
    const value=event.data.state?.['fl-'+k];
    if(k==='career211'&&typeof value==='string'&&value.length<12000){prefs['fl-'+k]=value;continue}if(typeof value==='string'&&/^\d{1,10}$/.test(value))prefs['fl-'+k]=value
   }
-  const bridge={
+  const bridge={pilot:event.data.pilot,proof:event.data.proof,operator:event.data.operator===true,
    read:(key,fallback)=>prefs['fl-'+key]??fallback,
    save(key,value){
     if(!allowed.has(key)||prefs['fl-'+key]===String(value))return;
@@ -1596,15 +1627,6 @@ function launch(T,run){
     parent.postMessage({type:'arcade.save',raw:JSON.stringify(prefs)},host)
    }
   };
-  // Only The Arcade can open its own player-management UI. Keep commands out of chat.
-  if(event.data.operator===true){
-   window.addEventListener('keydown',e=>{
-    if(e.repeat||e.ctrlKey||e.altKey||e.metaKey||e.key!=='/'||e.target?.closest?.('input,textarea,select,[contenteditable=true]'))return;
-    e.preventDefault();e.stopImmediatePropagation();
-    if(document.pointerLockElement)document.exitPointerLock();
-    parent.postMessage({type:'flightline.operator'},host)
-   },true)
-  }
   run(T,bridge);
   parent.postMessage({type:'flightline.started'},host)
  }
@@ -4069,7 +4091,7 @@ function metrics123(s){
  const peri=h*h/mu123/(1+ecc)-earth123,apo=e<0?-mu123/(2*e)*(1+ecc)-earth123:Infinity;
  return {peri,apo,vt,vc:Math.sqrt(mu123/r),bound:e<0&&peri>=100000}
 }
-// Flightline 2.1.2 · game heat scale. Flux follows sqrt(relative density) * airspeed^3.
+// Flightline 2.1.3 · game heat scale. Flux follows sqrt(relative density) * airspeed^3.
 // Surface heating responds faster than the underlying structure can cool.
 function thermal124(s,p,dt){
  const heat=s.heat124||0;
@@ -7928,7 +7950,13 @@ function showPlane(dt){
 }
 
 let online=!!arcade||(/^https?:$/.test(location.protocol)&&window.top===window.self),publicMode=online&&read('public','1')==='1',connection=null,self=0,retryAt=0,lastSent=0,roomFull=false;
-const others=new Map(),idTag=id=>'FL'+pad(id,3);
+const names213=new Map();
+const others=new Map(),idTag=id=>id===self&&arcade?.pilot?arcade.pilot:names213.get(id)||'FL'+pad(id,3);
+const badge213=()=>arcade?.pilot||(self?idTag(self):'Guest');
+function signal213(proof){
+ if(proof&&connection?.readyState===1)connection.send(JSON.stringify({signed213:proof}))
+}
+
 let fight=false,hp=5,score=0,coolUntil=0,nextPulse=0,downBy=0,requestAt=0;
 const seeker12=id=>[10,11,12,14,15,17,18,43,44,45,46,47,49].includes(id);
 const flare12=id=>seeker12(id)||[13,53,54].includes(id);
@@ -8108,7 +8136,7 @@ function row102(a){
  if(!mine&&!a.notice102&&(muted102.has(a.pilot)||silent102))return;
  const row=document.createElement('div'),head=document.createElement('b');
  row.className='row102';
- head.textContent=a.notice102?'RADIO':(mine?'YOU':idTag(a.pilot))+' · '+(airports[a.field]?.code||fleet[a.kind]?.name||'');
+ head.textContent=a.notice102?'RADIO':(mine?badge213()+' (you)':idTag(a.pilot))+' · '+(airports[a.field]?.code||fleet[a.kind]?.name||'');
  row.append(head,document.createTextNode('  '+(a.notice102||a.radio102)));
  if(panel102.hidden){
 	peek102.replaceChildren(row.cloneNode(true));peek102.hidden=false;
@@ -8210,7 +8238,7 @@ function drop(id){erase202(id);const carrier=others.get(id)?.carrier121?.obj;if(
 function disconnect(){
  close102();log102.replaceChildren();muted102.clear();peek102.replaceChildren();
  if(st)st.tug7=0;cable7.visible=false;
- let c=connection;connection=null;c?.close();self=0;for(const id of walkers202.keys())erase202(id);clearArena();for(const id of others.keys())drop(id);badge()
+ let c=connection;connection=null;c?.close();self=0;names213.clear();for(const id of walkers202.keys())erase202(id);clearArena();for(const id of others.keys())drop(id);badge()
 }
 let opened11=0;
 function connect(){
@@ -8218,12 +8246,17 @@ function connect(){
 
  if(!playing202()||blocked||connection||!publicMode||clock<retryAt||wreck)return;
  let c;try{c=new WebSocket((location.protocol==='https:'?'wss://':'ws://')+location.host+'/airspace?season=211')}catch{retryAt=clock+8;return}
- opened11=clock;connection=c;c.binaryType='arraybuffer';badge();
+ opened11=clock;connection=c;c.binaryType='arraybuffer';c.onopen=()=>{if(c===connection)signal213(arcade?.proof)};badge();
  c.onmessage=e=>{
 	 if(c!==connection)return;
 	 if(typeof e.data==='string'){
 		let a=JSON.parse(e.data);
 		if(a.gone202){erase202(a.gone202);return}if(a.apron202!==undefined){setSlot202(a);return}
+    if(a.pilots213){
+     names213.clear();for(const [id,n] of a.pilots213)if(n)names213.set(id,n);
+     if(self)report20();return
+    }
+    if(a.refresh213&&arcade){parent.postMessage({type:'flightline.refresh213'},'https://thearcade.ct.ws');return}
     if(a.ranked20){ranked20=a.ranked20;return}
     if(a.rounds20!=null){rounds20=a.rounds20;return}
     if(a.serviced20){if(flight)repair20();return}
@@ -9196,7 +9229,7 @@ function help(){
  pop('Pilot notes','<p>Start on the flight board (1) with island mail. Follow the arrow to the stand on your ticket. Cargo uses C1–C5 and passengers use P1–P7. Park inside the mint square for five seconds. At the destination taxi to the same numbered stand and stop inside for five seconds to get paid. Press 1 in flight to review or pin jobs. When parked, 1 opens local departures. To jump, press E then confirm with E or cancel with Esc. Press Tab on a job to see your challenges. Complete them across flights and deliver to bank your ticks. Heights use feet above sea level. Walk the airport with WASD and board with E.</p><p>Redhaven is the only live-fire area. Use the Workshop to select prop or jet combat in Public sky. Aircraft without compatible guns are exposed too. Land and stop in the mint bay to repair. No ATC there.</p><p>Flight continues in menus. Press Enter for chat in Public sky. Press I to contact the local tower.</p><div class="bar20">'+a.map(([t,k])=>'<div class="line20">'+t+' &nbsp; <b>'+k+'</b></div>').join('')+'</div>','help')
 }
 // Independent pilot ledger. Store no Arcade credentials or personal details.
-const catalog20={"56":[135000,0,0,0,0,0,0,0],"57":[108000,0,0,0,0,0,0,0],"0":[795000,3,4,180,0,0,0,0],"1":[20000,2,1,3,0,0,0,0],"2":[95000,0,0,0,0,0,0,0],"3":[6600000,5,4,416,0,0,0,0],"4":[68000,0,0,0,0,0,0,0],"5":[2800000,2,7,16,0,0,0,0],"6":[535000,4,2,19,0,0,0,0],"7":[69000,2,1,3,0,0,0,0],"8":[445000,4,3,68,0,0,0,0],"9":[3490000,4,4,290,0,0,0,0],"10":[840000,0,0,0,3600,1200,2,16],"11":[1180000,0,0,0,3000,510,2,12],"12":[1320000,0,0,0,3000,900,4,12],"13":[2250000,5,0,0,0,0,0,0],"14":[1740000,0,0,0,2850,240,4,16],"15":[1110000,0,0,0,2250,330,2,10],"16":[119000,0,0,0,1350,900,0,0],"17":[1350000,0,0,0,3000,570,4,14],"18":[1850000,0,0,0,3300,480,4,18],"19":[116000,0,0,0,1050,540,0,0],"20":[0,1,0,0,0,0,0,0],"21":[145000,3,2,5,0,0,0,0],"23":[370000,3,2,8,0,0,0,0],"24":[965000,3,4,174,0,0,0,0],"25":[1200000,3,4,220,0,0,0,0],"26":[5300000,5,4,368,0,0,0,0],"27":[9750000,5,4,525,0,0,0,0],"28":[1510000,4,4,200,0,0,0,0],"29":[620000,4,3,78,0,0,0,0],"30":[705000,3,3,100,0,0,0,0],"31":[1860000,2,5,8,0,0,0,0],"32":[4300000,2,7,17,0,0,0,0],"33":[305000,3,2,28,0,0,0,0],"34":[12500000,0,4,100,0,0,0,0],"35":[0,0,0,0,900,450,0,0],"36":[122000,0,0,0,1440,960,0,0],"37":[117000,0,0,0,1650,1200,0,0],"38":[112000,0,0,0,1260,870,0,0],"39":[103000,0,0,0,960,420,0,0],"40":[105000,0,0,0,990,390,0,0],"41":[102000,0,0,0,1080,630,0,0],"42":[127000,0,0,0,1440,690,0,0],"43":[1490000,0,0,0,2040,300,4,16],"44":[1450000,0,0,0,1860,300,4,14],"45":[1130000,0,0,0,1800,300,2,10],"46":[1390000,0,0,0,3000,675,4,12],"47":[635000,0,0,0,1860,540,2,8],"48":[415000,0,0,0,1200,240,0,6],"49":[1300000,0,0,0,1800,300,4,14],"52":[1750000,0,0,0,0,0,0,0],"53":[7950000,0,0,0,0,0,0,0],"54":[2950000,0,0,0,0,0,0,0],"58":[44000,2,1,3,0,0,0,0],"59":[103000,2,1,3,0,0,0,0],"60":[192000,3,2,5,0,0,0,0],"61":[245000,3,2,5,0,0,0,0]};
+const catalog20={"56":[135000,0,0,0,0,0,0,0],"57":[108000,0,0,0,0,0,0,0],"0":[795000,3,4,180,0,0,0,0],"1":[20000,2,1,3,0,0,0,0],"2":[95000,0,0,0,0,0,0,0],"3":[6600000,5,4,416,0,0,0,0],"4":[68000,0,0,0,0,0,0,0],"5":[2800000,2,7,16,0,0,0,0],"6":[535000,4,2,19,0,0,0,0],"7":[69000,2,1,3,0,0,0,0],"8":[445000,4,3,68,0,0,0,0],"9":[3490000,4,4,290,0,0,0,0],"10":[840000,0,0,0,3600,1200,2,16],"11":[1180000,0,0,0,3000,510,2,12],"12":[1320000,0,0,0,3000,900,4,12],"13":[2250000,5,0,0,0,0,0,0],"14":[1740000,0,0,0,2850,240,4,16],"15":[1110000,0,0,0,2250,330,2,10],"16":[119000,0,0,0,1350,900,0,0],"17":[1350000,0,0,0,3000,570,4,14],"18":[1850000,0,0,0,3300,480,4,18],"19":[116000,0,0,0,1050,540,0,0],"20":[0,1,0,0,0,0,0,0],"21":[145000,3,2,5,0,0,0,0],"23":[370000,3,2,8,0,0,0,0],"24":[965000,3,4,174,0,0,0,0],"25":[1200000,3,4,220,0,0,0,0],"26":[5300000,5,4,368,0,0,0,0],"27":[9750000,5,4,525,0,0,0,0],"28":[1510000,4,4,200,0,0,0,0],"29":[620000,4,3,78,0,0,0,0],"30":[705000,3,3,100,0,0,0,0],"31":[1860000,2,5,8,0,0,0,0],"32":[4300000,2,7,17,0,0,0,0],"33":[305000,3,2,28,0,0,0,0],"34":[12500000,0,4,100,0,0,0,0],"35":[0,0,0,0,900,450,0,0],"36":[122000,0,0,0,1440,960,0,0],"37":[117000,0,0,0,1650,1200,0,0],"38":[112000,0,0,0,1260,870,0,0],"39":[103000,0,0,0,960,420,0,0],"40":[105000,0,0,0,990,390,0,0],"41":[102000,0,0,0,1080,630,0,0],"42":[127000,0,0,0,1440,690,0,0],"43":[1490000,0,0,0,2040,300,4,16],"44":[1450000,0,0,0,1860,300,4,14],"45":[1130000,0,0,0,1800,300,2,10],"46":[1390000,0,0,0,3000,675,4,12],"47":[635000,0,0,0,1860,540,2,8],"48":[415000,0,0,0,1200,240,0,6],"49":[1300000,0,0,0,1800,300,4,14],"52":[1750000,2,2,6,0,0,0,0],"53":[7950000,4,2,28,0,0,0,0],"54":[2950000,4,2,28,0,0,0,0],"58":[44000,2,1,3,0,0,0,0],"59":[103000,2,1,3,0,0,0,0],"60":[192000,3,2,5,0,0,0,0],"61":[245000,3,2,5,0,0,0,0]};
 const ids20=Object.keys(catalog20).map(Number);
 const ratings20=['Island mail','Express parcels','Cargo charter','Priority cargo','Heavy lift','Private flights','Local airline','Regional airline','Mainline airline','Business jet','Luxury jet','Celebrity charter'];
 const codes20=ratings20.map((_,i)=>i<5?'C'+(i+1):'P'+(i-4));
@@ -9241,7 +9274,7 @@ function fare210(i,nm){
 function dispatch211(id,i,a,b){
  if(a===b||!can20(id,i)||!suitable20(id,airports[a])||!suitable20(id,airports[b]))return false;
  const d=range20(a,b),[lo,hi]=sectors208[i];
- return d>=Math.max(lo,fleet[id].kt/32)&&d<=hi
+ return d>=Math.max(lo,([52,53,54].includes(id)?Math.min(hi-1.8,fleet[id].kt/32):fleet[id].kt/32))&&d<=hi
 }
 let earned=0,notice='',noticeTime=0,active20=null,offer20=-1,prev20=0,ft20='All',focus20=20,recent20='',atGate20=false;
 const classes20=p=>[2,4,56,57].some(i=>p===catalog20[i])?'A1 · A2 displays':[p[1]?'C'+p[1]:'',p[2]?'P'+p[2]:'',p[4]?p[7]?'Jet combat':'Prop combat':''].filter(Boolean).join('  ·  ')||'Free flight';
@@ -9305,6 +9338,43 @@ db20.board=db20.board.map(j=>j&&dispatch211(j.id,j.i,j.a,j.b)?j:null);
 function fill20(){for(let j=0;j<6;j++)if(!db20.board[j])db20.board[j]=deal20(j)}
 function write20(){
  try{save('career211',JSON.stringify(db20));if(!arcade)saved20=!!localStorage.getItem('fl-career211')}catch{saved20=false}
+}
+function bindOps213(){
+ if(!arcade)return;
+ const host='https://thearcade.ct.ws',post=type=>parent.postMessage({type},host);
+ if(arcade.operator){
+  const admin=document.createElement('button');admin.id='tower213';admin.type='button';admin.textContent='Admin   /';
+  admin.style.cssText='position:fixed;right:14px;top:36%;z-index:50;font:750 13px Manrope,system-ui;letter-spacing:.4px;background:#0a2434ee;color:#87f2db;box-shadow:0 4px 16px #06203840;border:1px solid #68d4be99;border-radius:9px;padding:9px 13px;cursor:pointer;pointer-events:auto';
+  const desk=()=>{keys.clear();release203(true);post('flightline.operator')};
+  admin.onclick=desk;document.body.append(admin);
+  window.addEventListener('keydown',e=>{
+   if(e.repeat||e.ctrlKey||e.altKey||e.metaKey||!(e.key==='/'||e.code==='Slash'||e.code==='NumpadDivide')||e.target?.closest?.('input,textarea,[contenteditable=true]'))return;
+   e.preventDefault();e.stopImmediatePropagation();desk()
+  },true)
+ }
+ let last=Number(db20._opsRev)||0;
+ window.addEventListener('message',e=>{
+  if(e.source!==parent||e.origin!==host||e.data?.type!=='flightline.sync213')return;
+  const v=e.data;
+  if(v.proof){arcade.proof=v.proof;signal213(v.proof)}
+  if(v.push)signal213(v.push);
+  if(!Array.isArray(v.changes))return;
+  let dirty=false;
+  for(const r of v.changes){
+   const n=Number(r.id);if(n<=last)continue;
+   if(r.kind==='flights'){
+    const i=Number(r.tier),d=Number(r.change_count);
+    db20.done[i]=Math.max(0,db20.done[i]+d);db20.jobs=Math.max(0,db20.jobs+d)
+   }else db20.balance=Math.max(0,db20.balance+Number(r.delta));
+   db20._opsRev=last=n;dirty=true
+  }
+  if(!dirty)return;
+  fieldBoard202=null;
+  db20.board=db20.board.map((j,k)=>!j||k===offer20||j.i<(j.i<5?ceiling20(false):5+ceiling20(true))?j:null);
+  fill20();write20();wallet();if(walking20)sync201();
+  if(popup==='career')board20();
+  message('Career updated · '+money20(db20.balance),4)
+ })
 }
 function wallet(){
  $('#wallet').innerHTML=money20(db20.balance)+' <span>· Career</span>';
@@ -9410,7 +9480,7 @@ function tally211(s,l,dt){
 function flight12(s,dt){
  if(active20&&s.loaded202&&!s.ground&&s.log12.departed)tally211(s,null,dt);
 
- if(airshow204)step204(s,dt);else service202(s,dt);
+ if(airshow204){step204(s,dt);watching213=null}else {service202(s,dt);watch213(s,dt)}
  sonicGate123(s);
  if(!s.ground&&s.agl>24)s.log12.departed=true;
  if(!s.ground)s.log12.miles+=s.speed*dt/1852;
@@ -9465,6 +9535,7 @@ const acts204=[
  ['eight','Eight-point roll','Pause every 45°','Use Shift and pulse A or D. Pause at each eighth of the roll for 0.35 s, within 11° of the target. Keep rotating in the same direction. End upright.','M61 12L85 22L94 45L85 69L61 78L37 69L28 45L37 22Z'],
  ['shark','Shark tooth','Vertical up, diagonal down','Pull straight up, pause on the upline, then continue over the top with W. Establish an inverted 45° descent, roll upright on the line and ease out heading back.','M8 77H83Q101 77 101 59V20Q101 5 89 17L40 66Q30 77 13 77M53 37L76 58']
 ];
+const cut213=new Set([1]);
 const shows204=[
  ['Sunbreak opening',3,1,18500,[0,1,3]],
  ['Brightwater pairs',6,1,24200,[1,2,12]],
@@ -9477,16 +9548,16 @@ const shows204=[
  ['Atlas precision',4,2,78400,[11,13,14,12,6,8]],
  ['Kingsridge gold',5,2,95800,[6,13,10,4,8,11,14]]
 ];
+for(const j of shows204)j[4]=j[4].map(k=>cut213.has(k)?[0,11,4,2,5,6,12].find(x=>!j[4].includes(x)):k);
 db20.shows204=shows204.map((_,k)=>Number(db20.shows204?.[k])||0);
 let airshow204=null;
 const hasAero204=()=>displayPlanes204.some(owns);
 const club210=()=>shows204.filter((a,i)=>a[2]===1&&db20.shows204[i]>0).length;
 const passA204=()=>club210()>=3;
 function book210(back){
- if(flight&&!st?.ground)return;
  const own=displayPlanes204.filter(owns),ai=+$('#base').selectedIndex;
- pop('Figure manual','<div class="bar20"><button id="back210" class="tool sel20">← Back</button><b>FLIGHTLINE &nbsp; / &nbsp; DISPLAY SCHOOL</b>'+(walking20&&own.length?'<select id="trainer210">'+own.map(i=>'<option value="'+i+'">'+fleet[i].name+'</option>').join('')+'</select>':'')+'</div><p>Simulator controls · L selects Advanced. W pulls, S pushes, A and D roll, ← and → apply rudder, ↑ and ↓ change power. Hold Shift for fine inputs. Turn off trim and autopilot.</p><p>Start level above 500 ft AGL, inside 4 NM of the show. Wait for the first cue. Pause on each marked line and hold a steady exit. Aim along the original line or its reverse. Practice pays no fee and leaves your licence unchanged.</p><div class="book210">'+acts204.map(([key,name,cue,body,path],i)=>
- '<article><svg viewBox="0 0 122 90" aria-hidden="true"><path d="M5 45H117M61 4V86" stroke="#8edacd38" stroke-dasharray="3 4"/><path d="'+path+'" stroke="#8df1d0" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><small>FIG &nbsp; '+String(i+1).padStart(2,'0')+'</small><h3>'+name+'</h3><p>'+body+'</p>'+(walking20&&own.length?'<button class="tool" data-train="'+i+'">Practise here</button>':'')+'</article>').join('')+'</div>','career');
+ pop('Figure manual','<div class="bar20"><button id="back210" class="tool sel20">← Back</button><b>FLIGHTLINE &nbsp; / &nbsp; DISPLAY SCHOOL</b>'+(walking20&&own.length?'<select id="trainer210">'+own.map(i=>'<option value="'+i+'">'+fleet[i].name+'</option>').join('')+'</select>':'')+'</div><p>Simulator controls · L selects Advanced. W pulls, S pushes, A and D roll, ← and → apply rudder, ↑ and ↓ change power. Hold Shift for fine inputs. Turn off trim and autopilot.</p><p>Start level above 500 ft AGL, inside 4 NM of the show. Wait for the first cue. Pause on each marked line and hold a steady exit. Aim along the original line or its reverse. Practice pays no fee and leaves your licence unchanged.</p><div class="book210">'+acts204.map(([key,name,cue,body,path],i)=>cut213.has(i)?'':
+ '<article><svg viewBox="0 0 122 90" aria-hidden="true"><path d="M5 45H117M61 4V86" stroke="#8edacd38" stroke-dasharray="3 4"/><path d="'+path+'" stroke="#8df1d0" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><small>FIG &nbsp; '+String(i+1-[...cut213].filter(x=>x<i).length).padStart(2,'0')+'</small><h3>'+name+'</h3><p>'+body+'</p>'+(walking20&&own.length?'<button class="tool" data-train="'+i+'">Practise here</button>':'')+'</article>').join('')+'</div>','career');
  $('#back210').onclick=back;
  $$('[data-train]').forEach(b=>b.onclick=()=>{
   const id=+$('#trainer210').value,k=+b.dataset.train;if(flight||!walking20||!own.includes(id))return;
@@ -9528,7 +9599,7 @@ function showsPage204(){
   const a=airports[ai],locked=t===2&&!passA204();
   return '<div class="offer20 display204"><small>A'+t+' &nbsp; · &nbsp; '+a.code+' &nbsp; / &nbsp; '+a.name+'</small><h3>'+name+'</h3><ol>'+acts.map(n=>'<li>'+acts204[n][1]+'</li>').join('')+'</ol>'+
   (db20.shows204[k]?'<small>Completed × '+db20.shows204[k]+'</small>':'')+
-  '<div class="spread20"><b>'+money20(pay)+'</b><button class="tool sel20" data-show="'+k+'" '+(locked||!own.length||flight?'disabled':'')+'>'+(locked?'Requires A2':own.length?'Stage aircraft':'Need aircraft')+'</button></div></div>'
+  '<div class="spread20"><b>'+money20(pay)+'</b><button class="tool sel20" data-show="'+k+'" '+(locked||!own.length||flight?'disabled':'')+'>'+(locked?'Requires A2':own.length?'Travel & stage · '+a.code:'Need aircraft')+'</button></div></div>'
  });
  const grouped210=[1,2].map(t=>'<div class="spread20"><h3>'+(t===1?'A1 · Club displays':'A2 · Masters')+'</h3><b>'+(t===1?club210()+' of 6 complete':passA204()?'Licensed':'Finish 3 different club displays')+'</b></div><div class="board20">'+rows.filter((_,i)=>shows204[i][2]===t).join('')+'</div>').join('');
  page20('Aerobatics','<div class="banner202"><div><small>DISPLAY TEAM &nbsp; / &nbsp; '+(passA204()?'A2':own.length?'A1':'TRAINING')+'</small><h3>Choose your routine</h3></div>'+(own.length?'<select id="pick204" aria-label="Display aircraft">'+own.map(i=>'<option value="'+i+'">'+fleet[i].name+'</option>').join('')+'</select>':'')+'<button class="tool sel20" id="book210">Figure manual</button><button class="tool" id="aeroShop204">Display aircraft</button></div><p>'+(flight?'Return on foot to stage a display. ':'')+'Fly within 4 nautical miles of the airport and above 500 ft AGL. Follow the prompts in order. Land back here and stop for payment. Complete three different A1 shows to unlock A2. Use Advanced (L). Each missed figure costs 5% of the fee, up to 35%.</p>'+grouped210,5);
@@ -9536,7 +9607,8 @@ function showsPage204(){
  $$('[data-show]').forEach(el=>el.onclick=()=>{
   const slot=+el.dataset.show,[name,ai,t,pay,acts]=shows204[slot],id=+$('#pick204')?.value;
   if(flight||!walking20||!own.includes(id)||t===2&&!passA204())return;
-  active20=null;offer20=-1;$('#base').selectedIndex=ai;closePop();airportStrip();walkStart20();place201(id);
+  if(active20&&el.dataset.ready!=='yes'){el.dataset.ready='yes';el.textContent='Cancel delivery & travel?';return}
+  active20=null;offer20=-1;$('#base').selectedIndex=ai;closePop();airportStrip();walkStart20();place201(id);message('At '+airports[ai].name+' · E to board',3);
   airshow204={slot,name,ai,t,pay,acts,id,step:0};sync201()
  })
 }
@@ -9551,8 +9623,37 @@ const tracks210=[
  ['top','down'],['rise','backRise','down'],['roll'],['roll','switch','roll'],['roll'],['line','top','back45','front45']
 ];
 const cues210={up:'Pull to vertical · W',top:'Cross the horizon inverted',down:'Pull through −65°',inverted:'Hold inverted · 4 s',knife:'Hold 90° bank · 3 s',kick:'Below 95 kt · full rudder',fall:'Pivot to vertical down',back45:'Inverted · hold −45°',front45:'Half roll · hold −45°',cross:'Level out on reciprocal',rise:'Climb at 45°',backRise:'Half roll · hold +45°',line:'Hold vertical · 0.6 s',switch:'Centre roll for a beat'};
-function step204(s,dt){
- const j=airshow204;if(!j||j.step>=j.acts.length)return;
+let watching213=null,tagTimer213;
+function figure213(k){
+ let el=$('#figure213');
+ if(!el){
+  el=document.createElement('div');el.id='figure213';
+  el.style.cssText='position:fixed;z-index:28;top:21%;left:50%;transform:translate(-50%,-6px);transition:opacity .2s,transform .25s;pointer-events:none;background:#081d2aee;border:1px solid #77ecd3a3;color:#b2ffec;padding:9px 20px;border-radius:12px;font:750 18px Manrope,system-ui;box-shadow:0 4px 24px #05142550';
+  document.body.append(el)
+ }
+ el.textContent='✓  '+acts204[k][1];el.style.opacity='1';el.style.transform='translate(-50%,0)';
+ clearTimeout(tagTimer213);tagTimer213=setTimeout(()=>{el.style.opacity='0';el.style.transform='translate(-50%,-6px)'},2350)
+}
+function watch213(s,dt){
+ if(s.ground||s.ap||s.belly20||!displayPlanes204.includes(P.id)){watching213=null;return}
+ if(watching213?.s!==s){
+  const list=acts204.map((_,k)=>{const j={acts:[k],slot:-1,ai:0,step:0,watch:true};resetAct204(j);return j}).filter(j=>!cut213.has(j.acts[0]));
+  watching213={s,list,last:-10}
+ }
+ const w=watching213;
+ let best=-1;
+ for(const j of w.list){
+  const k=j.acts[0];step204(s,dt,j);
+  if(j.scored){
+   j.scored=false;resetAct204(j);
+   if(best<0||tracks210[k].length>=tracks210[best].length)best=k
+  }
+  if(j.started&&j.phase===0&&Math.abs(s.bank/R)<10&&Math.abs(s.pitch/R)<10&&j.elapsed>1)resetAct204(j)
+ }
+ if(best>=0&&clock-w.last>1.25){w.last=clock;figure213(best)}
+}
+function step204(s,dt,j=airshow204){
+ if(!j||j.step>=j.acts.length)return;
  const a=airports[j.ai],k=j.acts[j.step],path=tracks210[k],master=j.t===2,practice=j.slot===-1;
  const b=s.bank/R,p=s.pitch/R,bank=Math.abs(b),pitch=Math.abs(p),level=bank<13&&pitch<14;
  const fail=reason=>{
@@ -9560,11 +9661,11 @@ function step204(s,dt){
   resetAct204(j);j.tip=reason;j.wait=1.1
  };
  if(j.wait>0){j.wait-=dt;return}
- const reason=s.ground?'Take off from '+a.code:assist?'Press L · Advanced required':s.ap?'Turn off autopilot':s.tail||s.belly20?'Repair aircraft':Math.hypot(s.x-a.x,s.z-a.z)>7408?'Return within 4 NM of '+a.code:s.agl<152.4?'Climb above 500 ft AGL':'';
+ const reason=j.watch?'':s.ground?'Take off from '+a.code:assist?'Press L · Advanced required':s.ap?'Turn off autopilot':s.tail||s.belly20?'Repair aircraft':Math.hypot(s.x-a.x,s.z-a.z)>7408?'Return within 4 NM of '+a.code:s.agl<152.4?'Climb above 500 ft AGL':'';
  if(reason){if(j.started)fail(reason);else{resetAct204(j);j.tip=reason}return}
  if(!j.live){
   const high=k===9||k===10;
-  if(high&&s.agl<762){j.tip='Climb above 2,500 ft AGL';j.entry=0;return}
+  if(!j.watch&&high&&s.agl<762){j.tip='Climb above 2,500 ft AGL';j.entry=0;return}
   j.entry=level&&!s.stall?j.entry+dt:0;j.tip='Wings level · steady entry';
   if(j.entry<.55)return;
   j.live=true;j.lastBank=s.bank;j.hdg=s.head;j.startY=s.y;j.tip=acts204[k][2];return
@@ -9640,7 +9741,7 @@ function step204(s,dt){
  j.pct=(j.phase+(sec?j.hold/sec:frac))/(path.length+1);
  if(!valid||j.hold<sec)return;
  if(move==='exit'){
-  message(acts204[k][1]+' complete',1.7);
+  if(j.watch){j.scored=true;return}figure213(k);
   if(practice){resetAct204(j);j.wait=1.6;j.tip='Complete · line up to repeat';return}
   j.step++;resetAct204(j);return
  }
@@ -9803,32 +9904,21 @@ function ops202(){
 turn202.onclick=()=>parked202();
 
 // Keep flight planning separate from dispatch, which changes the active aircraft.
-function airborneBoard212(){
- fill20();
- const pay=j=>'<b>'+money20(j.pay)+'</b>';
- const route=j=>airports[j.a].code+' → '+airports[j.b].code;
- const legs=(label,from)=>'<h3>'+label+'</h3>'+db20.board.slice(from,from+3).map((j,i)=>{
-  if(!j)return i===0?'<p>'+(from&&!ceiling20(true)?'Unlock P1 in Licences for passenger flights.':'No departures available.')+'</p>':'';
-  const k=from+i;
-  return '<article><div><strong>'+codes20[j.i]+' &nbsp; '+route(j)+'</strong><small>'+airports[j.a].name+' → '+airports[j.b].name+'</small><small>'+fleet[j.id].name+' · '+leg208(j)+'</small></div>'+pay(j)+'<button class="tool" aria-pressed="'+!!j.pin+'" data-keep212="'+k+'">'+(j.pin?'Pinned':'Pin')+'</button></article>'
- }).join('');
- let now='';
+function top213(){
+ if(!flight)return '';
+ const local=st.ground&&st.speed<=.8&&port202(st);
+ let info=local?'<button class="tool sel20" id="local213">Local departures · '+local.code+'</button>':'<small>Flying · park to dispatch</small>';
  if(active20){
   const j=active20;
-  now='<div class="now212"><b>'+codes20[j.i]+' &nbsp; '+route(j)+' &nbsp; · &nbsp; '+money20(j.pay)+'</b><p>'+(st.loaded202?'Deliver at '+airports[j.b].name:'Load at '+airports[j.a].name)+' · '+name203(j.i)+'</p>'+task211(j)+'</div>'
+  info+='<div class="now212"><strong>'+codes20[j.i]+' · '+airports[j.a].code+' → '+airports[j.b].code+' · '+money20(j.pay)+'</strong><p>'+(st.loaded202?'Deliver at '+airports[j.b].name:'Load at '+airports[j.a].name)+' · '+name203(j.i)+'</p>'+task211(j)+'</div>'
  }else if(airshow204){
   const j=airshow204;
-  now='<div class="now212"><b>'+j.name+' · '+money20(fee210(j))+'</b><p>'+j.step+' / '+j.acts.length+' complete · '+(j.step<j.acts.length?acts204[j.acts[j.step]][1]:'Land at '+airports[j.ai].code)+'</p></div>'
+  info+='<div class="now212">'+j.name+' · '+money20(fee210(j))+' · '+j.step+' / '+j.acts.length+'</div>'
  }
- pop('Flight board','<div class="dispatch212">'+now+'<p>Pin routes for later. Park at an airport to take a job. Flight continues while you browse.</p>'+legs('Cargo',0)+legs('Passengers',3)+'<button id="back212" class="tool sel20">Return to aircraft · 1</button></div>','board212');
- $('#back212').onclick=closePop;
- $$('[data-keep212]').forEach(b=>b.onclick=()=>{
-  const j=db20.board[+b.dataset.keep212];if(!j)return;
-  j.pin=!j.pin;b.textContent=j.pin?'Pinned':'Pin';b.setAttribute('aria-pressed',String(j.pin));write20()
- })
+ return info
 }
 function board20(){
- if(flight)return st.ground&&st.speed<=.8&&port202(st)?parked202():airborneBoard212();
+ 
  fill20();
  const remaining=Math.max(0,86400000-Date.now()+db20.roll);
  const top=ceiling20(true);
@@ -9839,8 +9929,13 @@ function board20(){
  return '<div class="offer20"><div class="spread20"><small>'+codes20[j.i]+' · '+ratings20[j.i]+'</small><button class="tool" data-pin="'+k+'">'+(j.pin?'Pinned ✓':'Pin')+'</button></div>'+ticket202(j)+'<p><select aria-label="Dispatch aircraft" data-pick="'+k+'">'+db20.owned.filter(id=>dispatch211(id,j.i,j.a,j.b)&&(j.i<5||catalog20[id][3]>=j.n)).map(id=>'<option value="'+id+'" '+(id===j.id?'selected':'')+'>'+fleet[id].name+'</option>').join('')+'</select><br><span data-leg208="'+k+'">'+leg208(j)+'</span><br>'+j.n+' '+unit+(j.n===1?'':'s')+' · '+b.run+' m runway'+(j.star?'<br>Guest · '+j.star:'')+'</p><div class="spread20"><b>'+money20(j.pay)+'</b><button class="tool sel20" data-job="'+k+'">'+(flight?'In flight':'Dispatch')+'</button></div></div>'
  });
  const departures=(title,from,accent)=>'<section style="--branch:'+accent+'"><header><span>'+title+'</span><em>'+(!from?'C1 – C'+ceiling20(false):top?'P1 – P'+top:'P1 locked')+'</em></header>'+list.slice(from,from+3).join('')+'</section>';
- page20('Flight board','<div class="spread20"><p>Higher tiers fly farther and pay more. Pin a flight to keep it through refreshes.</p><button class="tool" id="roll20" '+(remaining||flight?'disabled':'')+'>'+(remaining?'Refresh in '+Math.ceil(remaining/60000)+' min':'Reroll unpinned')+'</button></div><div class="pairs204">'+departures('Cargo',0,'#80e7cd')+departures('Passengers',3,'#89c7fc')+'</div><p>Dispatch stages your aircraft. Press E to board. Use the numbered cargo hangar or passenger gate on your ticket. Park in its mint square for five seconds. At the destination follow the arrows to the same numbered stand and stop for five seconds to deliver. Press 1 while parked for local jobs.</p><p>Odds by tier · Cargo '+weights20[ceiling20(false)].join('% / ')+'%'+(top?' · Passenger '+weights20[top].join('% / ')+'%':'')+'</p>',0);
- $('#roll20').onclick=()=>{if(remaining||flight)return;db20.roll=Date.now();db20.board.forEach((j,k)=>{if(j&&!j.pin)db20.board[k]=deal20(k)});write20();board20()};
+ page20('Flight board',top213()+'<div class="spread20"><p>Higher tiers fly farther and pay more. Pin a flight to keep it through refreshes.</p><button class="tool" id="roll20" '+(remaining?'disabled':'')+'>'+(remaining?'Refresh in '+Math.ceil(remaining/60000)+' min':'Reroll unpinned')+'</button></div><div class="pairs204">'+departures('Cargo',0,'#80e7cd')+departures('Passengers',3,'#89c7fc')+'</div><p>Dispatch stages your aircraft. Press E to board. Use the numbered cargo hangar or passenger gate on your ticket. Park in its mint square for five seconds. At the destination follow the arrows to the same numbered stand and stop for five seconds to deliver. Press 1 while parked for local jobs.</p><p>Odds by tier · Cargo '+weights20[ceiling20(false)].join('% / ')+'%'+(top?' · Passenger '+weights20[top].join('% / ')+'%':'')+'</p>',0);
+ if($('#local213'))$('#local213').onclick=parked202;
+ if(flight){
+  $$('[data-job]').forEach(b=>{b.disabled=true;b.textContent=+b.dataset.job===offer20?'Current flight':'Park to dispatch'});
+  if(offer20>=0&&active20){const pick=$('[data-pick="'+offer20+'"]');if(pick)pick.disabled=true}
+ }
+ $('#roll20').onclick=()=>{if(remaining)return;db20.roll=Date.now();db20.board.forEach((j,k)=>{if(j&&!j.pin&&j!==active20)db20.board[k]=deal20(k)});write20();board20()};
  $$('[data-pick]').forEach(o=>o.onchange=()=>{const job=db20.board[+o.dataset.pick];job.id=+o.value;$('[data-leg208="'+o.dataset.pick+'"]').textContent=leg208(job);write20()});
  $$('[data-pin]').forEach(b=>b.onclick=()=>{let j=db20.board[+b.dataset.pin];j.pin=!j.pin;write20();board20()});
  $$('[data-job]').forEach(b=>b.onclick=()=>{const j=db20.board[+b.dataset.job];
@@ -9876,9 +9971,9 @@ function shop20(){
 }
 let ranked20=[],rankCol20=1;
 function leaders20(){
- const values=[db20.tag,db20.kills,Math.floor(db20.seconds),db20.income,db20.jobs];
- const rows=[values,...ranked20.filter(r=>r[0]!==db20.tag)].sort((a,b)=>b[rankCol20]-a[rankCol20]);
- page20('Pilot rankings','<p>'+db20.tag+' · '+(online?'Current server session and your local record':'Local pilot · host the included server for shared standings')+'</p><div class="bar20">'+['Shot down','Playtime','Money earned','Jobs delivered'].map((t,j)=>'<button class="tool '+(rankCol20===j+1?'sel20':'')+'" data-rank="'+(j+1)+'">'+t+'</button>').join('')+'</div>'+rows.slice(0,20).map((r,i)=>'<div class="spread20 line20"><span>'+pad(i+1)+' &nbsp; '+r[0]+'</span><b>'+(rankCol20===2?Math.floor(r[2]/3600)+' h '+Math.floor(r[2]/60)%60+' min':rankCol20===3?money20(r[3]):r[rankCol20])+'</b></div>').join(''),4);
+ const values=[badge213(),db20.kills,Math.floor(db20.seconds),db20.income,db20.jobs];
+ const rows=[values,...ranked20.filter(r=>r[0]!==badge213())].sort((a,b)=>b[rankCol20]-a[rankCol20]);
+ page20('Pilot rankings','<p>'+badge213()+' · '+(online?'Current server session and your local record':'Local pilot · host the included server for shared standings')+'</p><div class="bar20">'+['Shot down','Playtime','Money earned','Jobs delivered'].map((t,j)=>'<button class="tool '+(rankCol20===j+1?'sel20':'')+'" data-rank="'+(j+1)+'">'+t+'</button>').join('')+'</div>'+rows.slice(0,20).map((r,i)=>'<div class="spread20 line20"><span>'+pad(i+1)+' &nbsp; '+r[0]+'</span><b>'+(rankCol20===2?Math.floor(r[2]/3600)+' h '+Math.floor(r[2]/60)%60+' min':rankCol20===3?money20(r[3]):r[rankCol20])+'</b></div>').join(''),4);
  $$('[data-rank]').forEach(b=>b.onclick=()=>{rankCol20=1+ +b.dataset.rank;leaders20()})
 }
 function quests12(){board20()}
@@ -11970,6 +12065,6 @@ function loop(ms){
  soundUpdate();requestAnimationFrame(loop)
 }
 const lastGate201=Number(read('gate201',0));$('#base').selectedIndex=airports[lastGate201]?lastGate201:0;airportStrip();
-fill20();write20();selectModel(owns(selection)&&fleet[selection]?selection:20);badge();walkStart20();$('#loading201').hidden=true;requestAnimationFrame(loop)
+fill20();write20();selectModel(owns(selection)&&fleet[selection]?selection:20);badge();walkStart20();bindOps213();$('#loading201').hidden=true;requestAnimationFrame(loop)
 
 }
