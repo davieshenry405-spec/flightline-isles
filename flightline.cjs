@@ -5,7 +5,7 @@
 'use strict';
 const manifest={
   "name": "flightline-isles",
-  "version": "2.1.1",
+  "version": "2.1.2",
   "private": true,
   "scripts": {
     "start": "node flightline.cjs",
@@ -61,7 +61,7 @@ const http=createServer((req,res)=>{
  const path=req.url.split('?')[0];
  res.setHeader('X-Content-Type-Options','nosniff');
  res.setHeader('Referrer-Policy','no-referrer');
- if(path==='/download/Flightline-2.1.1.html'||path==='/download/Flightline-7.1.html'||path==='/download/Flightline-7.1.webp'||path==='/download/Flightline-7.0.html'||path==='/download/Flightline-7.0.webp'||path==='/download/Flightline-6.1.html'||path==='/download/Flightline-6.1.webp'||path==='/download/Flightline-6.0.html'||path==='/download/Flightline-6.0.webp'||path==='/download/Flightline-5.0.2.html'||path==='/download/Flightline-5.0.2.webp'||path==='/download/Flightline-5.0.1.html'||path==='/download/Flightline-5.0.1.webp'||path==='/download/Flightline-5.0.html'||path==='/download/Flightline-5.0.webp'||path==='/download/Flightline-4.1.html'||path==='/download/Flightline-4.1.webp'||path==='/download/Flightline-4.0.html'||path==='/download/Flightline-4.0.webp'||path==='/download/Flightline-3.2.html'||path==='/download/Flightline-3.2.webp'||path==='/download/Flightline-3.1.html'||path==='/download/Flightline-3.1.webp'){
+ if(path==='/download/Flightline-2.1.2.html'||path==='/download/Flightline-7.1.html'||path==='/download/Flightline-7.1.webp'||path==='/download/Flightline-7.0.html'||path==='/download/Flightline-7.0.webp'||path==='/download/Flightline-6.1.html'||path==='/download/Flightline-6.1.webp'||path==='/download/Flightline-6.0.html'||path==='/download/Flightline-6.0.webp'||path==='/download/Flightline-5.0.2.html'||path==='/download/Flightline-5.0.2.webp'||path==='/download/Flightline-5.0.1.html'||path==='/download/Flightline-5.0.1.webp'||path==='/download/Flightline-5.0.html'||path==='/download/Flightline-5.0.webp'||path==='/download/Flightline-4.1.html'||path==='/download/Flightline-4.1.webp'||path==='/download/Flightline-4.0.html'||path==='/download/Flightline-4.0.webp'||path==='/download/Flightline-3.2.html'||path==='/download/Flightline-3.2.webp'||path==='/download/Flightline-3.1.html'||path==='/download/Flightline-3.1.webp'){
   const art=path.endsWith('.webp'),file=art?artwork:html;
   res.writeHead(200,{'Content-Type':art?'image/webp':'text/html; charset=utf-8','Content-Disposition':'attachment; filename="'+path.split('/').pop()+'"','Content-Length':file.length});
   res.end(req.method==='HEAD'?null:file);return
@@ -893,7 +893,7 @@ const artwork=Buffer.from([
 'atMIZ5JxRXhHX/VoFjWrpgyTrKb427ZDum8/FEEqWOMoenhTfaUeeCz9z/2F7MwKE3F11nX0z3yMT5BhnJ6inkxCL0NIz2FEpxcI8pd7Sa5FIaVtjV85GUTiNSOs6tsxZwwcqSf2cW0GDoa535x4GEUfS/5Siw3fKbX6EeuDDIJVIaq9n/6SI5P2ZrD/Lmag7w/HcZLgd7PJC/0BBD7iVR7J21/CB3EskCyQc04j7yRvijDj4u4eXYl0C8vsD5E0T2iJOeUUhlG1p9T/iLOajoztyNdWcJJnnN24jgMeyhBRpeHsRB+7GwpwO/3YDnOedtEEuyf+jiBISwAA'
 ].join(''),'base64');
 
-function page(){return String.raw`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>Flightline • Meridian Isles • 2.1.1</title>
+function page(){return String.raw`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>Flightline • Meridian Isles • 2.1.2</title>
 <style>
 @font-face{font-family:Barlow;src:url(data:font/woff2;base64,BARLOWFONT);font-weight:700}
 @font-face{font-family:Manrope;src:url(data:font/woff2;base64,MANROPEFONT);font-weight:200 800}
@@ -1276,6 +1276,17 @@ h1{font-size:clamp(41px,min(8.25vw,13vh),164px);letter-spacing:-.008em;line-heig
 #modal.live123{background:transparent;backdrop-filter:none;align-items:center;justify-content:end;padding:10px;pointer-events:none}
 #modal.live123 .panel{pointer-events:auto;max-width:min(48vw,600px);max-height:83vh;padding:16px;background:#081828ea}
 #modal.live123 .panel h2{font-size:25px}
+#modal.live123[data-sheet=bail212] .panel{max-width:min(390px,94vw);border-top:3px solid #ff9b65}
+.bail212 strong,.dispatch212 b{color:#94f3d4}
+#jump212{background:#993c25;border-color:#ff9667;color:white}
+.dispatch212 article{display:grid;grid-template-columns:minmax(0,1fr) auto 72px;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #a7dcff26}
+.dispatch212 small{display:block;line-height:1.45;color:#aec8d9}
+.dispatch212 .tool{min-height:34px;padding:5px 9px}
+.dispatch212 [aria-pressed=true]{color:#8deac7;border-color:currentColor}
+.dispatch212 h3{font:700 21px Barlow,sans-serif;margin:14px 0 0;color:#f2c889}
+.now212{background:#0f3447;padding:12px;border-left:3px solid #82efd1}
+#back212{margin-top:16px}
+@media(max-width:520px){.dispatch212 article{font-size:13px;grid-template-columns:minmax(0,1fr) auto 62px;gap:5px}}
 @media(max-width:850px){#modal.live123{align-items:end}#modal.live123 .panel{max-width:96vw;max-height:56vh}}
 #modal.live123[data-sheet=chart] .panel{max-width:min(80vw,950px);background:#081827f2;padding:14px 18px}
 #chart{display:block;border-radius:9px;border:1px solid #55798d;max-height:55vh;aspect-ratio:1;height:auto}
@@ -1505,7 +1516,7 @@ h1{font-size:clamp(41px,min(8.25vw,13vh),164px);letter-spacing:-.008em;line-heig
 <body>
 <div id="loading201"><strong>FLIGHTLINE</strong><i></i><small>Preparing the airfield</small></div><canvas id="view"></canvas><canvas id="hud" hidden></canvas>
 <div id="home" class="screen" hidden>
-<div class="top"><div class="brand"><svg viewBox="0 0 57 30"><path d="M0 2h53L40 9H7zm10 10h28l-12 7H17z"/><path fill="#ff5929" d="M20 22h13l-7 6z"/></svg>FLIGHTLINE<small style="font:600 10px Manrope,sans-serif;color:#ffd2a4;letter-spacing:.09em">2.1.1</small></div>
+<div class="top"><div class="brand"><svg viewBox="0 0 57 30"><path d="M0 2h53L40 9H7zm10 10h28l-12 7H17z"/><path fill="#ff5929" d="M20 22h13l-7 6z"/></svg>FLIGHTLINE<small style="font:600 10px Manrope,sans-serif;color:#ffd2a4;letter-spacing:.09em">2.1.2</small></div>
 <div class="row controls"><button class="mode" id="mode">Solo</button><button class="tool" id="weather7">Auto wind</button><button class="tool" id="walk20">Walk</button><button class="tool" id="inspect8" title="Inspect aircraft · I / Esc to exit">Inspect</button><button class="tool" id="sound">Sound off</button><button class="tool" id="graphics12">Display</button><button class="tool" id="help">Controls</button></div></div>
 <section id="selection"><div class="eyebrow" id="class"></div><h1 id="name"></h1><div id="stats"></div>
 <div class="row controls"><button class="prev" aria-label="Previous aircraft">‹</button><span id="count"></span><button class="next" aria-label="Next aircraft">›</button><button id="choose">Airport</button><button id="wallet" aria-label="Career score and quests"></button></div>
@@ -1544,7 +1555,7 @@ h1{font-size:clamp(41px,min(8.25vw,13vh),164px);letter-spacing:-.008em;line-heig
 <div id="descent207" hidden><section><b id="phase207">Freefall</b><div><strong id="height207">0</strong><small>ft AGL</small></div><div><strong id="speed207">0</strong><small>ft/min</small></div><button id="pull207">E &nbsp; Deploy chute</button></section><div id="diveInfo207"></div></div>
 <div id="ground201" hidden>
  <div class="head201">
-  <div class="brand"><svg viewBox="0 0 57 30"><path d="M0 2h53L40 9H7zm10 10h28l-12 7H17z"/><path fill="#ff5929" d="M20 22h13l-7 6z"/></svg>FLIGHTLINE <small>2.1.1</small></div>
+  <div class="brand"><svg viewBox="0 0 57 30"><path d="M0 2h53L40 9H7zm10 10h28l-12 7H17z"/><path fill="#ff5929" d="M20 22h13l-7 6z"/></svg>FLIGHTLINE <small>2.1.2</small></div>
   <div class="nav201"><button id="hudShop201"><span id="cash201"></span> Aircraft shop</button><button id="sound201"></button><button id="groundSettings" aria-label="Settings"><svg viewBox="0 0 24 24"><path d="M3 6h8m4 0h6M3 18h4m4 0h10"/><circle cx="13" cy="6" r="2.5"/><circle cx="9" cy="18" r="2.5"/></svg></button></div>
  </div>
  <div class="strip201">
@@ -1552,7 +1563,7 @@ h1{font-size:clamp(41px,min(8.25vw,13vh),164px);letter-spacing:-.008em;line-heig
   <button id="wx201" title="Rain radar and five-day forecast"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="5.5"/><path d="M12 12 19 5"/><circle fill="currentColor" cx="9" cy="15" r="1"/></svg><span><small id="clock201"></small><b id="rain201"></b></span><kbd>O</kbd></button>
  </div>
  <div id="groundDock">
-  <div class="nav201"><button id="board201"><span id="ticket201"></span><kbd>G</kbd></button><button id="spawn201"><span id="step201"></span><kbd>E</kbd></button><button id="other201" hidden>Change plane</button></div>
+  <div class="nav201"><button id="board201"><span id="ticket201"></span><kbd>1</kbd></button><button id="spawn201"><span id="step201"></span><kbd>E</kbd></button><button id="other201" hidden>Change plane</button></div>
   <div id="hint201"></div><div id="walk205" hidden><svg width="16" height="16" viewBox="0 0 24 24"><path d="M12 1 22 22 12 17 2 22Z" fill="currentColor"/></svg><span></span></div>
  </div>
  <div id="power201"></div>
@@ -4049,7 +4060,7 @@ function metrics123(s){
  const peri=h*h/mu123/(1+ecc)-earth123,apo=e<0?-mu123/(2*e)*(1+ecc)-earth123:Infinity;
  return {peri,apo,vt,vc:Math.sqrt(mu123/r),bound:e<0&&peri>=100000}
 }
-// Flightline 2.1.1 · game heat scale. Flux follows sqrt(relative density) * airspeed^3.
+// Flightline 2.1.2 · game heat scale. Flux follows sqrt(relative density) * airspeed^3.
 // Surface heating responds faster than the underlying structure can cool.
 function thermal124(s,p,dt){
  const heat=s.heat124||0;
@@ -9162,7 +9173,7 @@ function toggleAssist(){
 }
 function overlayMenu(){
  pop('Flight menu','<p>'+P.name+' · '+(st.distance/1852).toFixed(1)+' nautical miles flown. '+'Flight continues. Use WASD and arrows to fly. Left-drag to look, right-drag to pin, click to centre.'+'</p><div class="row"><button class="launch" id="resume">Resume</button><button class="tool" id="restart">Restart</button><button class="tool" id="leave">Airport</button><button class="tool" id="assist">Handling · '+(assist?'Beginner':'Advanced')+'</button><button class="tool" id="fine">Sensitivity · '+(shortThrow?'Low':'Normal')+'</button><button class="tool" id="toggleSound">Sound '+(sound?'on':'off')+'</button></div><label style="display:flex;align-items:center;gap:12px;margin-top:18px;font:600 13px Manrope">Volume <input id="volume81" type="range" min="0" max="100" value="'+Math.round(volume81*100)+'" style="flex:1;accent-color:#ff6835"><output id="pct81">'+Math.round(volume81*100)+'%</output></label>','pause');
- $('#content').insertAdjacentHTML('beforeend','<div class="bar12"><button class="tool" id="tasks12">Flight board</button><button class="tool" id="graphicsA">Display</button></div>');
+ $('#content').insertAdjacentHTML('beforeend','<div class="bar12"><button class="tool" id="tasks12">Flight board · 1</button><button class="tool" id="graphicsA">Display</button></div>');
  $('#tasks12').insertAdjacentHTML('afterend','<button class="tool" id="out207">'+(st.ground?'Exit aircraft':'Bail out')+' · E</button>');
  $('#out207').onclick=exit207;
  $('#tasks12').onclick=()=>quests12();$('#graphicsA').onclick=display12;
@@ -9172,8 +9183,8 @@ function overlayMenu(){
  $('#toggleSound').onclick=()=>{audioToggle();overlayMenu()}
 }
 function help(){
- let a=[['Flight board while parked','G'],['Airport tower','I'],['Combat status','X'],['Exit aircraft / deploy parachute','E'],['Steer in freefall or under canopy','WASD'],['Guns in flight','Hold Space'],['Heat seeker','Z'],['Flares','K / Shift + Z'],['Look / pin view','Left / right drag'],['Centre chase view','Left click or Home'],['Afterburner','Q'],['Nose / sweep','R'],['Weather radar','O'],['Speed tape / bar / numbers','U'],['Pitch up / down','W / S'],['Roll left / right','A / D'],['Rudder left / right','← / →'],['Slip · Advanced','Bank + opposite rudder'],['Throttle up / down','↑ / ↓'],['Ground brakes','Space'],['Reverse in air or on ground','Hold B'],['Landing gear','G'],['Flaps down / up','F / Shift + F'],['Fine control','Hold Shift'],['Beginner / Advanced','L'],['Toggle pitch trim','T'],['Altitude hold','H'],['Select altitude ±100 ft','[ / ]'],['Navigation autopilot','N'],['Autopilot panel','J'],['Chase / wing view','C'],['Look / zoom','Drag / scroll'],['Navigation map','M'],['Sound','V'],['Toggle touch controls','Y'],['Live menu','Esc / P']];
- pop('Pilot notes','<p>Start on the flight board (G) with island mail. Follow the arrow to the stand on your ticket. Cargo uses C1–C5 and passengers use P1–P7. Park inside the mint square for five seconds. At the destination taxi to the same numbered stand and stop inside for five seconds to get paid. While parked, G offers more flights from that airport. Press Tab on a job to see your challenges. Complete them across flights and deliver to bank your ticks. Heights use feet above sea level. Walk the airport with WASD and board with E.</p><p>Redhaven is the only live-fire area. Use the Workshop to select prop or jet combat in Public sky. Aircraft without compatible guns are exposed too. Land and stop in the mint bay to repair. No ATC there.</p><p>Flight continues in menus. Press Enter for chat in Public sky. Press I to contact the local tower.</p><div class="bar20">'+a.map(([t,k])=>'<div class="line20">'+t+' &nbsp; <b>'+k+'</b></div>').join('')+'</div>','help')
+ let a=[['Flight board · ground and air','1'],['Airport tower','I'],['Combat status','X'],['Exit / confirm jump / parachute','E'],['Steer in freefall or under canopy','WASD'],['Guns in flight','Hold Space'],['Heat seeker','Z'],['Flares','K / Shift + Z'],['Look / pin view','Left / right drag'],['Centre chase view','Left click or Home'],['Afterburner','Q'],['Nose / sweep','R'],['Weather radar','O'],['Speed tape / bar / numbers','U'],['Pitch up / down','W / S'],['Roll left / right','A / D'],['Rudder left / right','← / →'],['Slip · Advanced','Bank + opposite rudder'],['Throttle up / down','↑ / ↓'],['Ground brakes','Space'],['Reverse in air or on ground','Hold B'],['Landing gear','G'],['Flaps down / up','F / Shift + F'],['Fine control','Hold Shift'],['Beginner / Advanced','L'],['Toggle pitch trim','T'],['Altitude hold','H'],['Select altitude ±100 ft','[ / ]'],['Navigation autopilot','N'],['Autopilot panel','J'],['Chase / wing view','C'],['Look / zoom','Drag / scroll'],['Navigation map','M'],['Sound','V'],['Toggle touch controls','Y'],['Live menu','Esc / P']];
+ pop('Pilot notes','<p>Start on the flight board (1) with island mail. Follow the arrow to the stand on your ticket. Cargo uses C1–C5 and passengers use P1–P7. Park inside the mint square for five seconds. At the destination taxi to the same numbered stand and stop inside for five seconds to get paid. Press 1 in flight to review or pin jobs. When parked, 1 opens local departures. To jump, press E then confirm with E or cancel with Esc. Press Tab on a job to see your challenges. Complete them across flights and deliver to bank your ticks. Heights use feet above sea level. Walk the airport with WASD and board with E.</p><p>Redhaven is the only live-fire area. Use the Workshop to select prop or jet combat in Public sky. Aircraft without compatible guns are exposed too. Land and stop in the mint bay to repair. No ATC there.</p><p>Flight continues in menus. Press Enter for chat in Public sky. Press I to contact the local tower.</p><div class="bar20">'+a.map(([t,k])=>'<div class="line20">'+t+' &nbsp; <b>'+k+'</b></div>').join('')+'</div>','help')
 }
 // Independent pilot ledger. Store no Arcade credentials or personal details.
 const catalog20={"56":[135000,0,0,0,0,0,0,0],"57":[108000,0,0,0,0,0,0,0],"0":[795000,3,4,180,0,0,0,0],"1":[20000,2,1,3,0,0,0,0],"2":[95000,0,0,0,0,0,0,0],"3":[6600000,5,4,416,0,0,0,0],"4":[68000,0,0,0,0,0,0,0],"5":[2800000,2,7,16,0,0,0,0],"6":[535000,4,2,19,0,0,0,0],"7":[69000,2,1,3,0,0,0,0],"8":[445000,4,3,68,0,0,0,0],"9":[3490000,4,4,290,0,0,0,0],"10":[840000,0,0,0,3600,1200,2,16],"11":[1180000,0,0,0,3000,510,2,12],"12":[1320000,0,0,0,3000,900,4,12],"13":[2250000,5,0,0,0,0,0,0],"14":[1740000,0,0,0,2850,240,4,16],"15":[1110000,0,0,0,2250,330,2,10],"16":[119000,0,0,0,1350,900,0,0],"17":[1350000,0,0,0,3000,570,4,14],"18":[1850000,0,0,0,3300,480,4,18],"19":[116000,0,0,0,1050,540,0,0],"20":[0,1,0,0,0,0,0,0],"21":[145000,3,2,5,0,0,0,0],"23":[370000,3,2,8,0,0,0,0],"24":[965000,3,4,174,0,0,0,0],"25":[1200000,3,4,220,0,0,0,0],"26":[5300000,5,4,368,0,0,0,0],"27":[9750000,5,4,525,0,0,0,0],"28":[1510000,4,4,200,0,0,0,0],"29":[620000,4,3,78,0,0,0,0],"30":[705000,3,3,100,0,0,0,0],"31":[1860000,2,5,8,0,0,0,0],"32":[4300000,2,7,17,0,0,0,0],"33":[305000,3,2,28,0,0,0,0],"34":[12500000,0,4,100,0,0,0,0],"35":[0,0,0,0,900,450,0,0],"36":[122000,0,0,0,1440,960,0,0],"37":[117000,0,0,0,1650,1200,0,0],"38":[112000,0,0,0,1260,870,0,0],"39":[103000,0,0,0,960,420,0,0],"40":[105000,0,0,0,990,390,0,0],"41":[102000,0,0,0,1080,630,0,0],"42":[127000,0,0,0,1440,690,0,0],"43":[1490000,0,0,0,2040,300,4,16],"44":[1450000,0,0,0,1860,300,4,14],"45":[1130000,0,0,0,1800,300,2,10],"46":[1390000,0,0,0,3000,675,4,12],"47":[635000,0,0,0,1860,540,2,8],"48":[415000,0,0,0,1200,240,0,6],"49":[1300000,0,0,0,1800,300,4,14],"52":[1750000,0,0,0,0,0,0,0],"53":[7950000,0,0,0,0,0,0,0],"54":[2950000,0,0,0,0,0,0,0],"58":[44000,2,1,3,0,0,0,0],"59":[103000,2,1,3,0,0,0,0],"60":[192000,3,2,5,0,0,0,0],"61":[245000,3,2,5,0,0,0,0]};
@@ -9755,7 +9766,7 @@ function ops202(){
   sub=progress>0?'Hold position':st.inBay202?'Hold Space until parked':!st.ground?'Return to '+station.name:Math.abs(turn)<.16?'Straight ahead':(turn<0?'Left ':'Right ')+Math.round(Math.abs(turn)/R)+'°  ·  Taxi to mint bay'
  }else if(active20){
   top=codes20[active20.i]+'  /  '+money20(active20.pay);main=airports[active20.b].name;sub=st.ground?(st.landing?'Check destination':'Loaded · Take off when ready'):'On board · '+rangeAt20(airports[active20.b]).toFixed(1)+' NM';
- }else{top=a.code+'  /  PARKED';main='Next flight';sub='G   ·   Open flight board'}
+ }else{top=a.code+'  /  PARKED';main='Next flight';sub='1   ·   Open flight board'}
  const goal=target205(st);
  if(goal&&!w){
   const dx=goal.x-st.x,dz=goal.z-st.z;turn=wrap(Math.atan2(dx,-dz)-st.head);
@@ -9771,19 +9782,44 @@ function ops202(){
 }
 turn202.onclick=()=>parked202();
 
+// Keep flight planning separate from dispatch, which changes the active aircraft.
+function airborneBoard212(){
+ fill20();
+ const pay=j=>'<b>'+money20(j.pay)+'</b>';
+ const route=j=>airports[j.a].code+' → '+airports[j.b].code;
+ const legs=(label,from)=>'<h3>'+label+'</h3>'+db20.board.slice(from,from+3).map((j,i)=>{
+  if(!j)return i===0?'<p>'+(from&&!ceiling20(true)?'Unlock P1 in Licences for passenger flights.':'No departures available.')+'</p>':'';
+  const k=from+i;
+  return '<article><div><strong>'+codes20[j.i]+' &nbsp; '+route(j)+'</strong><small>'+airports[j.a].name+' → '+airports[j.b].name+'</small><small>'+fleet[j.id].name+' · '+leg208(j)+'</small></div>'+pay(j)+'<button class="tool" aria-pressed="'+!!j.pin+'" data-keep212="'+k+'">'+(j.pin?'Pinned':'Pin')+'</button></article>'
+ }).join('');
+ let now='';
+ if(active20){
+  const j=active20;
+  now='<div class="now212"><b>'+codes20[j.i]+' &nbsp; '+route(j)+' &nbsp; · &nbsp; '+money20(j.pay)+'</b><p>'+(st.loaded202?'Deliver at '+airports[j.b].name:'Load at '+airports[j.a].name)+' · '+name203(j.i)+'</p>'+task211(j)+'</div>'
+ }else if(airshow204){
+  const j=airshow204;
+  now='<div class="now212"><b>'+j.name+' · '+money20(fee210(j))+'</b><p>'+j.step+' / '+j.acts.length+' complete · '+(j.step<j.acts.length?acts204[j.acts[j.step]][1]:'Land at '+airports[j.ai].code)+'</p></div>'
+ }
+ pop('Flight board','<div class="dispatch212">'+now+'<p>Pin routes for later. Park at an airport to take a job. Flight continues while you browse.</p>'+legs('Cargo',0)+legs('Passengers',3)+'<button id="back212" class="tool sel20">Return to aircraft · 1</button></div>','board212');
+ $('#back212').onclick=closePop;
+ $$('[data-keep212]').forEach(b=>b.onclick=()=>{
+  const j=db20.board[+b.dataset.keep212];if(!j)return;
+  j.pin=!j.pin;b.textContent=j.pin?'Pinned':'Pin';b.setAttribute('aria-pressed',String(j.pin));write20()
+ })
+}
 function board20(){
- if(flight)return parked202();
+ if(flight)return st.ground&&st.speed<=.8&&port202(st)?parked202():airborneBoard212();
  fill20();
  const remaining=Math.max(0,86400000-Date.now()+db20.roll);
  const top=ceiling20(true);
  const list=db20.board.map((j,k)=>{
  if(!j&&(k<3||top))return '<div class="offer20 locked20"><small>No matching route</small><p>Try another aircraft or refresh the board.</p></div>';
- if(!j)return '<div class="offer20 locked20"><small>Unlock private flights · 0'+(k-2)+'</small><h3>'+['Carry island mail','Private flights','Own a passenger plane'][k-3]+'</h3><p>'+[Math.min(4,db20.done[0])+' / 4 C1 deliveries','No landing score needed for P1',db20.owned.some(i=>can20(i,5))?'Aircraft ready':'Save $20,000 for the Cessna 172.'][k-3]+'</p></div>';
+ if(!j)return '<div class="offer20 locked20"><small>Unlock private flights · 0'+(k-2)+'</small><h3>'+['Carry island mail','Private flights','Own a passenger plane'][k-3]+'</h3><p>'+[Math.min(4,db20.done[0])+' / 4 C1 deliveries','Window seat challenge on C1',db20.owned.some(i=>can20(i,5))?'Aircraft ready':'Save $20,000 for the Cessna 172.'][k-3]+'</p></div>';
  const a=airports[j.a],b=airports[j.b],unit=j.i<3?'bag':j.i<5?'pallet':'guest';
  return '<div class="offer20"><div class="spread20"><small>'+codes20[j.i]+' · '+ratings20[j.i]+'</small><button class="tool" data-pin="'+k+'">'+(j.pin?'Pinned ✓':'Pin')+'</button></div>'+ticket202(j)+'<p><select aria-label="Dispatch aircraft" data-pick="'+k+'">'+db20.owned.filter(id=>dispatch211(id,j.i,j.a,j.b)&&(j.i<5||catalog20[id][3]>=j.n)).map(id=>'<option value="'+id+'" '+(id===j.id?'selected':'')+'>'+fleet[id].name+'</option>').join('')+'</select><br><span data-leg208="'+k+'">'+leg208(j)+'</span><br>'+j.n+' '+unit+(j.n===1?'':'s')+' · '+b.run+' m runway'+(j.star?'<br>Guest · '+j.star:'')+'</p><div class="spread20"><b>'+money20(j.pay)+'</b><button class="tool sel20" data-job="'+k+'">'+(flight?'In flight':'Dispatch')+'</button></div></div>'
  });
  const departures=(title,from,accent)=>'<section style="--branch:'+accent+'"><header><span>'+title+'</span><em>'+(!from?'C1 – C'+ceiling20(false):top?'P1 – P'+top:'P1 locked')+'</em></header>'+list.slice(from,from+3).join('')+'</section>';
- page20('Flight board','<div class="spread20"><p>Higher tiers fly farther and pay more. Pin a flight to keep it through refreshes.</p><button class="tool" id="roll20" '+(remaining||flight?'disabled':'')+'>'+(remaining?'Refresh in '+Math.ceil(remaining/60000)+' min':'Reroll unpinned')+'</button></div><div class="pairs204">'+departures('Cargo',0,'#80e7cd')+departures('Passengers',3,'#89c7fc')+'</div><p>Dispatch stages your aircraft. Press E to board. Use the numbered cargo hangar or passenger gate on your ticket. Park in its mint square for five seconds. At the destination follow the arrows to the same numbered stand and stop for five seconds to deliver. Press G while parked for local jobs.</p><p>Odds by tier · Cargo '+weights20[ceiling20(false)].join('% / ')+'%'+(top?' · Passenger '+weights20[top].join('% / ')+'%':'')+'</p>',0);
+ page20('Flight board','<div class="spread20"><p>Higher tiers fly farther and pay more. Pin a flight to keep it through refreshes.</p><button class="tool" id="roll20" '+(remaining||flight?'disabled':'')+'>'+(remaining?'Refresh in '+Math.ceil(remaining/60000)+' min':'Reroll unpinned')+'</button></div><div class="pairs204">'+departures('Cargo',0,'#80e7cd')+departures('Passengers',3,'#89c7fc')+'</div><p>Dispatch stages your aircraft. Press E to board. Use the numbered cargo hangar or passenger gate on your ticket. Park in its mint square for five seconds. At the destination follow the arrows to the same numbered stand and stop for five seconds to deliver. Press 1 while parked for local jobs.</p><p>Odds by tier · Cargo '+weights20[ceiling20(false)].join('% / ')+'%'+(top?' · Passenger '+weights20[top].join('% / ')+'%':'')+'</p>',0);
  $('#roll20').onclick=()=>{if(remaining||flight)return;db20.roll=Date.now();db20.board.forEach((j,k)=>{if(j&&!j.pin)db20.board[k]=deal20(k)});write20();board20()};
  $$('[data-pick]').forEach(o=>o.onchange=()=>{const job=db20.board[+o.dataset.pick];job.id=+o.value;$('[data-leg208="'+o.dataset.pick+'"]').textContent=leg208(job);write20()});
  $$('[data-pin]').forEach(b=>b.onclick=()=>{let j=db20.board[+b.dataset.pin];j.pin=!j.pin;write20();board20()});
@@ -10018,7 +10054,7 @@ const pilot20=new T.Group(),stand20=new T.Group(),legs20=[];
  g.fillStyle='#0d283a';g.font='bold 92px Arial';g.fillText('E',60,135);
  g.fillStyle='white';g.font='bold 59px Arial';g.fillText('AIRCRAFT',187,105);
  g.fillStyle='#92f5d3';g.font='bold 36px Arial';g.fillText('SPAWN POINT',190,155);
- g.fillStyle='#b7c8d1';g.font='bold 29px Arial';g.fillText('G    /    FLIGHT BOARD',32,219);
+ g.fillStyle='#b7c8d1';g.font='bold 29px Arial';g.fillText('1    /    FLIGHT BOARD',32,219);
  const map=new T.CanvasTexture(cv);map.anisotropy=4;map.colorSpace=T.SRGBColorSpace;
  const plate=new T.Mesh(new T.PlaneGeometry(1.84,.71),new T.MeshBasicMaterial({map,toneMapped:false}));
  plate.position.set(0,1.39,.082);stand20.add(plate);
@@ -10550,6 +10586,19 @@ function frame207(obj,s,p){
 }
 function exit207(){
  if(!flight||!st||finished||blocked||wreck)return;
+ if(st.ground)return leavePlane212();
+ const seat=st,armed=performance.now()+380;
+ const risk=(active20||airshow204)?' Your current '+(active20?'delivery':'display')+' will be cancelled.':'';
+ pop('Jump out?', '<section class="bail212"><strong>'+P.name+' &nbsp; · &nbsp; '+Math.max(0,Math.round(st.agl*FT)).toLocaleString('en-GB')+' ft AGL</strong><p>The aircraft will fly on without you.'+risk+'</p><p>In freefall, steer with WASD and press E to open your parachute.</p><div class="bar20"><button id="stay212" class="tool sel20">Stay aboard · Esc</button><button id="jump212" class="tool">Jump out · E</button></div></section>', 'bail212');
+ $('#stay212').onclick=closePop;
+ $('#jump212').onclick=e=>{
+  if(popup!=='bail212'||seat!==st||!flight||finished||wreck||st.ground)return closePop();
+  if(!e.detail&&performance.now()<armed)return;
+  leavePlane212()
+ }
+}
+function leavePlane212(){
+ if(!flight||!st||finished||blocked||wreck)return;
  const s=st,air=!s.ground,a=port202(s)||field207(s.x,s.z);
  if(popup)closePop();close102();release12();keys.clear();rollStick=pitchStick=0;
  flight=false;st=null;clearArena();quiet81();clearHeat124();
@@ -10836,7 +10885,7 @@ function walkKey20(e){
  if(walking20.entry){if(e.code==='Escape')cancel202();e.preventDefault();return}
  if((e.code==='Enter'||e.code==='NumpadEnter')&&self&&!e.repeat){e.preventDefault();open102();return}
  const k=e.code;if(e.ctrlKey||e.metaKey||e.altKey)return;
- const fn={KeyM:()=>chart('airport'),KeyO:()=>chart('weather'),KeyG:board20,KeyE:interact201,KeyH:hangar,KeyV:toggle201,Escape:settings201,KeyP:settings201}[k];
+ const fn={KeyM:()=>chart('airport'),KeyO:()=>chart('weather'),Digit1:board20,Numpad1:board20,KeyE:interact201,KeyH:hangar,KeyV:toggle201,Escape:settings201,KeyP:settings201}[k];
  if(fn){e.preventDefault();if(!e.repeat)fn();return}
  if(['KeyW','KeyA','KeyS','KeyD','ShiftLeft','ShiftRight','ArrowRight','ArrowLeft','ArrowUp','ArrowDown'].includes(k)){e.preventDefault();keys.add(k)}
 }
@@ -11752,6 +11801,7 @@ bind('mode',()=>{if(!online)return message('Solo file · open the hosted game in
 $('#modal').onclick=e=>{if(e.target===$('#modal'))closePop()};
 window.addEventListener('keydown',e=>{
  let k=e.code;
+ if((k==='Digit1'||k==='Numpad1')&&(e.ctrlKey||e.metaKey||e.altKey))return;
  if(walking20&&!popup&&panel102.hidden){walkKey20(e);return}
  if(return201&&!popup&&['Escape','KeyI','Enter'].includes(k)){exit201();return}
  if(!panel102.hidden){
@@ -11770,18 +11820,20 @@ window.addEventListener('keydown',e=>{
  if(popup&&flight&&['KeyW','KeyA','KeyS','KeyD','ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Space','KeyB','KeyQ','KeyR','ShiftLeft','ShiftRight'].includes(k)){
   keys.add(k);if(k==='KeyQ')burn7();if(k==='KeyR')action7();return
  }
+ if((k==='Digit1'||k==='Numpad1')&&(popup==='board212'||popup==='career')){e.preventDefault();closePop();return}
+ if(popup==='bail212'&&k==='KeyE'){e.preventDefault();$('#jump212').click();return}
  if(popup){if(k==='Tab'&&popup==='checks211'){closePop();return}if(k==='KeyO'&&popup==='chart'){closePop();return}if(k==='Escape'||k==='KeyP'||k==='KeyM'&&popup==='chart'||k==='KeyJ'&&popup==='autopilot')closePop();return}
  if(finished){if(k==='Enter')startFlight();if(k==='Escape')home();return}
  if(!flight){
  if(k==='KeyV'){toggle201();return}
- if(k==='KeyG'){quests12();return}
+ if(k==='Digit1'||k==='Numpad1'){quests12();return}
  if(k==='KeyQ'){reheatPreview8();return}
  if(k==='KeyR'){specialPreview8();return}
  if(k==='KeyI'||k==='Escape'&&inspect8){inspection8(true);resetView8();return}
  if(k==='ArrowRight'||k==='ArrowLeft')selectModel(selection+(k==='ArrowRight'?1:-1));
  if(k==='Enter'&&e.target.tagName!=='BUTTON')startFlight();return}
  keys.add(k);
- const cmd={KeyE:exit207,Home:centre123,KeyU:cycleGauge11,KeyQ:burn7,KeyR:action7,KeyO:cycle7,KeyI:tower20,KeyX:switchFight,KeyZ:()=>use12(e.shiftKey?5:4),KeyK:()=>use12(5),KeyT:()=>setTrim(e.shiftKey||st.pitchTrim!=null),KeyN:navigate,KeyJ:autopilotPanel,BracketLeft:()=>adjustAltitude(e.shiftKey?-1000:-100),BracketRight:()=>adjustAltitude(e.shiftKey?1000:100),KeyL:toggleAssist,KeyC:cameraMode,KeyG:()=>st.ground&&st.speed<=.8?parked202():gearSwitch(),KeyF:()=>flapSwitch(e.shiftKey),KeyH:hold,KeyV:audioToggle,Tab:card211,KeyM:openChart,KeyP:overlayMenu,Escape:overlayMenu};
+ const cmd={KeyE:exit207,Home:centre123,KeyU:cycleGauge11,KeyQ:burn7,KeyR:action7,KeyO:cycle7,KeyI:tower20,KeyX:switchFight,KeyZ:()=>use12(e.shiftKey?5:4),KeyK:()=>use12(5),KeyT:()=>setTrim(e.shiftKey||st.pitchTrim!=null),KeyN:navigate,KeyJ:autopilotPanel,BracketLeft:()=>adjustAltitude(e.shiftKey?-1000:-100),BracketRight:()=>adjustAltitude(e.shiftKey?1000:100),KeyL:toggleAssist,KeyC:cameraMode,KeyG:gearSwitch,Digit1:board20,Numpad1:board20,KeyF:()=>flapSwitch(e.shiftKey),KeyH:hold,KeyV:audioToggle,Tab:card211,KeyM:openChart,KeyP:overlayMenu,Escape:overlayMenu};
  cmd[k]?.()
 });
 window.addEventListener('keyup',e=>keys.delete(e.code));window.addEventListener('blur',()=>{keys.clear();rollStick=pitchStick=0;release12()});
