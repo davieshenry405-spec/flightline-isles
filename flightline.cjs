@@ -1596,6 +1596,15 @@ function launch(T,run){
     parent.postMessage({type:'arcade.save',raw:JSON.stringify(prefs)},host)
    }
   };
+  // Only The Arcade can open its own player-management UI. Keep commands out of chat.
+  if(event.data.operator===true){
+   window.addEventListener('keydown',e=>{
+    if(e.repeat||e.ctrlKey||e.altKey||e.metaKey||e.key!=='/'||e.target?.closest?.('input,textarea,select,[contenteditable=true]'))return;
+    e.preventDefault();e.stopImmediatePropagation();
+    if(document.pointerLockElement)document.exitPointerLock();
+    parent.postMessage({type:'flightline.operator'},host)
+   },true)
+  }
   run(T,bridge);
   parent.postMessage({type:'flightline.started'},host)
  }
