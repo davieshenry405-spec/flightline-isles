@@ -1496,6 +1496,10 @@ h1{font-size:clamp(41px,min(8.25vw,13vh),164px);letter-spacing:-.008em;line-heig
 #mag211{font:700 13px Manrope,sans-serif;width:46px;text-align:center;color:#9decd4}
 .offer20 .task211,#content .task211{font-size:12px;line-height:1.5;padding:8px 10px;border-left:2px solid #fbc774;background:#ffc2630d;color:#d5e6ef}
 .task211 b{display:block;color:#ffcb85;margin-bottom:2px}
+.check211{display:block;line-height:1.42;margin:5px 0}
+.check211 strong{color:#f4faff;font-weight:750;margin-right:4px}
+.check211.passed,.check211.passed strong{color:#64e9cd}
+.check211.earned,.check211.earned strong{color:#ffca7f}
 #report210{font-size:12px;color:#bbccda}
 </style></head>
 <body>
@@ -8982,7 +8986,7 @@ function overlayMenu(){
 }
 function help(){
  let a=[['Flight board while parked','G'],['Airport tower','I'],['Combat status','X'],['Exit aircraft / deploy parachute','E'],['Steer in freefall or under canopy','WASD'],['Guns in flight','Hold Space'],['Heat seeker','Z'],['Flares','K / Shift + Z'],['Look / pin view','Left / right drag'],['Centre chase view','Left click or Home'],['Afterburner','Q'],['Nose / sweep','R'],['Weather radar','O'],['Speed tape / bar / numbers','U'],['Pitch up / down','W / S'],['Roll left / right','A / D'],['Rudder left / right','← / →'],['Slip · Advanced','Bank + opposite rudder'],['Throttle up / down','↑ / ↓'],['Ground brakes','Space'],['Reverse in air or on ground','Hold B'],['Landing gear','G'],['Flaps down / up','F / Shift + F'],['Fine control','Hold Shift'],['Beginner / Advanced','L'],['Toggle pitch trim','T'],['Altitude hold','H'],['Select altitude ±100 ft','[ / ]'],['Navigation autopilot','N'],['Autopilot panel','J'],['Chase / wing view','C'],['Look / zoom','Drag / scroll'],['Navigation map','M'],['Sound','V'],['Toggle touch controls','Y'],['Live menu','Esc / P']];
- pop('Pilot notes','<p>Start on the flight board (G) with island mail. Follow the arrow to the stand on your ticket. Cargo uses C1–C5 and passengers use P1–P7. Park inside the mint square for five seconds. At the destination taxi to the same numbered stand and stop inside for five seconds to get paid. While parked, G offers more flights from that airport. Buy the Skyhawk after three successful jobs and a 65+ landing. Open Career to see licence checks. Walk the airport with WASD and board with E.</p><p>Redhaven is the only live-fire area. Use the Workshop to select prop or jet combat in Public sky. Aircraft without compatible guns are exposed too. Land and stop in the mint bay to repair. No ATC there.</p><p>Flight continues in menus. Press Enter for chat in Public sky. Press I to contact the local tower.</p><div class="bar20">'+a.map(([t,k])=>'<div class="line20">'+t+' &nbsp; <b>'+k+'</b></div>').join('')+'</div>','help')
+ pop('Pilot notes','<p>Start on the flight board (G) with island mail. Follow the arrow to the stand on your ticket. Cargo uses C1–C5 and passengers use P1–P7. Park inside the mint square for five seconds. At the destination taxi to the same numbered stand and stop inside for five seconds to get paid. While parked, G offers more flights from that airport. Press Tab on a job to see your challenges. Complete them across flights and deliver to bank your ticks. Heights use feet above sea level. Walk the airport with WASD and board with E.</p><p>Redhaven is the only live-fire area. Use the Workshop to select prop or jet combat in Public sky. Aircraft without compatible guns are exposed too. Land and stop in the mint bay to repair. No ATC there.</p><p>Flight continues in menus. Press Enter for chat in Public sky. Press I to contact the local tower.</p><div class="bar20">'+a.map(([t,k])=>'<div class="line20">'+t+' &nbsp; <b>'+k+'</b></div>').join('')+'</div>','help')
 }
 // Independent pilot ledger. Store no Arcade credentials or personal details.
 const catalog20={"56":[135000,0,0,0,0,0,0,0],"57":[108000,0,0,0,0,0,0,0],"0":[795000,3,4,180,0,0,0,0],"1":[20000,2,1,3,0,0,0,0],"2":[95000,0,0,0,0,0,0,0],"3":[6600000,5,4,416,0,0,0,0],"4":[68000,0,0,0,0,0,0,0],"5":[2800000,2,7,16,0,0,0,0],"6":[535000,4,2,19,0,0,0,0],"7":[69000,2,1,3,0,0,0,0],"8":[445000,4,3,68,0,0,0,0],"9":[3490000,4,4,290,0,0,0,0],"10":[840000,0,0,0,3600,1200,2,16],"11":[1180000,0,0,0,3000,510,2,12],"12":[1320000,0,0,0,3000,900,4,12],"13":[2250000,5,0,0,0,0,0,0],"14":[1740000,0,0,0,2850,240,4,16],"15":[1110000,0,0,0,2250,330,2,10],"16":[119000,0,0,0,1350,900,0,0],"17":[1350000,0,0,0,3000,570,4,14],"18":[1850000,0,0,0,3300,480,4,18],"19":[116000,0,0,0,1050,540,0,0],"20":[0,1,0,0,0,0,0,0],"21":[145000,3,2,5,0,0,0,0],"23":[370000,3,2,8,0,0,0,0],"24":[965000,3,4,174,0,0,0,0],"25":[1200000,3,4,220,0,0,0,0],"26":[5300000,5,4,368,0,0,0,0],"27":[9750000,5,4,525,0,0,0,0],"28":[1510000,4,4,200,0,0,0,0],"29":[620000,4,3,78,0,0,0,0],"30":[705000,3,3,100,0,0,0,0],"31":[1860000,2,5,8,0,0,0,0],"32":[4300000,2,7,17,0,0,0,0],"33":[305000,3,2,28,0,0,0,0],"34":[12500000,0,4,100,0,0,0,0],"35":[0,0,0,0,900,450,0,0],"36":[122000,0,0,0,1440,960,0,0],"37":[117000,0,0,0,1650,1200,0,0],"38":[112000,0,0,0,1260,870,0,0],"39":[103000,0,0,0,960,420,0,0],"40":[105000,0,0,0,990,390,0,0],"41":[102000,0,0,0,1080,630,0,0],"42":[127000,0,0,0,1440,690,0,0],"43":[1490000,0,0,0,2040,300,4,16],"44":[1450000,0,0,0,1860,300,4,14],"45":[1130000,0,0,0,1800,300,2,10],"46":[1390000,0,0,0,3000,675,4,12],"47":[635000,0,0,0,1860,540,2,8],"48":[415000,0,0,0,1200,240,0,6],"49":[1300000,0,0,0,1800,300,4,14],"52":[1750000,0,0,0,0,0,0,0],"53":[7950000,0,0,0,0,0,0,0],"54":[2950000,0,0,0,0,0,0,0],"58":[44000,2,1,3,0,0,0,0],"59":[103000,2,1,3,0,0,0,0],"60":[192000,3,2,5,0,0,0,0],"61":[245000,3,2,5,0,0,0,0]};
@@ -8991,9 +8995,21 @@ const ratings20=['Island mail','Express parcels','Cargo charter','Priority cargo
 const codes20=ratings20.map((_,i)=>i<5?'C'+(i+1):'P'+(i-4));
 const fares20=[10000,19000,38000,78000,148000,16000,37000,59000,88000,124000,175000,250000];
 const gates20=[0,6,12,18,24,4,8,12,16,20,24,28];
-const tasks20=['Start with the Cessna 152.','stop on a short strip (550 m or less) without an overrun.','hold the direct course within 12° for 20 seconds above 500 ft AGL.','serve two different regional airports.','reach 3,000 ft AGL and retain 15% fuel.','','finish a flight without a stall or more than 40° bank.','hold under 18° bank and within 300 ft/min for 20 seconds above 1,000 ft AGL.','reach 4,000 ft AGL before descent.','hit two of three targets on one landing. Touch down in the first third, within 6 m of centre, or at 300 ft/min or less.','','deliver to two different airports with at least 15% fuel remaining.'];
-const badges20=[0,1,1,2,1,0,1,1,1,1,0,2];
-const titles211=['','Short strip','On course','Regional pair','High freight','','Smooth ride','Steady cruise','Climb out','Precision arrival','','VIP tour'];
+const checks211=[
+ [],
+ [['Wing mail','Rock left and right past 18° within 8 seconds, above 300 ft.','wave']],
+ [['Doughnut run','Fly a full circle in one direction above 500 ft.','circle'],['Handle with care','Touch down at 300 ft/min or less without bouncing.','butter']],
+ [['Barcode scanner','Cross 1,000, 2,000 and 3,000 ft on the climb.','steps'],['Slalom post','Bank left, right, then left past 22° above 500 ft.','slalom'],['Dead letter','Glide at idle for 10 seconds above 500 ft.','glide']],
+ [['Return to sender','Point back at departure within 15° for 5 seconds above 800 ft, at least 2 NM out.','back'],['Box of frogs','Climb, descend, then climb again by 500 ft per leg above 500 ft.','frog'],['Fragile freight','Keep within 100 ft of 4,000 ft for 15 seconds.','four'],['Postage stamp','Touch down in the first third and within 8 m of centre.','stamp']],
+ [['Window seat','Give the left window a view. Hold 15–35° left bank for 4 seconds above 300 ft.','photo']],
+ [['Tea service','Keep bank below 5° and climb or descent under 250 ft/min for 12 seconds above 500 ft.','tea']],
+ [['Selfie stick','Hold 20–35° right bank for 6 seconds above 500 ft.','right'],['Sleepy baby','Touch down at 250 ft/min or less without bouncing.','baby']],
+ [['Wrong gate','Turn 90° off course, then face your destination within 10° above 800 ft.','detour'],['Cloud nine','Keep within 100 ft of 2,900 ft for 9 seconds.','nine'],['Bowling alley','Touch down within 5 m of the centreline.','lane']],
+ [['Champagne tower','Fly for 20 seconds above 1,000 ft within 3° of wings level and 200 ft/min of level flight.','glass'],['Paparazzi','Bank right then left past 25° above 800 ft.','pap'],['Lucky seven','Hold 7° nose up, within 2°, for 7 seconds above 500 ft.','seven'],['Red carpet','Hit two of three on touchdown. First third, within 6 m of centre, 300 ft/min or less.','carpet']],
+ [['Board meeting','Hold a heading of 090° within 8° for 10 seconds above 1,000 ft.','east'],['Helipad envy','Make one continuous left orbit above 1,000 ft.','left'],['Quiet cabin','Descend at under 20% power for 15 seconds above 800 ft.','quiet'],['Sky lounge','Pass 6,000 ft, then hold 5,000 ±150 ft for 10 seconds.','lounge'],['Limo stop','Touch down in the first third without bouncing.','limo']],
+ [['Encore','Make a left circle and a right circle above 1,000 ft. Either order.','eight'],['Five stars','Hold a bank of 25–40° for 5 seconds in each direction above 1,000 ft.','star'],['Private screening','Stay above 8,000 ft for 20 seconds.','film'],['No autographs','Fly away from your destination within 15° for 7 seconds above 1,000 ft.','away'],['Favourite number','Hold 7,777 ±120 ft for 17 seconds.','vip'],['Standing ovation','Touch down within 5 m of centre at 300 ft/min or less without bouncing.','ovation']]
+];
+const badges20=checks211.map(a=>a.length);
 const weights20=[[],[100],[45,55],[25,35,40],[10,20,30,40],[6,11,18,25,40],[3,6,10,16,25,40],[2,3,5,10,15,25,40]];
 const guests20=['Adele','Lewis Hamilton','Taylor Swift','Harry Styles','Simone Biles','Max Verstappen','Ed Sheeran','Lando Norris','Serena Williams'];
 const money20=x=>'$'+Math.round(x).toLocaleString('en-GB'),range20=(a,b)=>Math.hypot(airports[a].x-airports[b].x,airports[a].z-airports[b].z)/1852;
@@ -9090,34 +9106,92 @@ function credit(n,label){
  if(n<=0)return;
  db20.balance+=n;db20.income+=n;earned+=n;notice=label+'  +'+money20(n);noticeTime=clock+3.1;write20();wallet()
 }
-function targets211(l){
- return [l.remaining211>=l.apt.run*2/3,Math.abs(l.off)<=6,l.sink*196.85<=300]
-}
-function next211(j){
- if(!j)return 0;
- const q=j.i+1;
- return badges20[q]&&prior20(q)===j.i&&db20.checks[q]<badges20[q]?q:0
+function targets211(l){return [l.remaining211>=l.apt.run*2/3,Math.abs(l.off)<=6,l.sink*196.85<=300]}
+const tracks211=[[1,5],[2],[3],[4],[],[6],[7],[8],[9],[10],[11],[]];
+const has211=id=>!!db20.stamps211?.[id];
+function list211(q,u){
+ return checks211[q].map(([name,desc,id])=>{
+  const done=has211(id),pending=u?.earned?.[id];
+  return '<span class="check211 '+(done?'passed':pending?'earned':'')+'"><strong>'+(done?'✓ ':pending?'◆ ':'○ ')+name+'</strong> '+(done?'Complete':pending?'Deliver to save':desc)+'</span>'
+ }).join('')
 }
 function task211(j){
- const q=next211(j);if(!q)return '';
- const b=airports[j.b],repeat=db20.visits211?.[q]?.includes(j.b);
- if(q===1&&b.run>550||q===3&&b.tier!==1||repeat)return '';
- return '<p class="task211"><b>'+codes20[q]+' · '+titles211[q]+'</b>'+tasks20[q][0].toUpperCase()+tasks20[q].slice(1)+'</p>'
+ if(!j)return '';
+ const u=j===active20&&flight&&st?.loaded202?st.log12?.fun:null;
+ return tracks211[j.i].filter(q=>db20.checks[q]<badges20[q]).map(q=>'<div class="task211"><b>'+codes20[q]+' &nbsp; '+db20.checks[q]+'/'+badges20[q]+' &nbsp; · &nbsp; Tab in flight</b>'+list211(q,u)+'</div>').join('')
 }
-function track211(s,dt){
- if(!active20||!s.loaded202||s.ground||!s.log12.departed)return;
- const a=airports[active20.b],ag=s.agl*FT,u=s.log12;
- u.peak211=Math.max(u.peak211||0,ag);
- if(s.stall||Math.abs(s.bank)>40*R)u.rough211=true;
- const q=next211(active20);
- if(q!==2&&q!==7)return;
- const onCourse=ag>=500&&Math.abs(wrap(Math.atan2(a.x-s.x,s.z-a.z)-(s.track??s.head)))<12*R;
- const cruising=ag>=1000&&Math.abs(s.climb)*196.85<=300&&Math.abs(s.bank)<18*R;
- u.streak211=!s.stall&&(q===2?onCourse:cruising)?(u.streak211||0)+dt:0;
- if(u.streak211>=20&&!u.held211){u.held211=true;message(titles211[q]+' · 20 s complete · deliver to log it',3)}
+function card211(){
+ if(!active20)return message('Choose a delivery on the flight board first.',2);
+ pop('Flight challenges',ticket202(active20)+'<p>'+(task211(active20)?'Try as many as you like. Heights are above sea level. Finish delivery to bank your ticks. Missing a challenge costs no pay.':'All checks earned for this route. You still earn the full fare.')+'</p>','checks211')
+}
+function tally211(s,l,dt){
+ const u=s.log12.fun??={earned:{},time:{},flags:{},t:0};u.t+=dt;
+ const a=active20,flags=u.flags,h=s.y*FT,b=s.bank/R,bank=Math.abs(b),head=s.head;
+ const v=s.climb*196.85,dir=k=>Math.abs(wrap(Math.atan2(airports[k].x-s.x,s.z-airports[k].z)-head))/R;
+ const turn=wrap(head-(u.head??head))/R;u.head=head;
+ function hold(key,ok,sec){u.time[key]=ok?(u.time[key]||0)+dt:0;return u.time[key]>=sec}
+ function orbit(min){
+  if(h<min||s.stall){u.sum=0;return}
+  u.sum=(u.sum||0)+turn;
+  if(u.sum>=350)flags.right=true;if(u.sum<=-350)flags.left=true;
+  if(Math.abs(u.sum)>=350)u.sum=0
+ }
+ function test(id){
+  if(l){
+   const soft=l.sink*196.85,x=Math.abs(l.off),first=targets211(l)[0],clean=!l.bounce206;
+   switch(id){
+    case 'butter':return soft<=300&&clean;
+    case 'stamp':return first&&x<=8;
+    case 'baby':return soft<=250&&clean;
+    case 'lane':return x<=5;
+    case 'carpet':return targets211(l).filter(Boolean).length>=2;
+    case 'limo':return first&&clean;
+    case 'ovation':return x<=5&&soft<=300&&clean;
+   }return false
+  }
+  switch(id){
+   case 'wave':if(h>300&&bank>18){if(u.t-(flags[-Math.sign(b)]??-100)<=8)return true;flags[Math.sign(b)]=u.t}break;
+   case 'circle':orbit(500);return flags.left||flags.right;
+   case 'steps':if(h>=1000)flags.one=true;if(flags.one&&h>=2000)flags.two=true;return flags.two&&h>=3000;
+   case 'slalom':if(h>500){if(b<-22){if(flags.twoBanks)return true;flags.oneBank=true}if(b>22&&flags.oneBank)flags.twoBanks=true}break;
+   case 'glide':return hold(id,h>500&&s.throttle<.05,10);
+   case 'back':return hold(id,h>800&&Math.hypot(airports[a.a].x-s.x,airports[a.a].z-s.z)>3704&&dir(a.a)<=15,5);
+   case 'frog':
+    if(h<500){u.low=u.top=u.dip=null;break}
+    if(u.top==null){u.low=Math.min(u.low??h,h);if(h-u.low>=500)u.top=h}
+    else if(u.dip==null){u.top=Math.max(u.top,h);if(u.top-h>=500)u.dip=h}
+    else{u.dip=Math.min(u.dip,h);return h-u.dip>=500}break;
+   case 'four':return hold(id,Math.abs(h-4000)<=100,15);
+   case 'photo':return hold(id,h>300&&b<=-15&&b>=-35,4);
+   case 'tea':return hold(id,h>500&&bank<5&&Math.abs(v)<250,12);
+   case 'right':return hold(id,h>500&&b>=20&&b<=35,6);
+   case 'detour':if(h>800&&dir(a.b)>=90)flags.lost=true;return flags.lost&&h>800&&dir(a.b)<10;
+   case 'nine':return hold(id,Math.abs(h-2900)<=100,9);
+   case 'glass':return hold(id,h>1000&&bank<=3&&Math.abs(v)<=200,20);
+   case 'pap':if(h>800&&b>25)flags.snap=true;return flags.snap&&h>800&&b<-25;
+   case 'seven':return hold(id,h>500&&Math.abs(s.pitch/R-7)<=2,7);
+   case 'east':return hold(id,h>1000&&Math.abs(wrap(head-90*R))<=8*R,10);
+   case 'left':orbit(1000);return flags.left;
+   case 'quiet':return hold(id,h>800&&s.throttle<.2&&v<0,15);
+   case 'lounge':if(h>6000)flags.high=true;return hold(id,flags.high&&Math.abs(h-5000)<=150,10);
+   case 'eight':orbit(1000);return flags.left&&flags.right;
+   case 'star':if(hold('port',h>1000&&b<=-25&&b>=-40,5))flags.port=true;if(hold('stbd',h>1000&&b>=25&&b<=40,5))flags.stbd=true;return flags.port&&flags.stbd;
+   case 'film':return hold(id,h>8000,20);
+   case 'away':return hold(id,h>1000&&dir(a.b)>=165,7);
+   case 'vip':return hold(id,Math.abs(h-7777)<=120,17)
+  }
+ }
+ for(const q of tracks211[a.i]){
+  if(db20.checks[q]>=badges20[q])continue;
+  for(const [name,,id] of checks211[q]){
+   if(has211(id)||u.earned[id]||!test(id))continue;
+   u.earned[id]=true;if(!l)message('✓ '+codes20[q]+'  ·  '+name+'  ·  Deliver to save',3)
+  }
+ }
 }
 function flight12(s,dt){
- track211(s,dt);
+ if(active20&&s.loaded202&&!s.ground&&s.log12.departed)tally211(s,null,dt);
+
  if(airshow204)step204(s,dt);else service202(s,dt);
  sonicGate123(s);
  if(!s.ground&&s.agl>24)s.log12.departed=true;
@@ -9132,17 +9206,15 @@ function landed12(s){
   recent20='Contract incomplete · retry from the board';active20=null;return
  }
  let i=j.i;
- const reserve=s.real122&&s.left122>=.15*s.capacity122;
- const q=next211(j),u=s.log12;
- const valid=[false,l.apt.run<=550&&!l.overrun,u.held211,l.apt.tier===1,u.peak211>=3000&&reserve,false,!u.rough211,u.held211,u.peak211>=4000,targets211(l).filter(Boolean).length>=2,false,reserve];
+ tally211(s,l,0);
  db20.done[i]++;db20.jobs++;
- let checks=[];
- if(q){
-  db20.visits211??={};const seen=db20.visits211[q]??=[];
-  if(valid[q]&&!seen.includes(j.b)){
-   if(q===3||q===11)seen.push(j.b);
-   db20.checks[q]++;checks.push(titles211[q]+' '+db20.checks[q]+'/'+badges20[q])
-  }else if(task211(j))checks.push(titles211[q]+' · retry on another flight')
+ const checks=[];
+ db20.stamps211??={};
+ for(const q of tracks211[i]){
+  const old=db20.checks[q];
+  for(const [,,id] of checks211[q])if(s.log12.fun.earned[id])db20.stamps211[id]=true;
+  db20.checks[q]=checks211[q].filter(([,,id])=>has211(id)).length;
+  if(db20.checks[q]>old)checks.push(codes20[q]+' '+db20.checks[q]+'/'+badges20[q])
  }
  recent20=codes20[i]+' delivered · '+money20(j.pay)+(checks.length?' · '+checks.join(' · '):'');
  if(offer20>=0)db20.board[offer20]=null;active20=null;fill20();credit(j.pay,'Delivery')
@@ -9215,7 +9287,7 @@ function tree204(){
    const example=ids20.filter(id=>can20(id,i)).sort((a,b)=>catalog20[a][0]-catalog20[b][0])[0];
    const status=ready?'Licensed':eligible20(i)?'Aircraft needed':k===count?'Next licence':'Requires '+codes20[pr];
    const progress=i?bar(codes20[pr]+' deliveries',db20.done[pr],gates20[i])+(badges20[i]?bar('Route checks',db20.checks[i],badges20[i]):''):'';
-   return cell(codes20[i],ratings20[i]+' · '+sectors208[i].join('–')+' NM',money20(fares20[i]),ready,k===count,status,progress,(i?(badges20[i]?'On a '+codes20[pr]+' job, '+tasks20[i]:'Complete the deliveries and own a suitable aircraft.') :tasks20[i])+(db20.visits211?.[i]?.length?'<br>Visited '+db20.visits211[i].map(k=>airports[k].code).join(', '):'')+'<br><strong>'+fleet[example].name+' · '+(i?money20(catalog20[example][0]):'Starter')+'</strong>')
+   return cell(codes20[i],ratings20[i]+' · '+sectors208[i].join('–')+' NM',money20(fares20[i]),ready,k===count,status,progress,(i?'On a '+codes20[pr]+' job · Tab in flight. Collect ticks across deliveries. Heights in ft MSL.'+list211(i):'Start with the Cessna 152.')+'<br><strong>'+fleet[example].name+' · '+(i?money20(catalog20[example][0]):'Starter')+'</strong>')
   }).join('')
  };
  const aero=cell('A1','Club display','$18.5k+',hasAero204(),!hasAero204(),hasAero204()?'Licensed':'Aircraft needed','','Buy any display aircraft to start. The Pitts S-2B costs $68,000.')+
@@ -9405,7 +9477,7 @@ function service202(s,dt){
    s.log12.base=a;s.log12.departed=false;s.log12.miles=0;s.dest=airports.indexOf(a);
    fieldBoard202=null;message(recent20,4);return
   }
-  s.loaded202=true;s.inBay202=false;s.dest=active20.b;Object.assign(s.log12,{held211:false,rough211:false,streak211:0,peak211:0});
+  s.loaded202=true;s.inBay202=false;s.dest=active20.b;s.log12.fun=null;
   s.log12.base=a;s.log12.miles=0;s.log12.departed=false;s.bounced7=false;s.landing=null;s.arrived=false;
   message((active20.i<5?'Cargo loaded':'Passengers aboard')+' · Cleared to taxi · '+airports[s.dest].name,3.8)
  }
@@ -9417,7 +9489,7 @@ function arrived202(s){
  let note=l.apt.name+' · '+l.points+'/100  ·  Parked';
  if(active20&&s.loaded202&&l.apt===airports[active20.b]){
   s.drop206={...l,bounce206:s.bounced7};s.loadSec202=0;
-  note=(next211(active20)===9?'Precision '+targets211(l).filter(Boolean).length+'/3':l.points+'/100')+'   ·   Taxi to '+name203(active20.i)+' to '+(active20.i<5?'unload':'let passengers off')
+  note=l.points+'/100   ·   Taxi to '+name203(active20.i)+' to '+(active20.i<5?'unload':'let passengers off')
  }else if(active20)note+=s.loaded202?' · Delivery still on board':' · Load at '+airports[active20.a].code;
  s.landing=null;s.log12.base=s.loaded202?s.log12.base:l.apt;s.dest=active20?(s.loaded202?active20.b:active20.a):airports.indexOf(l.apt);
  s.bounced7=false;s.flap=1;s.brake=true;disengage(s);
@@ -11502,6 +11574,7 @@ window.addEventListener('keydown',e=>{
  }
  if((k==='Enter'||k==='NumpadEnter'||e.key==='Enter')&&flight&&self&&!popup&&!blocked&&!wreck&&!finished&&!e.repeat){e.preventDefault();open102();return}
  if(wreck&&!finished){if(k==='Enter'||k==='Escape')finish(wreck.reason);return}
+ if(flight&&k==='Tab'&&(!popup||popup==='checks211'))e.preventDefault();
  if(flight&&!blocked&&!e.repeat&&k==='KeyY'){touchMode=!touchMode;$('#touch').hidden=!touchMode;return}
  if(flight&&touchMode&&['KeyW','KeyA','KeyS','KeyD','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(k)){touchMode=false;$('#touch').hidden=true;rollStick=pitchStick=0}
  if(k!=='Escape'&&((e.target?.tagName==='SELECT'&&(!flight||k.startsWith('Arrow')))||popup&&e.target?.tagName==='INPUT'&&e.target.type!=='range'))return;
@@ -11510,7 +11583,7 @@ window.addEventListener('keydown',e=>{
  if(popup&&flight&&['KeyW','KeyA','KeyS','KeyD','ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Space','KeyB','KeyQ','KeyR','ShiftLeft','ShiftRight'].includes(k)){
   keys.add(k);if(k==='KeyQ')burn7();if(k==='KeyR')action7();return
  }
- if(popup){if(k==='KeyO'&&popup==='chart'){closePop();return}if(k==='Escape'||k==='KeyP'||k==='KeyM'&&popup==='chart'||k==='KeyJ'&&popup==='autopilot')closePop();return}
+ if(popup){if(k==='Tab'&&popup==='checks211'){closePop();return}if(k==='KeyO'&&popup==='chart'){closePop();return}if(k==='Escape'||k==='KeyP'||k==='KeyM'&&popup==='chart'||k==='KeyJ'&&popup==='autopilot')closePop();return}
  if(finished){if(k==='Enter')startFlight();if(k==='Escape')home();return}
  if(!flight){
  if(k==='KeyV'){toggle201();return}
@@ -11521,7 +11594,7 @@ window.addEventListener('keydown',e=>{
  if(k==='ArrowRight'||k==='ArrowLeft')selectModel(selection+(k==='ArrowRight'?1:-1));
  if(k==='Enter'&&e.target.tagName!=='BUTTON')startFlight();return}
  keys.add(k);
- const cmd={KeyE:exit207,Home:centre123,KeyU:cycleGauge11,KeyQ:burn7,KeyR:action7,KeyO:cycle7,KeyI:tower20,KeyX:switchFight,KeyZ:()=>use12(e.shiftKey?5:4),KeyK:()=>use12(5),KeyT:()=>setTrim(e.shiftKey||st.pitchTrim!=null),KeyN:navigate,KeyJ:autopilotPanel,BracketLeft:()=>adjustAltitude(e.shiftKey?-1000:-100),BracketRight:()=>adjustAltitude(e.shiftKey?1000:100),KeyL:toggleAssist,KeyC:cameraMode,KeyG:()=>st.ground&&st.speed<=.8?parked202():gearSwitch(),KeyF:()=>flapSwitch(e.shiftKey),KeyH:hold,KeyV:audioToggle,KeyM:openChart,KeyP:overlayMenu,Escape:overlayMenu};
+ const cmd={KeyE:exit207,Home:centre123,KeyU:cycleGauge11,KeyQ:burn7,KeyR:action7,KeyO:cycle7,KeyI:tower20,KeyX:switchFight,KeyZ:()=>use12(e.shiftKey?5:4),KeyK:()=>use12(5),KeyT:()=>setTrim(e.shiftKey||st.pitchTrim!=null),KeyN:navigate,KeyJ:autopilotPanel,BracketLeft:()=>adjustAltitude(e.shiftKey?-1000:-100),BracketRight:()=>adjustAltitude(e.shiftKey?1000:100),KeyL:toggleAssist,KeyC:cameraMode,KeyG:()=>st.ground&&st.speed<=.8?parked202():gearSwitch(),KeyF:()=>flapSwitch(e.shiftKey),KeyH:hold,KeyV:audioToggle,Tab:card211,KeyM:openChart,KeyP:overlayMenu,Escape:overlayMenu};
  cmd[k]?.()
 });
 window.addEventListener('keyup',e=>keys.delete(e.code));window.addEventListener('blur',()=>{keys.clear();rollStick=pitchStick=0;release12()});
