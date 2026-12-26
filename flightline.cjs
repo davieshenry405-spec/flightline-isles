@@ -5178,25 +5178,85 @@ void main(){vec3 n=normalize(ray);float curvature7=sqrt(max(0.,cameraPosition.y*
 #include <colorspace_fragment>
 }`}));
 sky.renderOrder=-100;scene.add(sky);
-const sea=new T.Mesh(new T.PlaneGeometry(98000,98000),new T.ShaderMaterial({uniforms:uni,vertexShader:`varying vec3 pt;void main(){pt=(modelMatrix*vec4(position,1.)).xyz;gl_Position=projectionMatrix*viewMatrix*vec4(pt,1.);}`,
-fragmentShader:`varying vec3 pt;uniform vec3 dir,skyTop,haze,sunlight;uniform float clock,tint;
-float hash(vec2 p){vec3 q=fract(vec3(p.xyx)*vec3(.1031,.1199,.1069));q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
-float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),f.x),f.y);}
-void main(){vec3 v=cameraPosition-pt;float dist=length(v);v/=dist;
-vec2 uv=pt.xz;
- float a=noise(uv*vec2(.068,.253)+vec2(clock*.23,clock*.57))-.5;
- float b=noise(uv*vec2(.024,.046)-clock*.21)-.5;
- float c=noise(uv*.0016+a*.044);
- float chop=(noise(uv*.396+vec2(clock*.26,clock*.19))-.5)*(1.-smoothstep(240.,1640.,dist));
- float wind=noise(uv*.00032)*.7+.4;
- vec3 n=normalize(vec3((.154*a+.083*chop)*wind,.99,(.272*b+.145*a+.13*chop)*wind));
- float l=max(0.,dot(reflect(-v,n),dir));
- float rim=pow(1.-max(0.,dot(n,v)),4.);
- vec3 color=mix(vec3(.0005,.009,.081),vec3(.002,.114,.304),clamp(.09+c*.41+b*.19+a*.2,0.,1.))*tint;
- color=mix(color,vec3(.005,.067,.179)*tint,smoothstep(6000.,26000.,cameraPosition.y)*.88);color=mix(color,skyTop+.095,.37*rim);color+=sunlight*(.065*pow(l,60.)+.252*pow(l,240.)+1.73*pow(l,1570.));
- color=mix(color,mix(haze,vec3(.014,.086,.173),smoothstep(6500.,18500.,cameraPosition.y)),1.-exp(-dist*dist*.00000000148*mix(1.,.011,smoothstep(3600.,18800.,cameraPosition.y))));gl_FragColor=vec4(color,1.-smoothstep(21000.,45000.,cameraPosition.y));
-#include <colorspace_fragment>
-}`}));
+// Dense water under the aircraft, progressively wider cells towards the horizon.
+uni.swell211={value:V(0,1,.2)};uni.showers211={value:0};
+const oceanGrid211=new T.PlaneGeometry(2,2,186,186);
+{
+ const p=oceanGrid211.attributes.position;
+ const radial=t=>t*(116+4400*t*t+44500*t**8);
+ for(let i=0;i<p.count;i++)p.setXY(i,radial(p.getX(i)),radial(p.getY(i)))
+ oceanGrid211.computeBoundingSphere()
+}
+const sea=new T.Mesh(oceanGrid211,new T.ShaderMaterial({uniforms:uni,
+ vertexShader:`varying vec3 pt,crest;uniform sampler2D bed211,lagoon211;uniform vec3 swell211;uniform float clock;
+ void wave(inout vec3 pos,inout vec3 grad,vec2 q,vec2 axis,float len,float amp,vec2 wind,float t){
+  float k=6.283185/len;
+  float f=dot(axis,wind);
+  float power=amp*(.26+.74*f*f);
+  float phase=k*dot(q,axis)-sqrt(9.81*k)*t;
+  float cs=cos(phase),sn=sin(phase);
+  pos.y+=power*sn;
+  pos.xz+=.61*power*axis*cs;
+  grad.xy+=axis*power*k*cs;
+  grad.z+=power*k*sn;
+ }
+ void main(){
+  vec3 o=(modelMatrix*vec4(position,1.)).xyz;
+  vec2 uv=o.xz,wind=normalize(swell211.xy+.00001);
+  float rough=swell211.z;
+  vec3 g=vec3(0.);
+  float d=length(cameraPosition-o);
+  float a=(.12+1.67*rough*rough)*(1.-smoothstep(260.,1630.,d));
+  float shortWave=rough*(1.-smoothstep(60.,410.,d));
+  wave(o,g,uv,vec2(.8,.6),83.,a,wind,clock);
+  wave(o,g,uv,vec2(-.41,.912),54.,a*.76,wind,clock);
+  wave(o,g,uv,vec2(-.85,-.527),37.,a*.41,wind,clock);
+  wave(o,g,uv,vec2(.26,-.966),21.,.48*shortWave,wind,clock);
+  wave(o,g,uv,vec2(.95,-.312),13.,.29*shortWave,wind,clock);
+  wave(o,g,uv,vec2(-.78,.625),8.1,.17*shortWave,wind,clock);
+  vec2 luv=(uv-vec2(13400.,30500.))/4096.;
+  float depth=texture2D(bed211,uv/98304.+.5).r;
+  if(max(abs(luv.x-.5),abs(luv.y-.5))<.49)depth=texture2D(lagoon211,luv).r*.72;
+  float attenuation=smoothstep(.085,.85,depth);
+  o=mix(vec3(uv.x,0.,uv.y),o,attenuation);
+  crest=g*attenuation;pt=o;gl_Position=projectionMatrix*viewMatrix*vec4(o,1.);
+ }`,
+ fragmentShader:`varying vec3 pt,crest;uniform vec3 dir,skyTop,haze,sunlight,swell211;uniform float clock,tint,showers211;uniform sampler2D veil;
+ float grain(vec2 u){return texture2D(veil,u).r-.86;}
+ void main(){
+  vec3 v=cameraPosition-pt;float dist=max(.01,length(v));v/=dist;
+  vec2 q=pt.xz;
+  float s=swell211.z,r=showers211,t=clock;
+  float rough=.21+.95*s;
+  float farFade=smoothstep(300.,4800.,dist);
+  float broad=grain(q*.00046);
+  vec2 u=vec2(q.x*.0015+q.y*.0008,q.x*-.0019+q.y*.0035);
+  vec2 seaWind=normalize(swell211.xy+.0001);
+  vec2 flow=t*vec2(.0027,.0064);
+  vec2 peaks=vec2(grain(u-flow),grain(.69*u.yx+flow*.55+vec2(.35,.7)));
+  vec2 ripples=vec2(grain(q*.017-t*.019),grain(q.yx*.024+t*.022));
+  vec2 capillary=vec2(grain(q*.073+t*.063),grain(q.yx*.136-t*.078));
+  float gusts=clamp(.86+grain(q*.00093-flow*.31)*1.84,.36,1.35);
+  vec2 slopes=peaks*(.8-.56*farFade)+ripples*.72+capillary*(.5+r);
+  slopes+=seaWind*grain(u*vec2(.5,1.9)-flow*1.36)*.57;
+  vec3 n=normalize(vec3(-crest.x,1.,-crest.y)+vec3(slopes.x,0.,slopes.y)*rough*gusts);
+  vec3 reflected=reflect(-v,n);
+  float fres=.025+.975*pow(1.-clamp(dot(v,n),0.,1.),5.);
+  float high=smoothstep(4500.,18000.,cameraPosition.y);
+  vec3 sky=mix(haze,skyTop,smoothstep(-.04,.64,reflected.y));
+  vec3 deep=mix(vec3(.002,.055,.129),vec3(.002,.148,.198),clamp(.29+2.5*broad+.67*peaks.x,0.,1.));
+  deep=mix(deep,vec3(.01,.066,.09),.67*r);
+  float scatter=max(0.,dot(n,dir));
+  vec3 col=deep*tint*(.70+.46*scatter+.18*gusts)+vec3(.02,.17,.13)*max(crest.z,0.)*tint;
+  col=mix(col,sky*(.71-.3*r),(.095+.79*fres)*(1.-high*.85));
+  float sun=max(dot(reflected,dir),0.);
+  col+=sunlight*(.105*pow(sun,39.)+.45*pow(sun,270.)+2.16*pow(sun,1550.))*(1.-.78*r);
+  float white=smoothstep(.14,.29,crest.z+peaks.x*.48+ripples.y*.32)*smoothstep(.24,.93,s);
+  col=mix(col,vec3(.78,.92,.96)*tint,white*clamp(.65+2.8*capillary.x,.15,.96));
+  col=mix(col,mix(haze,vec3(.014,.086,.173),high),1.-exp(-dist*dist*.00000000148*mix(1.,.011,high)));
+  gl_FragColor=vec4(col,1.-smoothstep(21000.,45000.,cameraPosition.y));
+  #include <colorspace_fragment>
+ }`}));
 sea.rotation.x=-PI/2;scene.add(sea);
 scene.fog=new T.FogExp2(0xdcebf9,.000041);
 // Five hubs, seven regional airports, ten reef strips and one mountain shelf.
@@ -5230,6 +5290,7 @@ const airports=[
 });
 const islands=airports.map((a,i)=>{
  let [cx,cz]=world(a,a.tier===0?3380:a.tier===1?2110:a.tier===3?1750:0,0);
+ if(a.code==='WRE')return [...world(a,760,0),1480,1390,12];
  if(a.tier===2)return [cx,cz,480+i%3*94,490+i%4*69,46+i%5*28];
  if(a.tier===3)return [cx,cz,8750,6100,3260];
  return [cx,cz,a.tier?4920:7230,a.tier?5020:7860,[2620,3310,820,169,870,2580,144,336,2080,225,1850,130][i]]
@@ -5253,6 +5314,18 @@ const extras91=[
 });
 function relief(x,z,ix){
  let [ox,oz,rx,rz,peak]=islands[ix],a=airports[ix],dx=(x-ox)/rx,dz=(z-oz)/rz;
+ if(ix===17){
+  // The western rim is broad enough to support the field and its stands.
+  const [u,v]=coords(a,x,z),t=Math.atan2(v,(u-760)*1.12);
+  const ripple=noise(x*.003,z*.003)-.5,fine=noise(x*.013,z*.013)-.5;
+  const radius=Math.hypot((u-760)*1.12,v)+27*Math.sin(5*t)+68*Math.sin(3*t)+94*ripple+24*fine;
+  const rim=Math.abs(radius-866),cut=1-smooth(.06,.28,Math.abs(t+.64));
+  const bed=-14-22*noise(.0017*x,.002*z)-smooth(1020,1320,radius)*154+7*ripple;
+  const motu=3.8+3.1*Math.sin(8*t)+1.9*Math.sin(16*t)+ripple*7+fine*2-19*cut;
+  let h=Math.max(bed,motu-Math.pow(rim/52,1.52),-5.6-Math.abs(radius-1000)*.071+5*ripple+3*fine-14*cut);
+  const strip=Math.hypot(Math.max(0,Math.abs(u)-99),Math.max(0,Math.abs(v)-287));
+  return mix(a.h,Math.max(h,5-strip*.074),smooth(4,65,strip))
+ }
  let n=noise(x*.00062,z*.00062),n2=noise(x*.00135,z*.00135),n3=noise(x*.0033,z*.0033);
  let edge=1-Math.hypot(dx,dz)+.28*(n-.55)+.12*(n2-.5)+.05*(n3-.5);
  const warp=noise(.000291*x+35,.000291*z)-.5;
@@ -5274,7 +5347,12 @@ function relief(x,z,ix){
  if(a){
 	let [u,v]=coords(a,x,z),long=Math.abs(v)-a.run*.5;
 	if(a.tier===2){
-	 // Short reefs have sand and a small grass margin at either end.
+	 if([12,14,16,18,21].includes(ix)){
+   const r=Math.hypot(dx+.15*Math.sin(3*dz+ix),dz+.09*Math.cos(6*dx));
+   const shoal=1-r+.22*(n2-.5)+.13*(noise(x*.009,z*.009)-.5);
+   h=Math.max(10+8*n3-35*Math.max(0,.61-shoal)-320*Math.max(0,-shoal),-7-Math.abs(shoal)*39+6*(n3-.5));
+  }
+  // Short reefs have sand and a small grass margin at either end.
 	 let limit=Math.max((Math.abs(u)-74)/244,(long-38)/92);
 	 let rim=1-smooth(.18,1,limit);
 	 h=mix(h*.65,Math.min(h,a.h-4-(long-26)*.19),smooth(28,122,long)*(1-smooth(81,264,Math.abs(u))));
@@ -5382,7 +5460,9 @@ landMat.onBeforeCompile=shader=>{
  float warmth=smoothstep(.74,.955,slope*.55+meadow*.45);
  float grass=smoothstep(6.,18.,elev10)*(1.-smoothstep(760.,1460.,elev10))*smoothstep(.9,1.27,diffuseColor.g/max(.01,diffuseColor.r));
  vec3 hue=mix(vec3(.735,.91,.94),vec3(1.063,1.,.807),warmth);
- diffuseColor.rgb*=mix(vec3(1.),hue,grass)*(1.01+value);
+ float rock=smoothstep(240.,1050.,elev10)*(1.-smoothstep(1980.,2510.,elev10));
+ float terrace=texture2D(map,vec2(p.x*.86+p.y*.58,elev10*.008)+drift*.16).r;
+ diffuseColor.rgb*=mix(vec3(1.),hue,grass)*(1.01+value+rock*(terrace-.86)*.9);
  float damp=1.-smoothstep(.12,2.5,elev10+(meadow-.86)*2.1);
  diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.39,.299,.174)*(.94+value),.69*damp);
  
@@ -5443,10 +5523,10 @@ function sap7(patch,k,detail){
 // At sea level apply colour from interpolated bed depth. There is no second depth-writing water surface.
 const reefMat=new T.ShaderMaterial({uniforms:uni,transparent:true,depthWrite:false,side:T.FrontSide,
  vertexShader:`varying vec3 coast;
- void main(){coast=(modelMatrix*vec4(position,1.)).xyz;gl_Position=projectionMatrix*viewMatrix*vec4(coast.x,0.,coast.z,1.);}`,
+ void main(){coast=(modelMatrix*vec4(position,1.)).xyz;gl_Position=projectionMatrix*viewMatrix*vec4(coast.x,.034,coast.z,1.);}`,
  fragmentShader:`uniform sampler2D veil;uniform float clock,tint;varying vec3 coast;
  void main(){
-  float depth=-coast.y;
+  float depth=-coast.y+.18;
   float dist=distance(cameraPosition,vec3(coast.x,0.,coast.z));
   float feather=max(.16,fwidth(depth));
   if(depth<0.||depth>84.)discard;
@@ -5457,12 +5537,16 @@ const reefMat=new T.ShaderMaterial({uniforms:uni,transparent:true,depthWrite:fal
   float sand=1.-smoothstep(0.,12.,depth);
   vec3 col=mix(vec3(.009,.21,.325),vec3(.015,.58,.548),1.-smoothstep(7.,60.,depth));
   col=mix(col,vec3(.38,.777,.641),sand*.86);
-  col*=.65+.4*shoal;
-  float foam=1.-smoothstep(.1,1.6+feather,abs(wave-.45));
+  col*=.47+.58*shoal;
+  float coral=smoothstep(.79,.99,texture2D(veil,q*.0037+.13*shoal).r);
+  col=mix(col,vec3(.018,.248,.239),.45*coral*smoothstep(2.,12.,depth));
+  float breakLine=abs(depth-6.2+2.6*sin(clock*1.36+.018*q.x+.014*q.y)+6.5*(lace-.86));
+  float foam=.46*(1.-smoothstep(.18,1.8+feather,breakLine))*smoothstep(.81,.97,shoal);
+  foam+=1.-smoothstep(.1,1.6+feather,abs(wave-.45));
   foam+=.68*(1.-smoothstep(.05,.76+feather,abs(wave-3.25)))*smoothstep(.74,.97,lace);
   col=mix(col,vec3(.91,.99,1.),clamp(foam,0.,1.)*(.36+.57*smoothstep(.72,1.,lace))*(1.-smoothstep(1.,7.,feather)));
   float fade=(1.-smoothstep(12.,84.,depth))*(1.-smoothstep(3900.,10700.,dist));
-  gl_FragColor=vec4(col*tint,fade*(.58+.22*sand+.12*foam));
+  gl_FragColor=vec4(col*tint,fade*(.57+.18*sand+.22*foam));
   #include <colorspace_fragment>
  }`});
 for(let [ix,[cx,cz,rx,rz]] of islands.entries()){
@@ -5486,7 +5570,12 @@ for(let [ix,[cx,cz,rx,rz]] of islands.entries()){
   const cover=noise(u*.0054+21,v*.0054)*.56+noise(u*.0018,v*.0018)*.44;
   c.lerp(C(0x998056).lerp(C(0x707040),smooth(.27,.71,cover)),.83)
  }
- if([3,6,8,17].includes(ix)&&l>4)c.lerp(C(0x267451),.51);
+ if([3,6,8].includes(ix)&&l>4)c.lerp(C(0x267451),.51);
+ if([12,14,16,17,18,21].includes(ix)){
+  let leaf=noise(u*.013,v*.013)*.57+noise(u*.005,v*.005)*.43;
+  c=C(0xffe9b5).lerp(C(0x89aa54).lerp(C(0x236442),smooth(.23,.76,leaf)),smooth(1.42,5.3,l+(leaf-.5)*4))
+ }
+ if(l<4)c.lerp(C(0xffe7bc),.68*(1-smooth(.7,4,l)));
  if(l>1860)c.lerp(C(0xecf6fe),smooth(1860,2580,l)*.85);
 if(ix===22)c.lerp(C(0x808272),1-smooth(1650,2080,l));
  c.multiplyScalar(.777+.311*variance+rand()*.053);col.push(c.r,c.g,c.b);
@@ -5519,6 +5608,13 @@ if(ix===22)c.lerp(C(0x808272),1-smooth(1650,2080,l));
 	 const steep=1-smooth(.48,.896,n),variation=noise(u*.011,v*.011);
 	 let k=C(0x7b776d).lerp(C(0x434951),variation*.75);
 	 const grit=steep*smooth(48,280,e);
+  const belt=noise(u*.0034,v*.0045)*.49+noise(u*.00096+23,v*.001)*.51;
+  if(e>140){
+   k.lerp(C(0xa99880),smooth(.28,.81,belt)*.66);
+   const pine=smooth(150,340,e)*(1-smooth(730,1230,e+220*(belt-.5)))*(1-steep);
+   const rockFace=[4,9,15,19].includes(ix)?[.71,.48,.22]:[.026,.115,.067];
+   for(let j=0;j<3;j++)col[3*i+j]=mix(col[3*i+j],rockFace[j],pine*smooth(.31,.72,belt)*.82)
+  }
 	 let ridge=0,cover=0;
 	 if(e>23){
 		let a=i%(w+1),b=(i/(w+1))|0;
@@ -5592,7 +5688,7 @@ const limit=822+noise(u*.00098,v*.00098)*383;
 		const a=airports[ix],[cross,long]=coords(a,xx,zz);
 		if(Math.abs(cross)<(a.tier===2?92:195)&&Math.abs(long)<a.run*.5+1530)continue
 	 }
-	 copse[decid?1:0].push([xx,y,zz,size])
+	 if(ix===17)continue;copse[decid?1:0].push([xx,y,zz,size])
 	}
  }
 
@@ -5601,6 +5697,22 @@ const limit=822+noise(u*.00098,v*.00098)*383;
 	const obj=sap7(patch,[4,9,15,19].includes(ix)?2:k,false);copses.push({x:cx,z:cz,obj})
  })
 }
+function seaBed211(n,ox,oz,span){
+ const data=new Uint8Array(n*n);data.fill(255);
+ for(const a of patches){
+  const q=span/n,ox1=(a.x-ox)/q,oz1=(a.z-oz)/q,step=a.s/q;
+  const cols=a.w+1;
+  for(let j=Math.max(0,Math.ceil(oz1));j<Math.min(n,oz1+step*a.h);j++)
+   for(let i=Math.max(0,Math.ceil(ox1));i<Math.min(n,ox1+step*a.w);i++){
+    const k=Math.floor((i-ox1)/step)+Math.floor((j-oz1)/step)*cols;
+    data[j*n+i]=Math.min(data[j*n+i],clamp(-a.grid[k]*3,0,255))
+   }
+ }
+ const tex=new T.DataTexture(data,n,n,T.RedFormat);
+ tex.minFilter=tex.magFilter=T.LinearFilter;tex.needsUpdate=true;return {value:tex}
+}
+uni.bed211=seaBed211(2048,-49152,-49152,98304);
+uni.lagoon211=seaBed211(512,13400,30500,4096);
 // Set runway layers slightly apart to remain visible on long approaches.
 // Asphalt aggregate, pavement joints and touchdown rubber. Reuse one mipmapped texture.
 function tarmac(){
@@ -5869,8 +5981,80 @@ function airfieldDetails(a,idx){
 }
 
 const cragRock=new T.DodecahedronGeometry(1,0);
+function isleLife211(a,idx,m,lights){
+ const wren=idx===17,yaw=-a.heading*R;
+ const p=(u,y,v)=>{const [x,z]=world(a,u,v);return [x,y,z]};
+ const box=(c,u,y,v,w,h,d,ang=0)=>m.box(c,...p(u,y,v),w,h,d,0,yaw,ang);
+ const line=(c,u,y,v,x,b,z,r)=>join(m,c,p(u,y,v),p(x,b,z),r);
+ const yAt=(u,v)=>land(...world(a,u,v));
+ const stone=new T.IcosahedronGeometry(1,0);
+ function palm(u,v,h,i){
+  const y=yAt(u,v),x=u+Math.cos(i)*h*.21,z=v+Math.sin(i)*h*.18;
+  line(0x8d714a,u,y-.48,v,x,y+h,z,.19);
+  for(let j=0;j<8;j++){
+   const t=j*2.4+i,dx=Math.cos(t),dz=Math.sin(t),r=h*(.32+.13*hash(i,j));
+   const tip=(k,l,b)=>p(x+r*(k*dx+l*dz),y+h+b*r,z+r*(k*dz-l*dx));
+   const c=[0x417b39,0x6a9635,0x387345,0x8fa739][j%4],b=.21*hash(i+5,j);
+   m.quad(c,tip(0,0,0),tip(.48,.17,b),tip(1,0,-.56+b),tip(.48,-.17,b))
+  }
+ }
+ for(let j=0;j<(wren?2100:180);j++){
+  let q=hash(j,24)*6.283,r=880+(hash(j,67)-.5)*460;
+  let u=wren?760+r*Math.cos(q)/1.12:(hash(j,65)-.5)*930,v=wren?r*Math.sin(q):(hash(j,79)-.5)*820;
+  if(Math.abs(u)<(wren?132:110)||wren&&u<460&&Math.abs(v)<165)continue;
+  let y=yAt(u,v);if(y<1.55||noise(u*.012,v*.015)<.36)continue;
+  if(j%3===0)palm(u,v,7+hash(j,82)*11,j);
+  else m.add(stone,[0x326e3e,0x638a36,0x397d53,0x265b37][j%4],...p(u,y+1.6,v),7,3+hash(j,58)*4,8,.21,j,0)
+ }
+ function house(u,v,y,n){
+  let c=[0x9d4638,0x338f92,0xc57749,0x486574][n%4];
+  box(0xb38e64,u,y,v,12,.48,9);
+  box(0xfbe5be,u,y+2.17,v,8,4,7);
+  box(0x28505e,u+4.04,y+2.6,v,.13,2.38,5.8);
+  for(let k of [-1,1]){
+   box(c,u+k*2.35,y+5.23,v,5.7,.31,8.8,-k*.41);
+   box(0x36717a,u,y+2.6,v+k*3.52,5,1.6,.09);
+   for(let j of [-1,1])box(0x5c4a36,u+k*4,y-2.6,v+j*3.2,.4,5.6,.4)
+  }
+ }
+ for(let j=0;j<9;j++){
+  const u=-100-hash(idx,j)*12,v=-153+37*j,y=yAt(u,v);
+  if(y>2){house(u,v,y+.4,j);palm(u+10,v+11,9+j%6,j)}
+ }
+ if(!wren)return;
+ // Timber boardwalk with a pair of staggered overwater rows.
+ box(0xba895b,219,3.4,0,204,.54,4);
+ box(0xbe9f76,320,3.4,0,4,.54,174);
+ for(let j=-4;j<=4;j++){
+  for(let k of [-1,1]){
+   box(0x685445,320+k*1.6,1.4,j*21,.48,5,.48);
+   if(!j&&k<0)continue;
+   box(0xba895b,320+k*8,3.4,j*21,16,.4,2.4);
+   house(320+k*19,j*21,3.56,j+4)
+  }
+ }
+ for(let j=0;j<13;j++)box(0x745743,121+16*j,1.38,0,.69,5,.62);
+ for(let j=0;j<11;j++){
+  const u=496+hash(j,509)*553,v=hash(j,101)*664-332;
+  if(yAt(u,v)>0)continue;
+  const h=12+8*hash(j,7);
+  box(0xeee8db,u,.72,v,4,1.53,13);
+  box(0x214963,u,1.65,v,3,1.3,5);
+  line(0x575e61,u,1,v,u,h,v,.096);
+  m.quad(j%3?0xfff9e3:0xfc8351,p(u,2,v-6),p(u,h,v),p(u,h-.43,v+.42),p(u+1,2,v+1));
+  m.quad(0xf6f2de,p(u,2,v+1.8),p(u,h-2,v+.6),p(u,h-3,v+1.1),p(u-.7,2,v+6));
+ }
+ const u=-111,v=218,y=yAt(u,v);
+ const shaft=new T.CylinderGeometry(.88,1,1,14);
+ for(let i=0;i<5;i++)m.add(shaft,i%2?0xc94135:0xfff5d5,...p(u,y+2.45+5*i,v),4-.41*i,5.1,4-.41*i);
+ m.add(shaft,0x283b43,...p(u,y+25.3,v),3.86,1,3.86);
+ lights.add(shaft,0xffdf87,...p(u,y+27,v),2.24,2.6,2.24);
+ m.add(new T.CylinderGeometry(.05,3.1,2.7,14),0xb63d29,...p(u,y+29.5,v))
+}
+
 function shortField(a,idx){
  const local=new Batch(),lights=new Batch(),yaw=-a.heading*R,half=a.run/2,r=a.width/2,crag=a.tier===3;
+ if([12,14,16,17,18,21].includes(idx))isleLife211(a,idx,local,lights);
  const pt=(x,y,z)=>{let [u,v]=world(a,x,z);return [u,a.h+y,v]};
  function box(c,x,y,z,w,h,d,on=false){(on?lights:local).box(c,...pt(x,y,z),w,h,d,0,yaw)}
  const stripe=(x,z,w,d,c=0xf3f1e5)=>box(c,x,.54,z,w,.02,d,true);
@@ -6595,6 +6779,9 @@ function scenery(x,y,z){spin206(x,y,z);socks204(x,z);apronView202(x,z);
  const orbit10=smooth(6400,31000,y),storm206=smooth(.18,.88,rainLocal201)*(1-smooth(900,2000,y)),range10=49200+orbit10*133000-11500*storm206;
  cam.far=Math.max(78000+orbit10*227000,y+210000);
  sea.scale.setScalar(1+orbit10*5.5);
+ const marine=wind7({x,z,agl:0,y:0});
+ uni.swell211.value.set(marine.x,marine.z,clamp(.08+.82*smooth(1,24,marine.kt)+.24*rainLocal201,0,1));
+ uni.showers211.value=rainLocal201;
  sea.material.transparent=true;sea.visible=y<45000;
  sky.scale.setScalar(1+orbit10*2.91);
  if(orbit10>.05)cam.near=Math.max(cam.near,.63);
