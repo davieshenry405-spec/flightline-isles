@@ -7500,7 +7500,7 @@ function physics(s,p,u,dt){
 		if(s.airTime>2&&apt)s.landing={apt,off,remaining211:s.remaining,cross:Math.abs(weather.x*Math.cos(apt.heading*R)+weather.z*Math.sin(apt.heading*R))*K,sink:Math.max(0,-s.climb),points:clamp(Math.round(100-Math.abs(s.climb)*7-Math.abs(off)*.79-Math.abs(s.bank)*85),1,100),distance:s.distance};
 		disengage(s);s.ground=true;if(assist)s.throttle=0;
         s.spring=clamp(.029-s.climb*.037,.029,.19);s.pitchRate=0;s.rollRate*=.13;s.yawRate=clamp(s.yawRate,-.12,.12);s.trim=0;
-        if(s===st&&s.landing&&s.airTime>2){message('Touchdown   /   '+Math.round(s.landing.sink*196.85)+' ft/min    ·    '+Math.abs(s.landing.off).toFixed(1)+' m off centre',2.45);thump8(clamp(s.landing.sink*.074,.016,.32))}
+        if(s===st&&s.landing&&s.airTime>2){message(babyNote212(s,s.landing)||'Touchdown   /   '+sink212(s.landing)+' ft/min    ·    '+Math.abs(s.landing.off).toFixed(1)+' m off centre',3.5);thump8(clamp(s.landing.sink*.074,.016,.32))}
 	 }
 	 s.y=apt?apt.h:floor;s.climb=0;
 	 if(s.landing&&s.grass&&!s.landing.overrun){s.landing.overrun=true;s.landing.points=Math.max(1,s.landing.points-20)}
@@ -9191,7 +9191,9 @@ const catalog20={"56":[135000,0,0,0,0,0,0,0],"57":[108000,0,0,0,0,0,0,0],"0":[79
 const ids20=Object.keys(catalog20).map(Number);
 const ratings20=['Island mail','Express parcels','Cargo charter','Priority cargo','Heavy lift','Private flights','Local airline','Regional airline','Mainline airline','Business jet','Luxury jet','Celebrity charter'];
 const codes20=ratings20.map((_,i)=>i<5?'C'+(i+1):'P'+(i-4));
-const fares20=[10000,19000,38000,78000,148000,16000,37000,59000,88000,124000,175000,250000];
+// Match each cargo floor against the most valuable passenger flight at that tier.
+const payBands212=[[19000,23000],[44000,50000],[69000,80000],[103000,119000],[145000,171000],[13600,18400],[31450,42550],[50150,67850],[74800,101200],[105400,142600],[175000,207000],[212500,287500]];
+const fares20=payBands212.map(([a,b])=>(a+b)/2);
 const gates20=[0,6,12,18,24,4,8,12,16,20,24,28];
 const checks211=[
  [],
@@ -9201,7 +9203,7 @@ const checks211=[
  [['Return to sender','Point back at departure within 15° for 5 seconds above 800 ft, at least 2 NM out.','back'],['Box of frogs','Climb, descend, then climb again by 500 ft per leg above 500 ft.','frog'],['Fragile freight','Keep within 100 ft of 4,000 ft for 15 seconds.','four'],['Postage stamp','Touch down in the first third and within 8 m of centre.','stamp']],
  [['Window seat','Give the left window a view. Hold 15–35° left bank for 4 seconds above 300 ft.','photo']],
  [['Tea service','Keep bank below 5° and climb or descent under 250 ft/min for 12 seconds above 500 ft.','tea']],
- [['Selfie stick','Hold 20–35° right bank for 6 seconds above 500 ft.','right'],['Sleepy baby','Touch down at 250 ft/min or less without bouncing.','baby']],
+ [['Selfie stick','Hold 20–35° right bank for 6 seconds above 500 ft.','right'],['Sleepy baby','On a P2 job, touch down at 250 ft/min or less without bouncing. Unload at Gate 02 to save.','baby']],
  [['Wrong gate','Turn 90° off course, then face your destination within 10° above 800 ft.','detour'],['Cloud nine','Keep within 100 ft of 2,900 ft for 9 seconds.','nine'],['Bowling alley','Touch down within 5 m of the centreline.','lane']],
  [['Champagne tower','Fly for 20 seconds above 1,000 ft within 3° of wings level and 200 ft/min of level flight.','glass'],['Paparazzi','Bank right then left past 25° above 800 ft.','pap'],['Lucky seven','Hold 7° nose up, within 2°, for 7 seconds above 500 ft.','seven'],['Red carpet','Hit two of three on touchdown. First third, within 6 m of centre, 300 ft/min or less.','carpet']],
  [['Board meeting','Hold a heading of 090° within 8° for 10 seconds above 1,000 ft.','east'],['Helipad envy','Make one continuous left orbit above 1,000 ft.','left'],['Quiet cabin','Descend at under 20% power for 15 seconds above 800 ft.','quiet'],['Sky lounge','Pass 6,000 ft, then hold 5,000 ±150 ft for 10 seconds.','lounge'],['Limo stop','Touch down in the first third without bouncing.','limo']],
@@ -9224,7 +9226,8 @@ const sectors208=[[4,10],[10,15],[15,22],[22,28],[28,37],[4,10],[10,16],[16,21],
 db20.board=db20.board.map(j=>j&&owns(j.id)&&can20(j.id,j.i)&&airports[j.a]&&airports[j.b]?{...j,pay:fare210(j.i,range20(j.a,j.b))}:null);
 function fare210(i,nm){
  const [lo,hi]=sectors208[i];
- return 10*Math.round(fares20[i]*(.85+.30*clamp((nm-lo)/(hi-lo),0,1))/10)
+ const [floor,ceiling]=payBands212[i];
+ return 10*Math.round(mix(floor,ceiling,clamp((nm-lo)/(hi-lo),0,1))/10)
 }
 function dispatch211(id,i,a,b){
  if(a===b||!can20(id,i)||!suitable20(id,airports[a])||!suitable20(id,airports[b]))return false;
@@ -9304,6 +9307,14 @@ function credit(n,label){
  if(n<=0)return;
  db20.balance+=n;db20.income+=n;earned+=n;notice=label+'  +'+money20(n);noticeTime=clock+3.1;write20();wallet()
 }
+// Score the same rounded rate shown on the touchdown readout.
+function sink212(l){return Math.round(Math.max(0,l.sink)*196.85)}
+function baby212(l){return !l.bounce206&&sink212(l)<=250}
+function babyNote212(s,l){
+ if(!active20||active20.i!==6||!s.loaded202||airports[active20.b]!==l.apt||has211('baby'))return '';
+ const hit={...l,bounce206:l.bounce206??s.bounced7};
+ return 'Sleepy Baby · '+sink212(l)+' ft/min · '+(baby212(hit)?'Pass · unload to save':hit.bounce206?'Bounced · retry':'Over 250 · retry')
+}
 function targets211(l){return [l.remaining211>=l.apt.run*2/3,Math.abs(l.off)<=6,l.sink*196.85<=300]}
 const tracks211=[[1,5],[2],[3],[4],[],[6],[7],[8],[9],[10],[11],[]];
 const has211=id=>!!db20.stamps211?.[id];
@@ -9340,7 +9351,7 @@ function tally211(s,l,dt){
    switch(id){
     case 'butter':return soft<=300&&clean;
     case 'stamp':return first&&x<=8;
-    case 'baby':return soft<=250&&clean;
+    case 'baby':return baby212(l);
     case 'lane':return x<=5;
     case 'carpet':return targets211(l).filter(Boolean).length>=2;
     case 'limo':return first&&clean;
@@ -9412,7 +9423,7 @@ function landed12(s){
   const old=db20.checks[q];
   for(const [,,id] of checks211[q])if(s.log12.fun.earned[id])db20.stamps211[id]=true;
   db20.checks[q]=checks211[q].filter(([,,id])=>has211(id)).length;
-  if(db20.checks[q]>old)checks.push(codes20[q]+' '+db20.checks[q]+'/'+badges20[q])
+  if(db20.checks[q]>old)checks.push((q===7&&s.log12.fun.earned.baby?'Sleepy Baby ✓ · ':'')+codes20[q]+' '+db20.checks[q]+'/'+badges20[q])
  }
  recent20=codes20[i]+' delivered · '+money20(j.pay)+(checks.length?' · '+checks.join(' · '):'');
  if(offer20>=0)db20.board[offer20]=null;active20=null;fill20();credit(j.pay,'Delivery')
@@ -9499,7 +9510,7 @@ function tree204(){
    a.href=url;a.download='Flightline-career-'+new Date().toISOString().slice(0,10)+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),30000)
   };
  }
- page20('Pilot licences',backup210+'<p class="note204">Each route check counts as a delivery too. Base fares vary by up to 15% with distance. Faster aircraft require longer routes.</p><div class="tree204">'+col('Cargo','#86e5c9',ceiling20(false)+' / 5',path(0,5))+col('Passengers','#8acbff',ceiling20(true)+' / 7',path(5,7))+col('Aerobatics','#ffbc79',(passA204()?2:+hasAero204())+' / 2',aero+'<button class="tool" id="goAero204">Browse displays →</button>')+'</div>',1);
+ page20('Pilot licences',backup210+'<p class="note204">Fares shown are midpoints. Longer routes pay more. C1–C5 beat the same passenger tier at every distance. P6 and P7 pay the most.</p><div class="tree204">'+col('Cargo','#86e5c9',ceiling20(false)+' / 5',path(0,5))+col('Passengers','#8acbff',ceiling20(true)+' / 7',path(5,7))+col('Aerobatics','#ffbc79',(passA204()?2:+hasAero204())+' / 2',aero+'<button class="tool" id="goAero204">Browse displays →</button>')+'</div>',1);
  bindCareer210();$('#goAero204').onclick=showsPage204
 }
 function showsPage204(){
@@ -9687,7 +9698,7 @@ function arrived202(s){
  let note=l.apt.name+' · '+l.points+'/100  ·  Parked';
  if(active20&&s.loaded202&&l.apt===airports[active20.b]){
   s.drop206={...l,bounce206:s.bounced7};s.loadSec202=0;
-  note=l.points+'/100   ·   Taxi to '+name203(active20.i)+' to '+(active20.i<5?'unload':'let passengers off')
+  note=(babyNote212(s,s.drop206)||l.points+'/100')+'   ·   Taxi to '+name203(active20.i)+' to '+(active20.i<5?'unload':'let passengers off')
  }else if(active20)note+=s.loaded202?' · Delivery still on board':' · Load at '+airports[active20.a].code;
  s.landing=null;s.log12.base=s.loaded202?s.log12.base:l.apt;s.dest=active20?(s.loaded202?active20.b:active20.a):airports.indexOf(l.apt);
  s.bounced7=false;s.flap=1;s.brake=true;disengage(s);
