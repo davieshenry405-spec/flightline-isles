@@ -5,7 +5,7 @@
 'use strict';
 const manifest={
   "name": "flightline-isles",
-  "version": "2.1.3",
+  "version": "2.1.4",
   "private": true,
   "scripts": {
     "start": "node flightline.cjs",
@@ -61,7 +61,7 @@ const http=createServer((req,res)=>{
  const path=req.url.split('?')[0];
  res.setHeader('X-Content-Type-Options','nosniff');
  res.setHeader('Referrer-Policy','no-referrer');
- if(path==='/download/Flightline-2.1.3.html'||path==='/download/Flightline-7.1.html'||path==='/download/Flightline-7.1.webp'||path==='/download/Flightline-7.0.html'||path==='/download/Flightline-7.0.webp'||path==='/download/Flightline-6.1.html'||path==='/download/Flightline-6.1.webp'||path==='/download/Flightline-6.0.html'||path==='/download/Flightline-6.0.webp'||path==='/download/Flightline-5.0.2.html'||path==='/download/Flightline-5.0.2.webp'||path==='/download/Flightline-5.0.1.html'||path==='/download/Flightline-5.0.1.webp'||path==='/download/Flightline-5.0.html'||path==='/download/Flightline-5.0.webp'||path==='/download/Flightline-4.1.html'||path==='/download/Flightline-4.1.webp'||path==='/download/Flightline-4.0.html'||path==='/download/Flightline-4.0.webp'||path==='/download/Flightline-3.2.html'||path==='/download/Flightline-3.2.webp'||path==='/download/Flightline-3.1.html'||path==='/download/Flightline-3.1.webp'){
+ if(path==='/download/Flightline-2.1.4.html'||path==='/download/Flightline-7.1.html'||path==='/download/Flightline-7.1.webp'||path==='/download/Flightline-7.0.html'||path==='/download/Flightline-7.0.webp'||path==='/download/Flightline-6.1.html'||path==='/download/Flightline-6.1.webp'||path==='/download/Flightline-6.0.html'||path==='/download/Flightline-6.0.webp'||path==='/download/Flightline-5.0.2.html'||path==='/download/Flightline-5.0.2.webp'||path==='/download/Flightline-5.0.1.html'||path==='/download/Flightline-5.0.1.webp'||path==='/download/Flightline-5.0.html'||path==='/download/Flightline-5.0.webp'||path==='/download/Flightline-4.1.html'||path==='/download/Flightline-4.1.webp'||path==='/download/Flightline-4.0.html'||path==='/download/Flightline-4.0.webp'||path==='/download/Flightline-3.2.html'||path==='/download/Flightline-3.2.webp'||path==='/download/Flightline-3.1.html'||path==='/download/Flightline-3.1.webp'){
   const art=path.endsWith('.webp'),file=art?artwork:html;
   res.writeHead(200,{'Content-Type':art?'image/webp':'text/html; charset=utf-8','Content-Disposition':'attachment; filename="'+path.split('/').pop()+'"','Content-Length':file.length});
   res.end(req.method==='HEAD'?null:file);return
@@ -94,7 +94,7 @@ const flights12=new Set();
 let serial12=0;
 // Public session stores aliases and score summaries only. All credit here is for this build.
 const stats20=new Map(),repeat20=new Map(),hangar20=new Set();
-const specs20={"56":[135000,0,0,0,0,0,0,0],"57":[108000,0,0,0,0,0,0,0],"0":[795000,3,4,180,0,0,0,0],"1":[20000,2,1,3,0,0,0,0],"2":[95000,0,0,0,0,0,0,0],"3":[6600000,5,4,416,0,0,0,0],"4":[68000,0,0,0,0,0,0,0],"5":[2800000,2,7,16,0,0,0,0],"6":[535000,4,2,19,0,0,0,0],"7":[69000,2,1,3,0,0,0,0],"8":[445000,4,3,68,0,0,0,0],"9":[3490000,4,4,290,0,0,0,0],"10":[840000,0,0,0,3600,1200,2,16],"11":[1180000,0,0,0,3000,510,2,12],"12":[1320000,0,0,0,3000,900,4,12],"13":[2250000,5,0,0,0,0,0,0],"14":[1740000,0,0,0,2850,240,4,16],"15":[1110000,0,0,0,2250,330,2,10],"16":[119000,0,0,0,1350,900,0,0],"17":[1350000,0,0,0,3000,570,4,14],"18":[1850000,0,0,0,3300,480,4,18],"19":[116000,0,0,0,1050,540,0,0],"20":[0,1,0,0,0,0,0,0],"21":[145000,3,2,5,0,0,0,0],"23":[370000,3,2,8,0,0,0,0],"24":[965000,3,4,174,0,0,0,0],"25":[1200000,3,4,220,0,0,0,0],"26":[5300000,5,4,368,0,0,0,0],"27":[9750000,5,4,525,0,0,0,0],"28":[1510000,4,4,200,0,0,0,0],"29":[620000,4,3,78,0,0,0,0],"30":[705000,3,3,100,0,0,0,0],"31":[1860000,2,5,8,0,0,0,0],"32":[4300000,2,7,17,0,0,0,0],"33":[305000,3,2,28,0,0,0,0],"34":[12500000,0,4,100,0,0,0,0],"35":[0,0,0,0,900,450,0,0],"36":[122000,0,0,0,1440,960,0,0],"37":[117000,0,0,0,1650,1200,0,0],"38":[112000,0,0,0,1260,870,0,0],"39":[103000,0,0,0,960,420,0,0],"40":[105000,0,0,0,990,390,0,0],"41":[102000,0,0,0,1080,630,0,0],"42":[127000,0,0,0,1440,690,0,0],"43":[1490000,0,0,0,2040,300,4,16],"44":[1450000,0,0,0,1860,300,4,14],"45":[1130000,0,0,0,1800,300,2,10],"46":[1390000,0,0,0,3000,675,4,12],"47":[635000,0,0,0,1860,540,2,8],"48":[415000,0,0,0,1200,240,0,6],"49":[1300000,0,0,0,1800,300,4,14],"52":[1750000,2,2,6,0,0,0,0],"53":[7950000,4,2,28,0,0,0,0],"54":[2950000,4,2,28,0,0,0,0],"58":[44000,2,1,3,0,0,0,0],"59":[103000,2,1,3,0,0,0,0],"60":[192000,3,2,5,0,0,0,0],"61":[245000,3,2,5,0,0,0,0]};
+const specs20={"56":[135000,0,0,0,0,0,0,0],"57":[108000,0,0,0,0,0,0,0],"0":[795000,3,4,180,0,0,0,0],"1":[20000,2,1,3,0,0,0,0],"2":[95000,0,0,0,0,0,0,0],"3":[6600000,5,4,416,0,0,0,0],"4":[68000,0,0,0,0,0,0,0],"5":[2800000,2,7,16,0,0,0,0],"6":[535000,4,2,19,0,0,0,0],"7":[69000,2,1,3,0,0,0,0],"8":[445000,4,3,68,0,0,0,0],"9":[3490000,4,4,290,0,0,0,0],"10":[840000,0,0,0,3600,1620,2,16],"11":[1180000,0,0,0,3000,690,2,12],"12":[1320000,0,0,0,3000,1220,4,12],"13":[2250000,5,0,0,0,0,0,0],"14":[1740000,0,0,0,2850,330,4,16],"15":[1110000,0,0,0,2250,450,2,10],"16":[119000,0,0,0,1350,1220,0,0],"17":[1350000,0,0,0,3000,770,4,14],"18":[1850000,0,0,0,3300,650,4,18],"19":[116000,0,0,0,1050,730,0,0],"20":[0,1,0,0,0,0,0,0],"21":[145000,3,2,5,0,0,0,0],"23":[370000,3,2,8,0,0,0,0],"24":[965000,3,4,174,0,0,0,0],"25":[1200000,3,4,220,0,0,0,0],"26":[5300000,5,4,368,0,0,0,0],"27":[9750000,5,4,525,0,0,0,0],"28":[1510000,4,4,200,0,0,0,0],"29":[620000,4,3,78,0,0,0,0],"30":[705000,3,3,100,0,0,0,0],"31":[1860000,2,5,8,0,0,0,0],"32":[4300000,2,7,17,0,0,0,0],"33":[305000,3,2,28,0,0,0,0],"34":[12500000,0,4,100,0,0,0,0],"35":[0,0,0,0,900,610,0,0],"36":[122000,0,0,0,1440,1300,0,0],"37":[117000,0,0,0,1650,1620,0,0],"38":[112000,0,0,0,1260,1180,0,0],"39":[103000,0,0,0,960,570,0,0],"40":[105000,0,0,0,990,530,0,0],"41":[102000,0,0,0,1080,860,0,0],"42":[127000,0,0,0,1440,940,0,0],"43":[1490000,0,0,0,2040,410,4,16],"44":[1450000,0,0,0,1860,410,4,14],"45":[1130000,0,0,0,1800,410,2,10],"46":[1390000,0,0,0,3000,920,4,12],"47":[635000,0,0,0,1860,730,2,8],"48":[415000,0,0,0,1200,330,0,6],"49":[1300000,0,0,0,1800,410,4,14],"52":[1750000,2,2,6,0,0,0,0],"53":[7950000,4,2,28,0,0,0,0],"54":[2950000,4,2,28,0,0,0,0],"58":[44000,2,1,3,0,0,0,0],"59":[103000,2,1,3,0,0,0,0],"60":[192000,3,2,5,0,0,0,0],"61":[245000,3,2,5,0,0,0,0]};
 // Only the Arcade holds the signing key. Seat numbers remain local to this server.
 const key213=crypto.createPublicKey({key:Buffer.concat([Buffer.from('302a300506032b6570032100','hex'),Buffer.from('9wXooRXMzSb/0fAZi5FaOO6tgNkigUFVptQfZ1Xc1Z8=','base64')]),type:'spki',format:'der'});
 const moderation213=new Map();
@@ -122,7 +122,7 @@ function identity213(s,token){
  if(prev?.ban&&p.rev<=prev.rev)return s.close(4003,'Access removed');
  if(s.uid213&&p.uid!==s.uid213)return;
  const changed=s.name213!==p.name;
- s.uid213=p.uid;s.name213=p.name;s.until213=p.exp;
+ s.tier214=p.tier214;s.uid213=p.uid;s.name213=p.name;s.until213=p.exp;
  if(changed)crew213()
 }
 function same20(a,b){return a.lane===b.lane}
@@ -131,14 +131,14 @@ function flightInfo20(s,data){
  if(data.season!==211||!/^FL-[A-Z0-9]{6}$/.test(data.tag)||!Array.isArray(data.stats)||data.stats.length!==4||!data.stats.every(x=>Number.isSafeInteger(x)&&x>=0&&x<1e12))return;
  if(!s.pilot||!s.packet&&s.pilot===data.tag){s.pilot=data.tag;s.lane=data.lane==='jet'?'jet':'prop';s.perk=Number.isInteger(data.perk)?data.perk&7:0}
  if(s.pilot!==data.tag||s.reported&&Date.now()-s.reported<4500)return;
- s.reported=Date.now();stats20.set(s.uid213?'user'+s.uid213:s.pilot,[s.name213||'FL'+String(s.id).padStart(3,'0'),...data.stats]);
+ s.local214=data.tier214;s.reported=Date.now();stats20.set(s.uid213?'user'+s.uid213:s.pilot,[s.name213||'FL'+String(s.id).padStart(3,'0'),...data.stats]);
  if(stats20.size>350)stats20.delete(stats20.keys().next().value);
  info(s,{ranked20:[...stats20.values()]})
 }
 function isGun20(s){const d=specs20[s.packet?.[1]];return d&&d[4]&&s.lane===(d[7]?'jet':'prop')}
 function supply20(s){
  const d=specs20[s.packet[1]],m=s.match;
- m.hp=5;m.holes=[];m.ammo=Math.round(d[5]*(s.perk&2?1.15:1));m.ir=s.perk&4?d[6]:0;m.flares=d[7];m.flared=0;m.next=0;m.cool12=0;m.hits=new Map()
+ m.hp=100;m.holes=[];m.ammo=Math.round(d[5]*(s.perk&2?1.15:1));m.ir=s.perk&4?d[6]:0;m.flares=d[7];m.flared=0;m.next=0;m.cool12=0;m.hits=new Map()
 }
 function zone20(s,now){
  const m=s.match;
@@ -149,9 +149,15 @@ function zone20(s,now){
  if(!m.dock)m.dock=now;
  if(!m.full&&now-m.dock>11600){supply20(s);m.full=true;info(s,{serviced20:true});stateFor(s)}
 }
+const awards214=[21000,47000,74500,111000,158000,16000,37000,59000,88000,124000,191000,250000];
+function bounty214(s){
+ const i=s.uid213?s.tier214:s.local214;
+ return (Number.isInteger(i)&&awards214[i])||awards214[0]
+}
 function reward20(s,p,now){
  const m=p.match,jet=s.lane==='jet';
- const key=s.pilot+'_'+p.pilot;
+ const key=(s.uid213||s.pilot)+'_'+(p.uid213||p.pilot);
+ if(s.uid213&&s.uid213===p.uid213)return;
  if(!s.pilot||!p.pilot||s.pilot===p.pilot)return;
  const prev=(repeat20.get(key)||[]).filter(t=>now-t<300000);
  const rate=prev.length===0?1:prev.length===1?.5:0;
@@ -160,11 +166,11 @@ function reward20(s,p,now){
  if(entry.n<5&&now-entry.last>=2000){pay=jet?250:150;entry.n++;entry.last=now}
  m.hits.set(s,entry);
  if(!m.hp){
-  pay+=jet?6500:3200;
-  if(rate)for(const [q,r] of m.hits)if(q!==s&&r.total&&room.has(q))info(q,{award20:jet?1500:800,assist:true});
+  pay=bounty214(s);
+  if(rate)for(const [q,r] of m.hits)if(q!==s&&r.total&&room.has(q))info(q,{award20:Math.round(.1*rate*bounty214(q)),assist:true});
   repeat20.set(key,[...prev.slice(-1),now]);if(repeat20.size>1800)repeat20.delete(repeat20.keys().next().value)
  }
- if(pay&&rate)info(s,{award20:Math.round(pay*rate),down20:!m.hp})
+ if(pay&&rate||!m.hp)info(s,{award20:Math.round(pay*rate),down20:!m.hp})
 }
 
 function valid12(s,now){
@@ -173,7 +179,7 @@ function valid12(s,now){
 function impact12(s,p,zone,now,heavy=false){
  const m=p.match;
  m.lock=now+30000;
- m.hp=Math.max(0,m.hp-(heavy?2:1));
+ m.hp=Math.max(0,m.hp-(heavy?18:4));
  (m.holes??=[]).push(zone);
  reward20(s,p,now);if(!m.hp)s.match.score++;
  stateFor(p)
@@ -245,15 +251,23 @@ function battle(s,b,now){
   let dx=p.x-s.x,dy=p.y-s.y,dz=p.z-s.z;
   let z=dx*aim[0]+dy*aim[1]+dz*aim[2];
   if(z<8||z>=range)continue;
-  if(dx*dx+dy*dy+dz*dz-z*z<(15+.047*z)**2){chosen=p;range=z}
+  if(dx*dx+dy*dy+dz*dz-z*z<(9+.024*z)**2){chosen=p;range=z}
  }
  let hit=chosen?.id||0;
  if(chosen){
   const p=chosen,y=p.packet.readInt16LE(12)/10000,b=p.packet.readInt16LE(16)/10000;
   const x=s.x+aim[0]*range-p.x,z=s.z+aim[2]*range-p.z,v=s.y+aim[1]*range-p.y;
-  const span=Math.max(-.97,Math.min(.97,((x*Math.cos(y)+z*Math.sin(y))*Math.cos(b)-v*Math.sin(b))/(15+.047*range)));
-  const end=Math.abs(span)>.16?0:Math.cos(h-y)>.5?.37:Math.cos(h-y)<-.5?-.32:0;
-  impact12(s,p,[+span.toFixed(3),end,0],now)
+  const pitch=p.packet.readInt16LE(14)/10000;
+  const f=x*Math.sin(y)-z*Math.cos(y),up=v*Math.cos(pitch)-f*Math.sin(pitch);
+  const span=Math.max(-.97,Math.min(.97,((x*Math.cos(y)+z*Math.sin(y))*Math.cos(b)-up*Math.sin(b))/(9+.024*range)));
+  const facing=Math.cos(h-y)*Math.cos(t)*Math.cos(pitch)+Math.sin(t)*Math.sin(pitch);
+  const aft=facing>.42,front=facing<-.42;
+  // Centreline bursts can penetrate to the engine. Tail, engine and fuselage are separate loads.
+  const turbine=!!specs20[p.packet[1]]?.[7];
+  const axial=turbine?.31:-.31;
+  const penetration=p.match.holes.length%3===1;
+  const end=Math.abs(span)>.16?0:((turbine?aft:front)||penetration)?axial:aft?.395:0;
+  impact12(s,p,[+span.toFixed(3),end,0,end===axial?1:0],now)
  }
  route20(s,{pulse:s.id,hit,range:Math.round(range),down:!!chosen&&chosen.match.hp===0});
  if(chosen&&!chosen.match.hp)stateFor(s)
@@ -335,14 +349,14 @@ function sendWorld(){
 ws.on('connection',s=>{
  if(room.size>=20){s.close(4001,'Airspace full');return}
  let id=1;while([...room].some(p=>p.id===id))id++;
- s.match={active:false,hp:5,score:0,lock:0,next:0};s.id=id;s.last=Date.now();s.bucket=Date.now();s.count=0;room.add(s);
+ s.match={active:false,hp:100,score:0,lock:0,next:0};s.id=id;s.last=Date.now();s.bucket=Date.now();s.count=0;room.add(s);
  s.send(JSON.stringify({id}));crew213()
  if(!loop)loop=setInterval(sendWorld,50);
  s.on('error',()=>s.terminate());
  s.on('close',()=>{
    for(const f of flights12)if(f.s===s||f.p===s){flights12.delete(f);broadcast({end12:f.id,by:f.s.id,target:f.p.id})}
    uncouple(s);if(s.ticket&&s.match.active){
-    if(s.match.hp<=0){s.match.hp=5;s.match.holes=[];s.match.ir=2;s.match.flares=6;s.match.next=Date.now()+1800}
+    if(s.match.hp<=0){s.match.hp=100;s.match.holes=[];s.match.ir=2;s.match.flares=6;s.match.next=Date.now()+1800}
     if(returns.size>=100)returns.delete(returns.keys().next().value);
     returns.set(s.ticket,{match:s.match,expires:Date.now()+31000})
    }
@@ -924,7 +938,7 @@ const artwork=Buffer.from([
 'atMIZ5JxRXhHX/VoFjWrpgyTrKb427ZDum8/FEEqWOMoenhTfaUeeCz9z/2F7MwKE3F11nX0z3yMT5BhnJ6inkxCL0NIz2FEpxcI8pd7Sa5FIaVtjV85GUTiNSOs6tsxZwwcqSf2cW0GDoa535x4GEUfS/5Siw3fKbX6EeuDDIJVIaq9n/6SI5P2ZrD/Lmag7w/HcZLgd7PJC/0BBD7iVR7J21/CB3EskCyQc04j7yRvijDj4u4eXYl0C8vsD5E0T2iJOeUUhlG1p9T/iLOajoztyNdWcJJnnN24jgMeyhBRpeHsRB+7GwpwO/3YDnOedtEEuyf+jiBISwAA'
 ].join(''),'base64');
 
-function page(){return String.raw`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>Flightline • Meridian Isles • 2.1.3</title>
+function page(){return String.raw`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>Flightline • Meridian Isles • 2.1.4</title>
 <style>
 @font-face{font-family:Barlow;src:url(data:font/woff2;base64,BARLOWFONT);font-weight:700}
 @font-face{font-family:Manrope;src:url(data:font/woff2;base64,MANROPEFONT);font-weight:200 800}
@@ -1547,7 +1561,7 @@ h1{font-size:clamp(41px,min(8.25vw,13vh),164px);letter-spacing:-.008em;line-heig
 <body>
 <div id="loading201"><strong>FLIGHTLINE</strong><i></i><small>Preparing the airfield</small></div><canvas id="view"></canvas><canvas id="hud" hidden></canvas>
 <div id="home" class="screen" hidden>
-<div class="top"><div class="brand"><svg viewBox="0 0 57 30"><path d="M0 2h53L40 9H7zm10 10h28l-12 7H17z"/><path fill="#ff5929" d="M20 22h13l-7 6z"/></svg>FLIGHTLINE<small style="font:600 10px Manrope,sans-serif;color:#ffd2a4;letter-spacing:.09em">2.1.3</small></div>
+<div class="top"><div class="brand"><svg viewBox="0 0 57 30"><path d="M0 2h53L40 9H7zm10 10h28l-12 7H17z"/><path fill="#ff5929" d="M20 22h13l-7 6z"/></svg>FLIGHTLINE<small style="font:600 10px Manrope,sans-serif;color:#ffd2a4;letter-spacing:.09em">2.1.4</small></div>
 <div class="row controls"><button class="mode" id="mode">Solo</button><button class="tool" id="weather7">Auto wind</button><button class="tool" id="walk20">Walk</button><button class="tool" id="inspect8" title="Inspect aircraft · I / Esc to exit">Inspect</button><button class="tool" id="sound">Sound off</button><button class="tool" id="graphics12">Display</button><button class="tool" id="help">Controls</button></div></div>
 <section id="selection"><div class="eyebrow" id="class"></div><h1 id="name"></h1><div id="stats"></div>
 <div class="row controls"><button class="prev" aria-label="Previous aircraft">‹</button><span id="count"></span><button class="next" aria-label="Next aircraft">›</button><button id="choose">Airport</button><button id="wallet" aria-label="Career score and quests"></button></div>
@@ -1586,7 +1600,7 @@ h1{font-size:clamp(41px,min(8.25vw,13vh),164px);letter-spacing:-.008em;line-heig
 <div id="descent207" hidden><section><b id="phase207">Freefall</b><div><strong id="height207">0</strong><small>ft AGL</small></div><div><strong id="speed207">0</strong><small>ft/min</small></div><button id="pull207">E &nbsp; Deploy chute</button></section><div id="diveInfo207"></div></div>
 <div id="ground201" hidden>
  <div class="head201">
-  <div class="brand"><svg viewBox="0 0 57 30"><path d="M0 2h53L40 9H7zm10 10h28l-12 7H17z"/><path fill="#ff5929" d="M20 22h13l-7 6z"/></svg>FLIGHTLINE <small>2.1.3</small></div>
+  <div class="brand"><svg viewBox="0 0 57 30"><path d="M0 2h53L40 9H7zm10 10h28l-12 7H17z"/><path fill="#ff5929" d="M20 22h13l-7 6z"/></svg>FLIGHTLINE <small>2.1.4</small></div>
   <div class="nav201"><button id="hudShop201"><span id="cash201"></span> Aircraft shop</button><button id="sound201"></button><button id="groundSettings" aria-label="Settings"><svg viewBox="0 0 24 24"><path d="M3 6h8m4 0h6M3 18h4m4 0h10"/><circle cx="13" cy="6" r="2.5"/><circle cx="9" cy="18" r="2.5"/></svg></button></div>
  </div>
  <div class="strip201">
@@ -4091,7 +4105,7 @@ function metrics123(s){
  const peri=h*h/mu123/(1+ecc)-earth123,apo=e<0?-mu123/(2*e)*(1+ecc)-earth123:Infinity;
  return {peri,apo,vt,vc:Math.sqrt(mu123/r),bound:e<0&&peri>=100000}
 }
-// Flightline 2.1.3 · game heat scale. Flux follows sqrt(relative density) * airspeed^3.
+// Flightline 2.1.4 · game heat scale. Flux follows sqrt(relative density) * airspeed^3.
 // Surface heating responds faster than the underlying structure can cool.
 function thermal124(s,p,dt){
  const heat=s.heat124||0;
@@ -4440,6 +4454,41 @@ function exhaust20(obj,p){
  }
 }
 
+// Stations are fractions of total span. Fit each muzzle to the actual leading skin of the mesh.
+const stations214={
+ 10:[-.009],11:[-.094],12:[.113],14:[-.101],15:[-.061,.061],17:[0],18:[.108],
+ 16:[.191,.209,.227],19:[.166,.251],35:[.184,.201,.218,.235],36:[.215,.234,.253],37:[.176,.194,.212,.23],38:[.21,.229,.248],39:[.165,.195],40:[0],41:[.184,.205,.226],42:[.194,.215],
+ 43:[.09],44:[.095],45:[-.096],46:[-.045],47:[-.026,.026],48:[0],49:[.114]
+};
+function fitGuns214(obj,p){
+ const slots=stations214[p.id];if(!slots)return;
+ const all=slots.flatMap(x=>x&&([16,19].includes(p.id)||p.id>=35&&p.id<=42)?[-x,x]:[x]);
+ const ports=obj.userData.ports214=[],sc=obj.scale;
+ const parts=obj.children.filter(m=>m.isMesh&&!['gear','prop','burn7','glass'].includes(m.name));
+ for(const m of parts)m.updateMatrix();
+ for(const u of all){
+  const x=u*p.B;let z=Infinity,y=0;
+  for(const m of parts){
+   const g=m.geometry,pos=g.attributes.position;if(!pos?.count)continue;
+   const idx=g.index?.array,n=idx?.length??pos.count;
+   const a=V(),b=V();
+   for(let i=0;i<n;i+=3)for(let j=0;j<3;j++){
+    const k=i+j,l=i+(j+1)%3;
+    a.fromBufferAttribute(pos,idx?idx[k]:k).applyMatrix4(m.matrix).multiply(sc);
+    b.fromBufferAttribute(pos,idx?idx[l]:l).applyMatrix4(m.matrix).multiply(sc);
+    if((a.x>x)===(b.x>x))continue;
+    const t=(x-a.x)/(b.x-a.x),v=mix(a.z,b.z,t);
+    if(v<z){z=v;y=mix(a.y,b.y,t)}
+   }
+  }
+  if(!Number.isFinite(z))continue;
+  const r=p.id===10?.086:p.jet?.048:.033;
+  const ext=([19,42,10].includes(p.id)?5:1.75)*r;
+  const g=new T.CylinderGeometry(r*.87,r,ext+.18,9).rotateX(Math.PI/2).translate(x,y,z+.09-ext/2).scale(1/sc.x,1/sc.y,1/sc.z);
+  const tube=new T.Mesh(g,new T.MeshStandardMaterial({color:0x282c2f,roughness:.56,metalness:.4}));
+  tube.name='barrel214';obj.add(tube);ports.push([x,y,z-ext])
+ }
+}
 function model(id){
  if(planes.has(id)){
 	const entry=planes.get(id);planes.delete(id);planes.set(id,entry);return entry.clone()
@@ -4484,7 +4533,7 @@ function model(id){
  }
  template.userData.gearH=-Math.min(...floor7(template.userData.rake||0));
  template.userData.levelGear=-floor7(0)[0];
- attach7(template,p);exhaust20(template,p);planes.set(id,template);return template.clone()
+ fitGuns214(template,p);attach7(template,p);exhaust20(template,p);planes.set(id,template);return template.clone()
 }
 // Two purpose-built sport airframes in metres, with separate radial and flat cowls.
 function sport204(p){
@@ -6944,9 +6993,10 @@ function tank122(s,p){
 }
 function burn122(s,p,dt){
  if(p.id===55)return;
+ if(s.bulletEngine12===0){s.flow122=0;return}
  if(!s.real122){if(p.id===51)s.fuel7=90;return}
  const [cap,cruise]=tanks122[p.id];
- const power=s.reverse?s.reversePower:s.engine;
+ const power=(s.reverse?s.reversePower:s.engine)*(s.bulletEngine12??1);
  const rate=p.id===51?power:((p.jet?.146:.098)+(p.jet?1.53:1.28)*Math.pow(clamp(power,0,1),p.jet?1.6:1.16))*(1+2.74*(s.reheat||0))*(1-(p.jet?.32:.135)*smooth(0,12200,s.y));
  s.flow122=cruise*rate;
  const prior=s.left122;
@@ -7015,11 +7065,11 @@ function shapePeer8(o,bits){
  if((o.broken||0)===bits)return;
  clearPeer8(o);o.cuts??=new Map();o.broken=bits;
  if(bits>=256){
-	const n=bits-256,a=n%6,b=Math.floor(n/6)%6;
+	const n=bits-256,a=n%6,b=Math.floor(n/6)%6;o.port=a;o.starboard=b;
 	if(a)cut8('port',a,o);if(b)cut8('starboard',b,o);
 	if(n>=36)cut8(n>=72?'tail':'wheel',1,o);return
  }
- if(bits&3)cut8('port',[0,2,3,5][bits&3],o);
+ o.port=o.starboard=0;if(bits&3)cut8('port',[0,2,3,5][bits&3],o);
  if(bits&12)cut8('starboard',[0,2,3,5][(bits>>2)&3],o);
  if(bits&32)cut8('tail',1,o);else if(bits&16)cut8('wheel',1,o)
 }
@@ -7320,6 +7370,7 @@ function physics(s,p,u,dt){
  const left8=capacity8[s.port||0],right8=capacity8[s.starboard||0],lost=2-left8-right8;
  if(s.tail||lost){disengage(s);s.pitchTrim=null;if(s.tail){s.pitchTrim=null;s.trim=0;s.pedal=0}}
  if(s.tail)u={...u,pitch:0,rudder:0};
+ else if(s.link214<1)u={...u,pitch:u.pitch*s.link214,rudder:u.rudder*s.link214};
  const before=s.y,fine=(shortThrow||has('ShiftLeft')||has('ShiftRight'))?.43:1;
  s.elapsed+=dt;
  // Weight the first fraction of a digital press for precise changes in attitude.
@@ -7349,7 +7400,7 @@ function physics(s,p,u,dt){
  const rho=density7(s.y),rootRho=Math.sqrt(rho);
  const weather=s.wind11=wind7(s);
  s.headWind=-weather.x*Math.sin(s.head)+weather.z*Math.cos(s.head);
- s.reheat=lag(s.reheat||0,reheat7(p)&&s.boost&&s.engine>.83&&!s.reverse?1:0,3.28,dt);
+ s.reheat=lag(s.reheat||0,reheat7(p)&&s.boost&&s.engine*(s.bulletEngine12??1)>.83&&!s.reverse?1:0,3.28,dt);
  s.special7=lag(s.special7||0,s.specialOn?1:0,1.12,dt);
  if(s.drop121?.time<1.65){s.engine=0;u={...u,bank:0,pitch:0,rudder:0}}
  burn122(s,p,dt);
@@ -7366,7 +7417,7 @@ function physics(s,p,u,dt){
  if(!lost&&!s.tail)flightDirector(s,p,u,dt);
  const reverseFactor=s.ground?.73:.59;
  const thrustScale=p.id===51?1+.69*(1-(s.fuel7??90)/90):Math.pow(rho,p.id===52?.52:p.fast?.642:p.jet?.706:.953);
- const a=p.thrust*thrustScale*(s.drive11??1)*(s.bulletEngine12??1)*(1-.45*(s.damageHeat124||0))*(1+.568*s.reheat)*(s.reverse?-reverseFactor*s.reversePower:s.engine*(1-.085*Math.max(0,(s.damage||0)-1)))-dragForce(s,p)-9.81*Math.sin(s.ground?0:s.path);
+ const a=p.thrust*thrustScale*(s.drive11??1)*(s.bulletEngine12??1)*(1-.45*(s.damageHeat124||0))*(1+.568*s.reheat)*(s.reverse?-reverseFactor*s.reversePower:s.engine)-dragForce(s,p)-9.81*Math.sin(s.ground?0:s.path);
  const extraDrag=(.82*(s.damageHeat124||0)+(1-(s.drive11??1))*.56+lost*.99+(s.tail?.731:0)+(s.wheel?.086:0))*clamp((s.speed/vmin)**2,0,12);
  s.speed=Math.max(0,s.speed+dt*(a-extraDrag));
  if(s.ground&&s.brake&&s.speed<.85)s.speed=0;
@@ -7417,7 +7468,7 @@ function physics(s,p,u,dt){
 	 let upright=Math.cos(s.bank),tilt=Math.sin(s.bank);
 	 s.stall=s.speed<vmin*(.96+.09*tilt*tilt);
 	 const control=p.aerobatic?upright:1;
-	 const glideLoss=clamp((.33-s.engine)*.35,0,.09)*smooth(1.28,1,s.speed/vmin);
+	 const glideLoss=clamp((.33-s.engine*(s.bulletEngine12??1))*.35,0,.09)*smooth(1.28,1,s.speed/vmin);
 	 let neutral=s.ap?holdPath(s,p)+.026*tilt*tilt:s.trim-glideLoss;
 	 // Positive climb after rotation until 1,200 ft above the field or pilot override.
 	 if(s.trim>0){
@@ -7653,7 +7704,9 @@ function freeFlight(s,p,u,dt,vmin,rate,response,authority,fine){
  const command=u.bank*p.rollSpeed*rate*fine*clamp(authority,.24,1)*(1-.72*sep);
  const bias8=capacity8[s.port||0]-capacity8[s.starboard||0];
  const authority8=.5*(aileron11[s.port||0]+aileron11[s.starboard||0]);
- let roll=command*authority8+clamp(diff*1.14*pressure,-2.91,2.91)*(bias8?1:0)+bias8*.298+sep*stiff*(diff*.49+autorotate*1.078);
+ // Missing span creates a rolling moment, opposed by aileron and rudder.
+ const imbalance214=bias8*clamp(.48+.19*pressure,.44,1.16);
+ let roll=command*authority8+imbalance214+(bias8?pedal*.235*clamp(authority,.18,1):0)+sep*stiff*(diff*.49+autorotate*1.078);
  s.rollRate=lag(s.rollRate,roll,(u.bank?8.3:13.7)*response,dt);
  const maxRate=Math.min(p.pitchSpeed*rate*clamp(authority,.22,1),(p.fast?8.4:p.aerobatic?6.4:2.65)*g/v);
  let demand=stick*maxRate*(1-.68*sep);
@@ -7676,11 +7729,11 @@ function freeFlight(s,p,u,dt,vmin,rate,response,authority,fine){
  yaw=mix(yaw,fin9+autorotate*stiff*1.12,slipRegime);
  // Propwash over the rudder still gives the four display aircraft yaw authority on an upline.
  if(displayPlanes204.includes(p.id)&&!s.tail){
-  const wash=s.engine*(1-smooth(.75,1.72,v/vmin))*smooth(.53,1.21,Math.abs(s.pitch));
+  const wash=s.engine*(s.bulletEngine12??1)*(1-smooth(.75,1.72,v/vmin))*smooth(.53,1.21,Math.abs(s.pitch));
   yaw+=pedal*wash*1.26
  }
  if(s.tail)yaw=beta*.084;
- yaw+=bias8*.319*Math.min(1.55,pressure);
+ yaw+=bias8*.145*Math.min(1.35,pressure);
  s.rBody=lag(s.rBody||0,yaw,6.7,dt);
  let omega=V(s.pitchRate,-s.rBody,-s.rollRate),turn=omega.length();
  if(turn>1e-9)q.multiply(new T.Quaternion().setFromAxisAngle(omega.multiplyScalar(1/turn),turn*dt)).normalize();
@@ -7846,7 +7899,7 @@ function ease205(dt){
 function showPlane(dt){
  if(flight&&!drag)ease205(dt);else return205=null;
  const tall=W/H<.8,size=Math.max(P.B,P.L)*(.87+.13*Math.pow(36/Math.max(P.B,P.L),.56)),s=flight?st:null;
- for(const fan of props)turn61(fan,dt,s?(s.reverse?s.reversePower:s.engine):(!inspect8||(flyby9&&!run81))?.659:sound?rev81:null);
+ for(const fan of props)turn61(fan,dt,s?(s.bulletEngine12===0?(s.speed<4?null:0):(s.reverse?s.reversePower:s.engine)*(s.bulletEngine12??1)):(!inspect8||(flyby9&&!run81))?.659:sound?rev81:null);
  gear.visible=!s||s.gearTravel<.99;gear.scale.y=s?(1-s.gearTravel)*(1-s.spring)*(s.damageWheel7?.755:1):1;
  for(let m of plane.children)if(m.userData.axis){
 	const ext=(s?s.flapTravel:0)*.5;
@@ -7957,7 +8010,7 @@ function signal213(proof){
  if(proof&&connection?.readyState===1)connection.send(JSON.stringify({signed213:proof}))
 }
 
-let fight=false,hp=5,score=0,coolUntil=0,nextPulse=0,downBy=0,requestAt=0;
+let fight=false,hp=100,score=0,coolUntil=0,nextPulse=0,downBy=0,requestAt=0;
 const seeker12=id=>[10,11,12,14,15,17,18,43,44,45,46,47,49].includes(id);
 const flare12=id=>seeker12(id)||[13,53,54].includes(id);
 const participants=new Map(),bursts=[],damage12=new Map(),flying12=new Map();
@@ -8044,24 +8097,68 @@ function clearArena(){
  modeUI()
 }
 let ping8=-1;
-const pulseGeometry=new T.CylinderGeometry(.53,.102,1,9);
-const glow8=new T.CylinderGeometry(1.22,.222,1,9);
-const vapor8=[0x42efff,0xffa94a,0xff4e39].map(color=>new T.MeshBasicMaterial({color,transparent:true,opacity:.24,blending:T.AdditiveBlending,depthWrite:false}));
-const trails=[0x6ffaff,0xffaa4e,0xff5c40].map(c=>new T.MeshBasicMaterial({color:c,transparent:true,opacity:.93,depthWrite:false}));
+const tracer214=new T.CylinderGeometry(.029,.012,1,5);
+const brass214=new T.MeshBasicMaterial({color:0xffda93,transparent:true,opacity:.84,depthWrite:false});
+const shotSamples214=new Map();
+function gunNoise214(p,d){
+ if(!sound||!audio||!impactBus8||d>1350)return;
+ const rpm=catalog20[p.id][4],jet=catalog20[p.id][7]>0,heavy=p.id===10;
+ const count=Math.min(10,Math.max(2,Math.round(rpm/300)));
+ const key=heavy?2:jet?1:0;
+ if(!shotSamples214.has(key)){
+  const rate=audio.sampleRate,b=audio.createBuffer(1,Math.ceil(.23*rate),rate),arr=b.getChannelData(0);
+  let lo=0,last=0;
+  for(let i=0;i<arr.length;i++){
+   const t=i/rate,n=Math.random()*2-1;
+   lo+=.105*(n-lo);
+   const snap=(n-last)*.31*Math.exp(-t*295),boom=Math.sin(6.283*((heavy?54:jet?81:112)*t+.66*(1-Math.exp(-80*t))));
+   arr[i]=Math.tanh(snap+(.46*boom+1.65*lo)*Math.exp(-t*(heavy?25:38))+.34*n*Math.exp(-t*83));
+   last=n
+  }
+  shotSamples214.set(key,b)
+ }
+ const gain=audio.createGain(),lp=audio.createBiquadFilter();
+ lp.frequency.value=11800/(1+d*.011);gain.gain.value=(heavy?.29:.245)/(1+d*.013);
+ lp.connect(gain);gain.connect(impactBus8);
+ let left=count;
+ for(let i=0;i<count;i++){
+  const src=audio.createBufferSource();src.buffer=shotSamples214.get(key);
+  src.playbackRate.value=.94+Math.random()*.12;src.connect(lp);
+  src.onended=()=>{src.disconnect();if(!--left){lp.disconnect();gain.disconnect()}};
+  src.start(audio.currentTime+i*.193/count+Math.min(.25,d/850))
+ }
+}
+function working214(obj,p,s){
+ return (obj.userData.ports214||[]).filter(([x])=>Math.abs(x)*2<=p.B*spans8[s?.[x<0?'port':'starboard']||0])
+}
 function flash(a){
- const mine=a.pulse===self,source=mine?plane:others.get(a.pulse)?.model;
+ const mine=a.pulse===self,o=others.get(a.pulse),source=mine?plane:o?.model;
  if(mine&&a.hit)ping8=clock;
  if(mine){coolUntil=Date.now()+30000;if(a.hit)message(a.down?'Downed '+idTag(a.hit):'Hit · '+idTag(a.hit),.58)}
- if(a.hit===self){coolUntil=Date.now()+30000;message('Hit · '+hp+' shields',.64)}
- if(source){
-	const direction=V(0,0,-1).applyQuaternion(source.quaternion);
-	const kind=mine?P:fleet[others.get(a.pulse).kind],pair=[16,19,35,36,37,38,39,40,41,42].includes(kind.id);
-	for(let side of pair?[-1,1]:[0]){
-	const origin=V(side?side*kind.B*(.148+(kind.id%4)*.038):kind.id===10?.115:0,kind.L*-.018,kind.L*(side?-.061:kind.id===10?-.49:-.38)).applyQuaternion(source.quaternion).add(source.position);
-	const mesh=new T.Mesh(pulseGeometry,trails[mine?0:a.hit===self?2:1]);
-	mesh.add(new T.Mesh(glow8,vapor8[mine?0:a.hit===self?2:1]));
-	mesh.quaternion.setFromUnitVectors(V(0,1,0),direction);scene.add(mesh);
-	bursts.push({start:origin,direction,mesh,age:0,range:a.range})}
+ if(a.hit===self)coolUntil=Date.now()+30000;
+ if(source&&plane){
+  const kind=mine?P:fleet[o.kind],dist=mine?0:source.position.distanceTo(plane.position);
+  const ports=working214(source,kind,mine?st:o);
+  if(!mine&&!o.full&&!ports.length)for(const u of (stations214[kind.id]||[]).slice(0,1)){
+   const pair=!catalog20[kind.id][7]&&u;
+   for(const x of pair?[-u,u]:[u])ports.push([x*kind.B,0,-kind.L*(pair?.155:.27)])
+  }
+  const num=ports.length;
+  gunNoise214(kind,dist);
+  const direction=V(0,0,-1).applyQuaternion(source.quaternion);
+  const ix=source.userData.fire214=((source.userData.fire214||0)+1)%Math.max(num,1);
+  for(let j=0;j<Math.min(2,num);j++){
+   const origin=V(...ports[(ix+j*Math.ceil(num/2))%num]).applyQuaternion(source.quaternion).add(source.position);
+   const radius=kind.id===10?.205:.105;
+   if(dist<520){
+    puff(origin,V().copy(direction).multiplyScalar(5),radius,.057,0xffca74,.92);
+    puff(origin,V(0,1.5,0).addScaledVector(direction,3),radius*1.23,.39,0x93958f,.32)
+   }
+   const mesh=new T.Mesh(tracer214,brass214);
+   const dir=direction.clone().addScaledVector(source.position.clone().sub(origin),1/345).normalize();
+   mesh.quaternion.setFromUnitVectors(V(0,1,0),dir);mesh.position.copy(origin);scene.add(mesh);
+   bursts.push({start:origin,direction:dir,mesh,age:0,range:a.range})
+  }
  }
  if(a.down&&a.hit===self){downBy=a.pulse;impact('Shot down')}
 }
@@ -8074,7 +8171,7 @@ function battleEvent(a){
 		const changed=fight!==a.active;
 		rounds20=a.ammo??rounds20;fight=a.active;hp=a.hp;score=a.score||0;coolUntil=Date.now()+(a.wait||0);
 		ir12=a.ir??2;flares12=a.flares??6;
-		if(a.active){st.damage=5-hp;applyHits12(a.holes||[]);wear(plane,P,st.damage,a.holes)}
+		if(a.active&&st&&flight){st.damage=wear214(hp);applyHits12(a.holes||[]);wear(plane,P,st.damage,a.holes)}
 		if(changed){pin123=0;el123=.25;release12();if(fight){view=0;zoom=1}orbit=0;tilt=.25;message(fight?(ready20()?'Redhaven · Hold Space to fire':'Dogfight on · Unarmed · You can be hit'):'Peaceful mode on',2)}
 		modeUI()
 	 }
@@ -8082,21 +8179,28 @@ function battleEvent(a){
 }
 function battleStep(dt){
  modeUI();
- if(fight&&ready20()&&rounds20>0&&self&&connection?.readyState===1&&has('Space')&&!st.ground&&Date.now()>nextPulse){
+ if(fight&&ready20()&&rounds20>0&&self&&connection?.readyState===1&&has('Space')&&!st.ground&&working214(plane,P,st).length&&Date.now()>nextPulse){
 	 nextPulse=Date.now()+(db20.perks[P.id]&1?191:201);connection.send(Uint8Array.of(3))
  }
  for(let i=bursts.length-1;i>=0;i--){
 	 let b=bursts[i];b.age+=dt;
-	 if(b.age>.34){scene.remove(b.mesh);bursts.splice(i,1);continue}
-	 let u=Math.min(1,b.age/.34),start=b.range*u,len=Math.min(b.range*.19,84);
-	 b.mesh.position.copy(b.start).addScaledVector(b.direction,start+len*.5);let width=(.953+u)*(1-smooth(.66,1,u));b.mesh.scale.set(width,len,width)
+	 const tip=b.age*930;
+  if(tip>=b.range||tip>760){scene.remove(b.mesh);bursts.splice(i,1);continue}
+  const len=Math.min(tip,2.6);
+  b.mesh.position.copy(b.start).addScaledVector(b.direction,tip-len*.5);
+  b.mesh.scale.set(1,len,1)
  }
 }
 function battleHUD(){
  if(!fight||!self)return;
  const xx=W*.98-117,yy=(W<=520?H*.08+70:W<=790?H*.02+71:H*.03+87);
  panel(xx,yy-10,117,21,glass,3);
- for(let j=0;j<5;j++)panel(xx+7+j*14,yy-3,11,6,j<hp?mint:'#556371',1);
+ panel(xx+7,yy-3,67,6,'#465561',1);
+ if(hp>0)panel(xx+7,yy-3,67*hp/100,6,hp>50?mint:hp>24?'#ffbe67':'#ff6543',1);
+ if(hp<100){
+  panel(xx,yy+13,117,22,glass,3);
+  text('HULL '+hp+'  ENG '+Math.round(100*(st.bulletEngine12??1)),xx+58,yy+24,10,white)
+ }
  text('× '+score,xx+95,yy,11,white);
  ordnance12();
  if(st.ground)return;
@@ -8260,7 +8364,7 @@ function connect(){
     if(a.ranked20){ranked20=a.ranked20;return}
     if(a.rounds20!=null){rounds20=a.rounds20;return}
     if(a.serviced20){if(flight)repair20();return}
-    if(a.award20){if(a.down20){db20.kills++;db20.wins[P.id]=(db20.wins[P.id]||0)+1}credit(a.award20,a.down20?'Victory':a.assist?'Assist':'Hit');return}
+    if(a.award20||a.down20){if(a.down20){db20.kills++;db20.wins[P.id]=(db20.wins[P.id]||0)+1}credit(a.award20,a.down20?'Victory':a.assist?'Assist':'Hit');return}
 if(a.radio102||a.notice102){row102(a);return}
 		if(a.left){muted102.delete(a.left);for(const b of log102.querySelectorAll('button'))if(+b.dataset.pilot===a.left)b.remove()}
 		if(a.tow!==undefined){link7(a.tow);return}if(a.id){self=a.id;report20();lastSent=clock-1;roomFull=false;if(flight){c.send(ticket);telemetry102()}else sendFeet202(true);badge();if(alertTime<=0)message('Connected to Meridian Isles · '+idTag(self),2)}else if(a.left)drop(a.left);else if(flight||a.arena&&a.arena!==self)battleEvent(a);
@@ -8285,7 +8389,7 @@ if(a.radio102||a.notice102){row102(a);return}
 		other.q.setFromEuler(new T.Euler(d.getInt16(i+14,true)/10000,-d.getInt16(i+12,true)/10000,-d.getInt16(i+16,true)/10000,'YXZ'));
 		if(clock-other.last>2||pos.distanceTo(other.pos)>850){other.model.position.copy(pos);other.model.quaternion.copy(other.q);other.vel.set(0,0,0)}
 		else other.vel.subVectors(pos,other.pos).multiplyScalar(1/Math.max(.037,clock-other.last)).clampLength(0,2300);
-		other.ground=d.getUint8(i+19)===1;other.last=clock;other.pos.copy(pos);other.gearDown=!!(flags&1);if(return201)other.model.visible=false;if(!other.full)continue;wear(other.model,fleet[kind],5-(participants.get(id)??5),damage12.get(id));other.model.getObjectByName('gear').visible=!!(flags&1)
+		other.ground=d.getUint8(i+19)===1;other.last=clock;other.pos.copy(pos);other.gearDown=!!(flags&1);if(return201)other.model.visible=false;if(!other.full)continue;wear(other.model,fleet[kind],wear214(participants.get(id)),damage12.get(id));other.model.getObjectByName('gear').visible=!!(flags&1)
 	 }}
 	 badge()
  };
@@ -8677,9 +8781,9 @@ function soundUpdate(){
  }
  if(t-start91<2.45&&channels81.has('start91'))channels81.get('start91').t=t;
  const catch91=smooth(.48,1.83,t-start91);
- const e=clamp(s?s.reverse?reverse:s.engine:rev81*catch91,0,1);
+ const e=clamp(s?(s.reverse?reverse:s.engine)*(s.bulletEngine12??1):rev81*catch91,0,1);
  const power=jet?Math.sqrt(e):turbine?Math.pow(e,.59):e;
- const thrust=clamp(e*(1-.069*Math.max(0,(s?.damage||0)-1)),0,1);
+ const thrust=e;
  const aft=inside?.23:wing?.35:(1+Math.cos(flight?orbit:orbit-2.221))/2;
  const pan=inside?0:wing?.34:.19*Math.sin(orbit-(flight?0:2.221));
  gain.gain.setTargetAtTime(flight?(inside?.56:.822):.556,t,.075);
@@ -8690,8 +8794,8 @@ function soundUpdate(){
 	if(s.flap!==prevSound8.flap)thump8(.092,true)
  }
  prevSound8={s,ground:s?.ground,heat,gear:s?.gearTravel,flap:s?.flap};
- if(shape){
-	const [lo,hi,k,texture,second]=shape;
+ if(shape&&s?.bulletEngine12!==0){
+ const [lo,hi,k,texture,second]=shape;
 	const wobble=1;
 	const idlePitch=k*wobble*(jet?.81+.91*power:turbine?.77+.43*power:.9+1.03*power);
 	const cruisePitch=k*wobble*(jet?.664+.363*power:turbine?.721+.31*power:.497+.547*power);
@@ -9163,7 +9267,7 @@ function gauges12(){
  }
  heatGauge124(s,wx,short);
  if(s.tailHit7&&s.ground)tip='TAIL STRIKE    /    Reduced pitch control';
- let aux=[!s.ground&&Math.abs(s.slip||0)>.058&&!s.stall?'SLIP  '+Math.round(Math.abs(s.slip)/R)+'°':'',s.broken20?'GEAR LOST':'',s.tail?'TAIL LOST':s.wheel?'TAILWHEEL LOST':'',s.port?'L WING '+Math.round(100*capacity8[s.port])+'%':'',s.starboard?'R WING '+Math.round(100*capacity8[s.starboard])+'%':'',s.boost?(s.reheat>.15?'REHEAT':'AB ARMED'):'',s.specialOn?(P.id===46?'SWEPT':'NOSE DOWN'):'',s.damageWheel7?'GEAR DAMAGE':'',s.drive11<.999?'THRUST '+Math.round(100*s.drive11)+'%':'',P.id===51?flightRow121+(s.real122?'FUEL '+Math.ceil(s.fuel7??90)+' s':'FUEL ∞'):P.id!==55?fuelRead122(s):'',time201(now201())+'  '+name201(rainLocal201)].filter(Boolean).join('  ·  ');
+ let aux=[!s.ground&&Math.abs(s.slip||0)>.058&&!s.stall?'SLIP  '+Math.round(Math.abs(s.slip)/R)+'°':'',s.broken20?'GEAR LOST':'',s.tail?'TAIL LOST':s.wheel?'TAILWHEEL LOST':'',s.port?'L WING '+Math.round(100*capacity8[s.port])+'%':'',s.starboard?'R WING '+Math.round(100*capacity8[s.starboard])+'%':'',s.boost?(s.reheat>.15?'REHEAT':'AB ARMED'):'',s.specialOn?(P.id===46?'SWEPT':'NOSE DOWN'):'',s.damageWheel7?'GEAR DAMAGE':'',s.bulletEngine12===0?'ENGINE OUT · GLIDE':s.drive11<.999||s.bulletEngine12<1?'THRUST '+Math.round(100*(s.drive11??1)*(s.bulletEngine12??1))+'%':'',P.id===51?flightRow121+(s.real122?'FUEL '+Math.ceil(s.fuel7??90)+' s':'FUEL ∞'):P.id!==55?fuelRead122(s):'',time201(now201())+'  '+name201(rainLocal201)].filter(Boolean).join('  ·  ');
  if(aux){let ay=H-(short?55:82),aw=Math.min(W-(W<600?158:24),aux.length*6.43+24);panel(wx-aw/2,ay-12,aw,24,glass);text(aux,wx,ay,Math.min(11,(aw-10)/Math.max(1,aux.length)*1.55),s.real122&&s.left122<s.capacity122*.12?'#ff8062':orange)}
  if(s.ground&&s.speed<24&&(loading202(s)||target205(s)))tip='';
  if(s.ground&&s.lastPort202&&!active20&&s.speed<1)tip='';
@@ -9229,7 +9333,7 @@ function help(){
  pop('Pilot notes','<p>Start on the flight board (1) with island mail. Follow the arrow to the stand on your ticket. Cargo uses C1–C5 and passengers use P1–P7. Park inside the mint square for five seconds. At the destination taxi to the same numbered stand and stop inside for five seconds to get paid. Press 1 in flight to review or pin jobs. When parked, 1 opens local departures. To jump, press E then confirm with E or cancel with Esc. Press Tab on a job to see your challenges. Complete them across flights and deliver to bank your ticks. Heights use feet above sea level. Walk the airport with WASD and board with E.</p><p>Redhaven is the only live-fire area. Use the Workshop to select prop or jet combat in Public sky. Aircraft without compatible guns are exposed too. Land and stop in the mint bay to repair. No ATC there.</p><p>Flight continues in menus. Press Enter for chat in Public sky. Press I to contact the local tower.</p><div class="bar20">'+a.map(([t,k])=>'<div class="line20">'+t+' &nbsp; <b>'+k+'</b></div>').join('')+'</div>','help')
 }
 // Independent pilot ledger. Store no Arcade credentials or personal details.
-const catalog20={"56":[135000,0,0,0,0,0,0,0],"57":[108000,0,0,0,0,0,0,0],"0":[795000,3,4,180,0,0,0,0],"1":[20000,2,1,3,0,0,0,0],"2":[95000,0,0,0,0,0,0,0],"3":[6600000,5,4,416,0,0,0,0],"4":[68000,0,0,0,0,0,0,0],"5":[2800000,2,7,16,0,0,0,0],"6":[535000,4,2,19,0,0,0,0],"7":[69000,2,1,3,0,0,0,0],"8":[445000,4,3,68,0,0,0,0],"9":[3490000,4,4,290,0,0,0,0],"10":[840000,0,0,0,3600,1200,2,16],"11":[1180000,0,0,0,3000,510,2,12],"12":[1320000,0,0,0,3000,900,4,12],"13":[2250000,5,0,0,0,0,0,0],"14":[1740000,0,0,0,2850,240,4,16],"15":[1110000,0,0,0,2250,330,2,10],"16":[119000,0,0,0,1350,900,0,0],"17":[1350000,0,0,0,3000,570,4,14],"18":[1850000,0,0,0,3300,480,4,18],"19":[116000,0,0,0,1050,540,0,0],"20":[0,1,0,0,0,0,0,0],"21":[145000,3,2,5,0,0,0,0],"23":[370000,3,2,8,0,0,0,0],"24":[965000,3,4,174,0,0,0,0],"25":[1200000,3,4,220,0,0,0,0],"26":[5300000,5,4,368,0,0,0,0],"27":[9750000,5,4,525,0,0,0,0],"28":[1510000,4,4,200,0,0,0,0],"29":[620000,4,3,78,0,0,0,0],"30":[705000,3,3,100,0,0,0,0],"31":[1860000,2,5,8,0,0,0,0],"32":[4300000,2,7,17,0,0,0,0],"33":[305000,3,2,28,0,0,0,0],"34":[12500000,0,4,100,0,0,0,0],"35":[0,0,0,0,900,450,0,0],"36":[122000,0,0,0,1440,960,0,0],"37":[117000,0,0,0,1650,1200,0,0],"38":[112000,0,0,0,1260,870,0,0],"39":[103000,0,0,0,960,420,0,0],"40":[105000,0,0,0,990,390,0,0],"41":[102000,0,0,0,1080,630,0,0],"42":[127000,0,0,0,1440,690,0,0],"43":[1490000,0,0,0,2040,300,4,16],"44":[1450000,0,0,0,1860,300,4,14],"45":[1130000,0,0,0,1800,300,2,10],"46":[1390000,0,0,0,3000,675,4,12],"47":[635000,0,0,0,1860,540,2,8],"48":[415000,0,0,0,1200,240,0,6],"49":[1300000,0,0,0,1800,300,4,14],"52":[1750000,2,2,6,0,0,0,0],"53":[7950000,4,2,28,0,0,0,0],"54":[2950000,4,2,28,0,0,0,0],"58":[44000,2,1,3,0,0,0,0],"59":[103000,2,1,3,0,0,0,0],"60":[192000,3,2,5,0,0,0,0],"61":[245000,3,2,5,0,0,0,0]};
+const catalog20={"56":[135000,0,0,0,0,0,0,0],"57":[108000,0,0,0,0,0,0,0],"0":[795000,3,4,180,0,0,0,0],"1":[20000,2,1,3,0,0,0,0],"2":[95000,0,0,0,0,0,0,0],"3":[6600000,5,4,416,0,0,0,0],"4":[68000,0,0,0,0,0,0,0],"5":[2800000,2,7,16,0,0,0,0],"6":[535000,4,2,19,0,0,0,0],"7":[69000,2,1,3,0,0,0,0],"8":[445000,4,3,68,0,0,0,0],"9":[3490000,4,4,290,0,0,0,0],"10":[840000,0,0,0,3600,1620,2,16],"11":[1180000,0,0,0,3000,690,2,12],"12":[1320000,0,0,0,3000,1220,4,12],"13":[2250000,5,0,0,0,0,0,0],"14":[1740000,0,0,0,2850,330,4,16],"15":[1110000,0,0,0,2250,450,2,10],"16":[119000,0,0,0,1350,1220,0,0],"17":[1350000,0,0,0,3000,770,4,14],"18":[1850000,0,0,0,3300,650,4,18],"19":[116000,0,0,0,1050,730,0,0],"20":[0,1,0,0,0,0,0,0],"21":[145000,3,2,5,0,0,0,0],"23":[370000,3,2,8,0,0,0,0],"24":[965000,3,4,174,0,0,0,0],"25":[1200000,3,4,220,0,0,0,0],"26":[5300000,5,4,368,0,0,0,0],"27":[9750000,5,4,525,0,0,0,0],"28":[1510000,4,4,200,0,0,0,0],"29":[620000,4,3,78,0,0,0,0],"30":[705000,3,3,100,0,0,0,0],"31":[1860000,2,5,8,0,0,0,0],"32":[4300000,2,7,17,0,0,0,0],"33":[305000,3,2,28,0,0,0,0],"34":[12500000,0,4,100,0,0,0,0],"35":[0,0,0,0,900,610,0,0],"36":[122000,0,0,0,1440,1300,0,0],"37":[117000,0,0,0,1650,1620,0,0],"38":[112000,0,0,0,1260,1180,0,0],"39":[103000,0,0,0,960,570,0,0],"40":[105000,0,0,0,990,530,0,0],"41":[102000,0,0,0,1080,860,0,0],"42":[127000,0,0,0,1440,940,0,0],"43":[1490000,0,0,0,2040,410,4,16],"44":[1450000,0,0,0,1860,410,4,14],"45":[1130000,0,0,0,1800,410,2,10],"46":[1390000,0,0,0,3000,920,4,12],"47":[635000,0,0,0,1860,730,2,8],"48":[415000,0,0,0,1200,330,0,6],"49":[1300000,0,0,0,1800,410,4,14],"52":[1750000,2,2,6,0,0,0,0],"53":[7950000,4,2,28,0,0,0,0],"54":[2950000,4,2,28,0,0,0,0],"58":[44000,2,1,3,0,0,0,0],"59":[103000,2,1,3,0,0,0,0],"60":[192000,3,2,5,0,0,0,0],"61":[245000,3,2,5,0,0,0,0]};
 const ids20=Object.keys(catalog20).map(Number);
 const ratings20=['Island mail','Express parcels','Cargo charter','Priority cargo','Heavy lift','Private flights','Local airline','Regional airline','Mainline airline','Business jet','Luxury jet','Celebrity charter'];
 const codes20=ratings20.map((_,i)=>i<5?'C'+(i+1):'P'+(i-4));
@@ -9964,7 +10068,7 @@ function shop20(){
  if(k===2&&!d[6])return '';
  const price=(d[7]?[140000,220000,450000]:[12000,19000])[k],need=[3,6,12][k];
  return '<div class="offer20"><h3>'+s+'</h3><p>'+need+' wins in this aircraft</p><button class="tool" data-up="'+k+'" data-cost="'+price+'" '+(flight||bits&(1<<k)||db20.balance<price||wins<need?'disabled':'')+'>'+(bits&(1<<k)?'Fitted':money20(price))+'</button></div>'
- }).join('')+'</div><p>Two Redhaven rooms. Only prop fighters fire in Props. Only jets fire in Jets. Choose before departure. Everyone airborne inside the ring is a target.</p><div class="bar20">'+['prop','jet'].map(r=>'<button class="tool '+(db20.room===r?'sel20':'')+'" data-room="'+r+'" '+(flight?'disabled':'')+'>'+r.toUpperCase()+'</button>').join('')+'</div>',3);
+ }).join('')+'</div><p><b>Down an aircraft · '+money20(fares20[best214()])+' ('+codes20[best214()]+')</b> · Your best unlocked fare. Same opponent in five minutes pays half, then zero. Assists earn 10%.<br>Two Redhaven rooms. Only prop fighters fire in Props. Only jets fire in Jets. Choose before departure. Everyone airborne inside the ring is a target.</p><div class="bar20">'+['prop','jet'].map(r=>'<button class="tool '+(db20.room===r?'sel20':'')+'" data-room="'+r+'" '+(flight?'disabled':'')+'>'+r.toUpperCase()+'</button>').join('')+'</div>',3);
  $$('[data-fighter]').forEach(b=>b.onclick=()=>{focus20=+b.dataset.fighter;shop20()});
  $$('[data-room]').forEach(b=>b.onclick=()=>{db20.room=b.dataset.room;write20();shop20()});
  $$('[data-up]').forEach(b=>b.onclick=()=>{if(b.disabled)return;db20.balance-=+b.dataset.cost;db20.perks[i]=bits|1<<+b.dataset.up;write20();wallet();shop20()})
@@ -9980,14 +10084,18 @@ function quests12(){board20()}
 
 let rounds20=0,netClock20=-20,service20=0;
 function ready20(){const pack=catalog20[P.id];return !!pack[4]&&db20.room===(pack[7]?'jet':'prop')}
+function best214(){
+ const c=ceiling20(false)-1,p=ceiling20(true)+4;
+ return p>=5&&fares20[p]>fares20[c]?p:c
+}
 function report20(){
  if(!connection||connection.readyState!==1||!self)return;
- connection.send(JSON.stringify({fl20:1,season:211,tag:db20.tag,lane:db20.room,perk:db20.perks[P.id]||0,stats:[db20.kills,Math.floor(db20.seconds),db20.income,db20.jobs]}));netClock20=clock
+ connection.send(JSON.stringify({fl20:1,season:211,tier214:best214(),tag:db20.tag,lane:db20.room,perk:db20.perks[P.id]||0,stats:[db20.kills,Math.floor(db20.seconds),db20.income,db20.jobs]}));netClock20=clock
 }
 function repair20(){
  resetCuts8();wear(plane,P,0);st.left122=st.capacity122;
  for(const k of ['port','starboard','tail','wheel','hits12','tailHit7','damageWheel7','damage','broken20','belly20','damageHeat124','heat124','propDamage11','blade11'])st[k]=0;
- st.drive11=st.bulletEngine12=1;st.gear=true;st.gearTravel=0;st.landing=null;st.arrived=false;hp=5;
+ st.link214=st.drive11=st.bulletEngine12=1;st.gear=true;st.gearTravel=0;st.landing=null;st.arrived=false;hp=100;
  message('Service complete · airframe, fuel and ammo',4)
 }
 function area20(s){return Math.hypot(s.x+43500,s.z+43000)}
@@ -11465,29 +11573,30 @@ let wreck=null,cloud=[],nextLeak=0;
 const soot=new T.MeshBasicMaterial({color:0x221f20,side:T.DoubleSide}),
  scar=new T.MeshBasicMaterial({color:0x958e7f,side:T.DoubleSide}),
  ring6=new T.CircleGeometry(1,12);
+function wear214(hp=100){return Math.ceil((100-hp)/20)}
 function applyHits12(hits){
- if(!st||!flight||wreck)return;
- let start=st.hits12||0;
- if(start>=hits.length)return;
- st.hits12=hits.length;
- for(let i=start;i<hits.length;i++){
-	const [x,z,heavy]=hits[i],side=x<0?'port':'starboard';
-	const history=hits.slice(0,i+1);
-	if(Math.abs(x)>.16){
-		const f=Math.abs(x),n=history.filter(a=>Math.sign(a[0])===Math.sign(x)&&Math.abs(a[0])>.16).length;
-		const cut=stage11(f);
-		if(heavy||n>=2||cut===1){
-		 lose8(st,P,side,Math.max(cut,Math.min(5,(st[side]||0)+1)));drive11(st,P)
-		}else{message((x<0?'Left':'Right')+' wing hit',1.12);thump8(.24)}
-	}else if(z>0&&P.id!==53){
-		if(history.filter(a=>a[1]>0).length>1)lose8(st,P,'tail',1);
-		else{st.tailHit7=true;message('Tail hit · reduced control',1.4)}
-	}else if(z<0){
-		const m=props.find(m=>m.name==='prop'&&m.geometry.attributes.position.count&&m.dent11!==2);
-		if(m)propHit11(st,P,m,m.dent11?.39:.07);
-		else{st.bulletEngine12=(st.bulletEngine12??1)*.81;message('Engine hit · reduced thrust',1.4)}
-	}
+ if(!st||!flight||wreck||(st.hits12||0)>=hits.length)return;
+ const load={port:0,starboard:0,engine:0,tail:0,body:0},depth={port:0,starboard:0};
+ let last;
+ for(const [x,z,heavy,motor] of hits){
+  last=Math.abs(x)>.16?(x<0?'port':'starboard'):motor||z<0?'engine':z>0?'tail':'body';
+  load[last]+=heavy?3:1;
+  if(last in depth)depth[last]=Math.max(depth[last],stage11(Math.abs(x)))
  }
+ st.hits12=hits.length;
+ st.link214=1-Math.min(.43,load.tail*.035);
+ const limit=P.n>1?12:8;
+ st.bulletEngine12=1-Math.min(1,load.engine/limit);
+ let loss=false;
+ for(const side of ['port','starboard']){
+  const stage=Math.min(depth[side],Math.floor(load[side]/4));
+  if(stage>(st[side]||0)){lose8(st,P,side,stage);drive11(st,P);loss=true}
+ }
+ if(loss)return;
+ thump8(.16);
+ const msg=last==='engine'?(st.bulletEngine12?'Engine hit · '+Math.round(st.bulletEngine12*100)+'% thrust available':'Engine out · glide · controls and guns live'):
+ last==='tail'?'Tail hit · '+Math.round(st.link214*100)+'% response':last==='body'?'Fuselage hit':(last==='port'?'Left':'Right')+' wing hit';
+ message(msg,1.45)
 }
 function wear(obj,p,level,hits=[]){
  if(obj.userData.worn===level&&obj.userData.hit12===hits.length)return;
@@ -11498,8 +11607,9 @@ function wear(obj,p,level,hits=[]){
  obj.updateMatrixWorld(true);
  const mx=obj.matrixWorld.clone(),inv=mx.clone().invert(),r=Math.max(.044,p.L*.006);
  const skins=obj.children.filter(m=>m.isMesh&&m.visible&&m.name!=='gear'&&m.name!=='burn7'&&m.name!=='scar'&&m.geometry.attributes.position.count);
- for(let j=0;j<(hits.length||level)*4;j++){
-	const k=Math.floor(j/4),[x,z,heavy]=hits[k]||[.37*(k%2?1:-1),0,0],side=x<0?-1:1;
+ hits=hits.slice(-9);
+ for(let j=0;j<(hits.length||level);j++){
+ const k=j,[x,z,heavy]=hits[k]||[.37*(k%2?1:-1),0,0],side=x<0?-1:1;
 	const sideStage=obj===plane?st?.[side<0?'port':'starboard']:0;
 	const width=Math.abs(x)>.16?side*Math.min(Math.abs(x),spans8[sideStage||0]-.034)*.5:.014*side;
 	const xx=(width+.011*Math.sin(j*4.3))*p.B/obj.scale.x;
@@ -11536,7 +11646,7 @@ function smoke(dt){
  cloud=cloud.filter(a=>a.t<a.life);
  if(!flight||wreck||clock<nextLeak)return;
  nextLeak=clock+.068;
- for(let [obj,p,damage] of [[plane,P,st.damage||0],...[...others].map(([id,o])=>[o.model,fleet[o.kind],5-(participants.get(id)??5)])]){
+ for(let [obj,p,damage] of [[plane,P,st.damage||0],...[...others].map(([id,o])=>[o.model,fleet[o.kind],wear214(participants.get(id))])]){
 	if(damage<2||!obj.visible&&obj!==plane||obj.position.distanceTo(plane.position)>1600)continue;
 	const from=V(p.n===1?0:(p.fast?.05:p.type==='rear'?.061:.16)*p.B,p.L*(p.fast?0:-.038),p.L*(p.fast?.42:p.type==='rear'?.315:p.n===1?-.3:.018));
 	puff(from.applyQuaternion(obj.quaternion).add(obj.position),V(0,1.8,0),p.L*.026+.16,1.28,damage>=3?0x322f32:0xb3c6cb,.42)
@@ -11555,7 +11665,7 @@ function impact(reason){turn202.hidden=true;$('#traffic20').hidden=true;if(reaso
  wreck={reason,bits:[],t:0,hit:false,water:reason==='Water landing',spin:Math.sign(st.bank||1),v:V(Math.sin(st.track??st.head)*st.speed,st.climb,-Math.cos(st.track??st.head)*st.speed)};
  disconnect();keys.clear();hud.hidden=$('#touch').hidden=$('#alert').hidden=$('#hudbar').hidden=true;$('#skip6').hidden=false;cam.clearViewOffset();
  impact10(wreck.water);
- if(reason!=='Shot down')split6()
+ split6()
 }
 function split6(){
  const a=wreck;a.hit=true;a.t=0;
@@ -11564,7 +11674,7 @@ function split6(){
   // Track the breakup in a co-moving frame to keep separating pieces in view.
   a.v.set(Math.sin(st.track??st.head)*34,0,-Math.cos(st.track??st.head)*34)
  }
- const L=P.L,B=P.B,floor=land(st.x,st.z),midair=a.reason.includes('Wing failure')||a.reason==='Thermal failure';a.water=!midair&&floor<.12;
+ const L=P.L,B=P.B,floor=land(st.x,st.z),midair=a.reason==='Shot down'||a.reason.includes('Wing failure')||a.reason==='Thermal failure';a.water=!midair&&floor<.12;
  plane.visible=true;plane.position.set(st.x,midair?st.y:Math.max(floor+L*.045,Math.min(st.y+plane.userData.gearH,floor+L*.105)),st.z);
  plane.quaternion.copy(bodyQ(st));plane.updateMatrixWorld(true);
  const centre=a.centre=plane.position.clone(),q=plane.quaternion.clone();
@@ -11595,17 +11705,14 @@ function split6(){
 	if(midair){v.copy(a.v).multiplyScalar(k<2?.741:.883);v.y=k<2?2.87:-2.61;v.addScaledVector(offset,k<2?1.482:.069)}
 	return {offset,x:centre.clone().add(offset),v,spin:V(.42+k*.18,.23-k*.2,k%2?2.7:-2.16).multiplyScalar(k===4?.22:1),q:new T.Quaternion()}
  });
+ if(a.reason==='Shot down')for(let j=0;j<14;j++)puff(centre,V(Math.sin(j)*9,j*.74,Math.cos(j)*9).addScaledVector(a.v,.81),L*.06,1.1,j%3?0x463f3a:0xff9b43,.76);
  if(!midair)for(let j=0;j<(resolution<.65?15:26);j++)puff(centre,V(Math.sin(j)*10,j%9*1.74,Math.cos(j)*10),L*(.028+.014*(j%4)),1.1+.24*(j%6),a.water?0xe9faff:j%4?0x685c52:0xff7627,.84);
  plane.visible=false
 }
 function crashFrame(dt){
  const a=wreck;a.t+=dt;let s=st;
- if(!a.hit){
-	a.v.y-=9.81*dt;a.v.multiplyScalar(Math.exp(-.072*dt));s.x+=a.v.x*dt;s.z+=a.v.z*dt;s.y+=a.v.y*dt;s.pitch=lag(s.pitch,-1.09,1.54,dt);s.bank+=dt*a.spin*2.6;
-	view=0;showPlane(dt);if(cloud.length<55)puff(plane.position,V(0,3,0),P.L*.05,1.6,0x433d3a);
-	if(s.y<=land(s.x,s.z))split6();else if(a.t>3.5){finish(a.reason);return}
- }else{
-	if(hotSkin124&&a.reason==='Thermal failure')hotSkin124.energy.value=1.65*Math.exp(-.31*a.t);
+ {
+ if(hotSkin124&&a.reason==='Thermal failure')hotSkin124.energy.value=1.65*Math.exp(-.31*a.t);
  for(let c of a.chunks){
 	 c.v.y-=9.81*dt;c.x.addScaledVector(c.v,dt);
 	 const floor=land(c.x.x,c.x.z)+P.L*.035;
@@ -11636,8 +11743,8 @@ function aimCircle(){
 	let pos=o.pos.clone().addScaledVector(o.vel,Math.min(.095,clock-o.last+.028));pos.y-=o.model.userData.gearH+.53;
 	const delta=pos.clone().sub(origin);
 	const d=dir.dot(delta),range=delta.length(),off=Math.sqrt(Math.max(0,range*range-d*d));
-	const active=ready20()&&rounds20>0&&d>8&&d<1450;
-	const aligned=active&&off<15+.047*d;
+	const active=ready20()&&rounds20>0&&working214(plane,P,st).length>0&&d>8&&d<1450;
+	const aligned=active&&off<9+.024*d;
 	if(active&&((aligned&&(!hit||d<depth))||(!hit&&off/d<best))){
 	 best=off/d;depth=d;hit=aligned
 	}
@@ -11652,7 +11759,7 @@ function aimCircle(){
 	const x=(1+q.x)*W/2,y=(1-q.y)*H/2;
 	if(y<116&&(x<196||x>W-185)||y<65||y>H-45)continue;
 	let w=clamp(focal*fleet[o.kind].B*.57/Math.max(1,range),10,100);
-	let rad=active?clamp(focal*(15+.047*d)/(d+cam.position.distanceTo(plane.position)),17,94):0;
+	let rad=active?clamp(focal*(9+.024*d)/(d+cam.position.distanceTo(plane.position)),17,94):0;
 	let size=Math.max(w+3,rad+5),h=size*.76;
 	ctx.save();ctx.translate(x,y);ctx.shadowColor='#34010c';ctx.shadowBlur=3;
 	for(let u of [-1,1])for(let v of [-1,1]){
@@ -11865,7 +11972,7 @@ function startFlight(){
   else {airshow204.step=0;resetAct204(airshow204)}
  }recent20='';service20=0;stopWalk20();
  $('#alert').hidden=true;alertTime=0;
- tidy();earned=0;noticeTime=0;hp=5;
+ tidy();earned=0;noticeTime=0;hp=100;
  closePop();close102();if(!walking20&&flight)disconnect();finished=false;$('#result').hidden=true;
  let a=airports[$('#base').selectedIndex],i=1;
  st=spawn(P,a,i);st.loaded202=false;st.loadSec202=0;st.drop206=null;st.inBay202=false;if(depart!=null)[st.x,st.z]=world(a,0,depart);tank122(st,P);if(P.id===51){$('#boost7').textContent='RCS';$('#boost7').classList.remove('active')}if(P.id===51&&i===0){mount121(st);$('#function7').textContent='Release'}
